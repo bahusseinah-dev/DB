@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعد المعطيات — المحاضرة رقم 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d7680; --wine:#990f3d;
+  --bg:#ffffff; --fg:#1d2124; --muted:#5d676e; --line:#d6dfe1; --card:#f5f8f8;
+  --teal-soft:#e2f1f2; --wine-soft:#f8e8ee; --note:#fff5dc; --note-b:#b97f00;
+  --on:#0d7680; --on-fg:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --teal:#4cb8c2; --wine:#e2678f;
+    --bg:#121517; --fg:#e7eaec; --muted:#a1abb2; --line:#323b3f; --card:#1b2023;
+    --teal-soft:#12333a; --wine-soft:#3a1824; --note:#2f2711; --note-b:#e0b04a;
+    --on:#4cb8c2; --on-fg:#0d1517;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Cairo",system-ui,sans-serif;font-size:17px;line-height:1.85}
+main{max-width:880px;margin:0 auto;padding:28px 18px 90px}
+header.top{border-bottom:3px solid var(--teal);padding-bottom:14px;margin-bottom:10px}
+header.top h1{margin:0;font-size:2rem;color:var(--teal);font-weight:800;line-height:1.4}
+header.top .lec{display:block;font-size:1.15rem;color:var(--wine);font-weight:700}
+.en{direction:ltr;unicode-bidi:isolate;font-family:inherit}
+section.sec{margin-top:80px}
+section.sec>h2{font-size:1.75rem;font-weight:800;color:var(--teal);margin:0 0 18px;padding-bottom:6px;border-bottom:2px solid var(--line);line-height:1.45}
+h3{font-size:1.2rem;color:var(--wine);margin:30px 0 10px}
+p{margin:10px 0}
+/* نص الدكتور */
+.dr{background:var(--wine-soft);border-inline-start:5px solid var(--wine);border-radius:8px;padding:12px 16px;margin:14px 0;font-weight:600}
+.dr::before{content:"نص المحاضرة";display:block;font-size:.78rem;color:var(--wine);font-weight:800;margin-bottom:2px}
+.dr ul{margin:4px 0;padding-inline-start:22px}
+.ex{margin:10px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:20px;padding:0 8px;line-height:1.7;margin-inline-start:6px;vertical-align:middle;white-space:nowrap}
+/* أزرار التعداد */
+.items{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+details.it{border:1.5px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+details.it>summary{list-style:none;cursor:pointer;padding:11px 16px 11px 16px;padding-inline-start:52px;font-weight:700;color:var(--teal);display:block;position:relative;user-select:none}
+details.it>summary::-webkit-details-marker{display:none}
+details.it>summary::before{content:"+";position:absolute;right:16px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--on-fg);display:flex;align-items:center;justify-content:center;font-weight:800;line-height:1;margin-top:2px}
+details.it[open]>summary::before{content:"−";background:var(--wine)}
+details.it[open]>summary{border-bottom:1px solid var(--line)}
+details.it>.b{padding:6px 16px 14px;background:var(--bg)}
+.simple,.exm,.mem,.link{margin:10px 0;padding:8px 12px;border-radius:8px}
+.simple{background:var(--teal-soft)}
+.simple::before{content:"بالبسيط: ";font-weight:800;color:var(--teal)}
+.exm{border:1px dashed var(--line)}
+.exm::before{content:"مثال (للتوضيح): ";font-weight:800;color:var(--wine)}
+.mem{border-inline-start:4px solid var(--teal);background:var(--card)}
+.mem::before{content:"للحفظ: ";font-weight:800;color:var(--teal)}
+/* مقارنة */
+.cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+.cmp{min-width:560px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.rule{background:var(--card);padding:10px 14px;font-weight:700;border:1.5px solid var(--line);border-radius:10px;margin:16px 0 8px}
+.cmpw+.rule,.rule+.cmpw{margin-top:0}
+.rule::before{content:"⭐ قاعدة ذهبية: ";color:var(--wine);font-weight:800}
+.cmp .row{display:grid;grid-template-columns:140px 1fr 1fr}
+.cmp .row>div{padding:10px 12px;border-top:1px solid var(--line)}
+.cmp .head>div{font-weight:800;border-top:0}
+.cmpw .cmp{margin:0}
+.swipe{display:none;font-size:.8rem;color:var(--muted);margin:0 0 4px}
+@media (max-width:600px){.swipe{display:block}}
+.cmp .head .a{background:var(--teal);color:var(--on-fg)}
+.cmp .head .bb{background:var(--wine);color:#fff}
+.cmp .a{background:var(--teal-soft)}
+.cmp .bb{background:var(--wine-soft)}
+.cmp .k{font-weight:700;background:var(--card)}
+.cmp small{display:block;color:var(--muted);font-size:.8rem}
+/* نستنتج */
+.conc{background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:22px 0;font-weight:600}
+.conc::before{content:"نستنتج";display:block;color:var(--teal);font-weight:800;font-size:.9rem}
+/* ملاحظة على المحاضرة */
+.note{background:var(--note);border-inline-start:4px solid var(--note-b);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.92rem}
+.note::before{content:"⚠ ملاحظة على نص المحاضرة: ";font-weight:800;color:var(--note-b)}
+/* أزرار */
+.btn{font-family:inherit;font-size:.95rem;font-weight:700;border:1.5px solid var(--teal);background:var(--bg);color:var(--teal);padding:6px 14px;border-radius:8px;cursor:pointer}
+.btn.pri{background:var(--teal);color:var(--on-fg)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ctl .cnt{color:var(--muted);font-size:.9rem}
+/* مخططات */
+.diag{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;background:var(--card)}
+.diag .cap{font-weight:800;color:var(--wine);margin-bottom:6px}
+.panel{background:var(--bg);border:1.5px solid var(--teal);border-radius:10px;padding:10px 14px;margin-top:12px;min-height:60px}
+.panel .dr{margin:8px 0}
+.nd{display:block;width:100%;font-family:inherit;font-size:.95rem;font-weight:700;text-align:center;background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;line-height:1.5;transition:background .2s,border-color .2s}
+.nd small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.nd.on{background:var(--on);color:var(--on-fg);border-color:var(--on)}
+.nd.on small{color:var(--on-fg)}
+.nd.path{border-color:var(--teal);background:var(--teal-soft)}
+.arr{text-align:center;font-size:1.4rem;color:var(--muted);line-height:1.2;margin:2px 0}
+.arr.on{color:var(--teal);font-weight:800}
+/* مخطط نظام قاعدة المعطيات */
+.sysbox{border:2px dashed var(--wine);border-radius:12px;padding:26px 12px 12px;position:relative}
+.sysbox>.lbl{position:absolute;top:-14px;right:14px;background:var(--card);color:var(--wine);font-weight:800;padding:0 8px;font-size:.9rem}
+.dbmsbox{border:2px solid var(--teal);border-radius:12px;padding:22px 10px 10px;position:relative;margin:4px 0}
+.dbmsbox>.lbl{position:absolute;top:-13px;right:14px;background:var(--card);color:var(--teal);font-weight:800;padding:0 8px;font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* الخط الزمني */
+.tl{position:relative;padding-inline-start:30px}
+.tl::before{content:"";position:absolute;top:8px;bottom:8px;right:11px;width:3px;background:var(--line)}
+.tl .nd{text-align:right;position:relative;margin:8px 0}
+.tl .nd::before{content:"";position:absolute;right:-27px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.tl .nd.on::before,.tl .nd.path::before{border-color:var(--teal);background:var(--teal)}
+/* الشجرة */
+.tree ul{list-style:none;margin:0;padding-inline-start:22px;position:relative}
+.tree>ul{padding-inline-start:0}
+.tree li{position:relative;margin:7px 0;padding-inline-start:0}
+.tree ul ul>li::before{content:"";position:absolute;right:-14px;top:-8px;width:12px;height:30px;border-right:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-right-radius:6px}
+.tree ul ul{border-right:2px solid var(--line);margin-right:6px;padding-right:20px}
+.tree ul ul>li::before{right:-22px;border-right:0;width:18px;height:22px;top:0}
+.tree .nd{text-align:right;display:inline-block;width:auto;max-width:100%}
+/* ER svg */
+svg.er{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
+svg.er .ent rect{fill:var(--bg);stroke:var(--line);stroke-width:2.5;rx:10}
+svg.er .ent text{fill:var(--fg);font-family:Cairo,sans-serif;font-weight:700;font-size:17px;text-anchor:middle}
+svg.er .ent text.s{font-size:12px;fill:var(--muted);font-weight:600}
+svg.er .ent{cursor:pointer}
+svg.er .ent.on rect{fill:var(--on);stroke:var(--on)}
+svg.er .ent.on text{fill:var(--on-fg)}
+svg.er .rel path{fill:none;stroke:var(--line);stroke-width:2.5}
+svg.er .rel text{font-family:Cairo,sans-serif;font-size:15px;font-weight:700;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+svg.er .rel.on path{stroke:var(--wine);stroke-width:4}
+svg.er .rel.on text{fill:var(--wine)}
+/* جداول بيانات */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table.t{border-collapse:collapse;min-width:100%;font-size:.92rem;background:var(--bg)}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}
+table.t th{background:var(--teal-soft);color:var(--teal)}
+table.t td.chg{background:var(--wine-soft);color:var(--wine);font-weight:800}
+.ok{color:var(--teal);font-weight:800}.bad{color:var(--wine);font-weight:800}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.file{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);text-align:center;font-size:.9rem}
+.file b{display:block;color:var(--muted);font-size:.78rem}
+.file.chg{border-color:var(--wine);background:var(--wine-soft)}
+/* اختبار */
+.q{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.q .qt{font-weight:800;margin-bottom:8px}
+.q .opts{display:flex;flex-direction:column;gap:6px}
+.q .opt{font-family:inherit;font-size:.95rem;text-align:right;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.q .opt.right{border-color:var(--teal);background:var(--teal-soft);font-weight:800}
+.q .opt.wrong{border-color:var(--wine);background:var(--wine-soft)}
+.q .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.q.done .fb{display:block}
+#sol{display:none}
+#sol.show{display:block}
+#score{font-weight:800;color:var(--teal)}
+@media (max-width:560px){
+  body{font-size:16px}
+  header.top h1{font-size:1.6rem}
+  section.sec{margin-top:64px}
+  section.sec>h2{font-size:1.45rem}
+  .files{grid-template-columns:1fr}
+  .tree ul ul{padding-right:12px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <h1>قواعد المعطيات</h1>
+  <span class="lec">المحاضرة رقم 1 — الباب الأول: مقدمة والنمذجة المفاهيمية</span>
+</header>
+
+<!-- ===================== 1 ===================== -->
+<section class="sec" id="s-goal">
+<h2>الهدف من المقرر</h2>
+<div class="dr">يهدف المقرر إلى تقديم المفاهيم الأساسية اللازمة لفهم الطرق المستخدمة في تحليل البيانات ثم الانتقال إلى تصميم قواعد البيانات والتمرين على إنشاء مخططات العلاقات بين المكونات <span class="en">ERD</span> واستخدام نظم إدارة قواعد البيانات ولغة <span class="en">SQL</span>. وهو يمكن الطالب بشكل محدد من:</div>
+<p class="ex">يعني المادة رح تمشي معك على مراحل: أول شي بتفهم كيف منحلل البيانات، بعدين كيف منصمم قاعدة بيانات ومنرسم مخطط <span class="en">ERD</span> <small>(Entity-Relationship Diagram = مخطط الكيانات والعلاقات)</small>، وبالآخر كيف منستخدم نظام إدارة قواعد البيانات ولغة <span class="en">SQL</span>. هي الأهداف الخمسة، كبوس على كل وحدة:</p>
+<div class="items">
+<details class="it"><summary>أولاً: فهم آلية عمل تحليل البيانات</summary><div class="b">
+<div class="dr">أولاً: فهم آلية عمل تحليل البيانات.</div>
+<div class="simple">قبل ما نبني أي قاعدة، لازم نفهم شو هي البيانات اللي عنا، وشو علاقتها ببعض، وشو بدنا نعمل فيها.</div>
+<div class="exm">مكتبة جامعة: بنسأل شو المعلومات اللي لازم نخزنها؟ كتب، طلاب، استعارات… وكيف مربوطين ببعض.</div>
+</div></details>
+<details class="it"><summary>ثانياً: فهم طريقة تصميم مخططات الكيانات العلائقية</summary><div class="b">
+<div class="dr">ثانياً: فهم طريقة تصميم مخططات الكيانات العلائقية.</div>
+<div class="simple">منتعلم نرسم الأشياء (الكيانات <span class="en">Entities</span>) والعلاقات بينها برسمة اسمها <span class="en">ERD</span>.</div>
+<div class="exm">كيان «طالب» وكيان «كورس» وبيناتهم علاقة «يسجّل في». أول رسمة من هالنوع رح تشوفها بقسم «مثال لقاعدة معطيات» تحت.</div>
+</div></details>
+<details class="it"><summary>ثالثاً: استخدام علاقات الجبر العلائقي</summary><div class="b">
+<div class="dr">ثالثاً: استخدام علاقات الجبر العلائقي.</div>
+<div class="simple">الجبر العلائقي <span class="en">(Relational Algebra)</span> هو الرياضيات اللي منكتب فيها الاستعلامات على الجداول: عمليات متل الاختيار والإسقاط والربط.</div>
+<div class="exm">«جيبلي أسماء الطلاب اللي معدلهم فوق 80» منكتبها كعملية رياضية على جدول الطلاب.</div>
+</div></details>
+<details class="it"><summary>رابعاً: فهم آلية تصميم قواعد البيانات</summary><div class="b">
+<div class="dr">رابعاً: فهم آلية تصميم قواعد البيانات.</div>
+<div class="simple">كيف منحوّل الفهم والرسمة لجداول حقيقية منظمة بدون تكرار ولا مشاكل.</div>
+<div class="exm">نقرر إنه بيلزمنا جدول للطلاب وجدول للكورسات وجدول للتسجيلات بيربطهم.</div>
+</div></details>
+<details class="it"><summary>خامساً: استخدام تعليمات لغة SQL</summary><div class="b">
+<div class="dr">خامساً: استخدام تعليمات لغة <span class="en">SQL</span>.</div>
+<div class="simple"><span class="en">SQL</span> <small>(Structured Query Language = لغة الاستعلام المهيكلة)</small> هي اللغة اللي منحكي فيها مع قاعدة البيانات: ننشئ، نضيف، نعدّل، نحذف، ونسأل.</div>
+<div class="exm"><span class="en">SELECT name FROM students;</span> يعني «جيبلي أسماء كل الطلاب».</div>
+</div></details>
+</div>
+<div class="mem">الترتيب منطقي: نحلّل ← نرسم ← نحسب بالجبر ← نصمم ← نكتب <span class="en">SQL</span>.</div>
+<div class="conc">المقرر بياخدك من فهم البيانات وتحليلها، لتصميم قاعدة البيانات ورسم <span class="en">ERD</span>، لاستخدام الجبر العلائقي و<span class="en">SQL</span>.</div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section class="sec" id="s-cmp">
+<h2>مقارنة بين أنظمة قواعد البيانات وأنظمة الملفات</h2>
+<div class="dr">الفرق الرئيس يكمن في طريقة تنظيم البيانات وإدارتها والوصول إليها، حيث أن:</div>
+<div class="dr">
+1- نظام الملفات (<span class="en">File System</span>) هو وسيلة عامة في نظام التشغيل لتنظيم وتخزين البيانات في ملفات ومجلدات منفصلة على الأقراص يصعب ربطها، بينما قاعدة البيانات (<span class="en">Database</span>) منظمة في جداول وهي مستودعات رقمية مهيكلة مع ربط العلاقات بينها بمفاتيح ارتباط.<br>
+2- صعوبة وصول مستخدمين متعددين إلى نفس الملف في نفس الوقت بينما قاعدة البيانات تسمح لآلاف المستخدمين بقراءة وتعديل نفس السجل بأمان.<br>
+3- حدوث تكرار كبير في البيانات في نظام الملفات بينما تهدف قواعد البيانات إلى تقليل التكرار إلى حد ممكن لضمان دقة المعلومات.
+</div>
+<p class="ex">يعني السؤال مو «وين منخزن؟» بس، السؤال: كيف مرتبة البيانات، مين بيديرها، وكيف منوصلها. المحاضرة بتعطي 3 فروقات:</p>
+
+<div class="rule">الملفات أوراق متفرقة صعب تنربط، وقاعدة البيانات جداول مربوطة بمفاتيح بتخدم آلاف المستخدمين بأمان وبأقل تكرار.</div>
+<div class="swipe">↔ اسحب الجدول يمين ويسار لتشوفه كامل</div>
+<div class="cmpw"><div class="cmp">
+  <div class="row head"><div class="k">وجه المقارنة</div><div class="a">نظام الملفات <span class="en">(File System)</span></div><div class="bb">قاعدة البيانات <span class="en">(Database)</span></div></div>
+  <div class="row"><div class="k">1- التنظيم والربط</div><div class="a">وسيلة عامة في نظام التشغيل لتنظيم وتخزين البيانات في ملفات ومجلدات منفصلة على الأقراص يصعب ربطها</div><div class="bb">منظمة في جداول وهي مستودعات رقمية مهيكلة مع ربط العلاقات بينها بمفاتيح ارتباط</div></div>
+  <div class="row"><div class="k">2- تعدد المستخدمين</div><div class="a">صعوبة وصول مستخدمين متعددين إلى نفس الملف في نفس الوقت</div><div class="bb">تسمح لآلاف المستخدمين بقراءة وتعديل نفس السجل بأمان</div></div>
+  <div class="row"><div class="k">3- التكرار</div><div class="a">حدوث تكرار كبير في البيانات</div><div class="bb">تهدف إلى تقليل التكرار إلى حد ممكن لضمان دقة المعلومات</div></div>
+</div></div>
+
+
+<div class="items">
+<details class="it"><summary>1- التنظيم: ملفات منفصلة مقابل جداول مربوطة بمفاتيح</summary><div class="b">
+<div class="simple">بنظام الملفات كل ملف لحاله بمجلد لحاله، وما في شي رسمي بيربط ملف الطلاب بملف العلامات. بقاعدة البيانات كل شي جداول، والجداول مربوطة ببعض بـ«مفاتيح ارتباط» <span class="en">(Keys)</span>.</div>
+<div class="exm">جدول العلامات فيه عمود «رقم الطالب»، وهاد الرقم نفسه موجود بجدول الطلاب، فبنعرف علامة مين هي.</div>
+<div class="mem">الملفات = أوراق بجارور. قاعدة البيانات = دفتر مرتب بفهرس.</div>
+</div></details>
+<details class="it"><summary>2- تعدد المستخدمين بنفس الوقت</summary><div class="b">
+<div class="simple">ملف عادي إذا فتحه اتنين وعدلوا بنفس الوقت، ممكن واحد يمسح شغل التاني. قاعدة البيانات مصممة إنه آلاف يقروا ويعدلوا نفس السجل بأمان.</div>
+<div class="exm">موقع حجز طيران: آلاف عم يحجزوا بنفس اللحظة، وما بينباع نفس المقعد لشخصين.</div>
+</div></details>
+<details class="it"><summary>3- التكرار ودقة المعلومات</summary><div class="b">
+<div class="simple">بالملفات كل قسم بيحتفظ بنسخته من نفس المعلومة، فبتتكرر كتير. ولما تتعدل بمكان وتنسى غيره بتصير المعلومات متناقضة. قاعدة البيانات بتقلل التكرار لأقل حد لتضل المعلومة دقيقة.</div>
+<div class="exm">جرّبها بنفسك بالأداة تحت.</div>
+</div></details>
+</div>
+
+<div class="diag" id="redund">
+  <div class="cap">جرّب: شو بيصير لما نعدّل اسم طالب؟ <span class="tag">للتوضيح</span></div>
+  <p class="ex" style="margin-top:0">نفس اسم الطالب محتاجينه 3 برامج: شؤون الطلاب، المحاسبة، المكتبة. منغيّر الاسم من برنامج شؤون الطلاب بس، ومنشوف الفرق.</p>
+  <h3 style="margin-top:6px">نظام الملفات: كل برنامج إله ملفه</h3>
+  <div class="files" id="rf"></div>
+  <h3>قاعدة البيانات: سجل واحد بيقروه الكل</h3>
+  <div class="files" id="rd"></div>
+  <div class="ctl">
+    <button class="btn pri" id="rbtn">غيّر الاسم من برنامج شؤون الطلاب</button>
+    <button class="btn" id="rreset">رجّع من الأول</button>
+  </div>
+  <div class="panel" id="rmsg"></div>
+</div>
+<div class="conc">قاعدة البيانات أحسن من نظام الملفات بالربط، وبالسماح لعدة مستخدمين بنفس الوقت، وبتقليل التكرار اللي بيخرّب دقة المعلومات.</div>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section class="sec" id="s-types">
+<h2>أنواع قواعد المعطيات وتطبيقات قواعد المعطيات</h2>
+<p class="ex">قواعد البيانات مو نوع واحد. كبوس على كل نوع:</p>
+<div class="items">
+<details class="it"><summary>قواعد المعطيات الرقمية والنصية</summary><div class="b">
+<div class="dr">قواعد المعطيات الرقمية والنصية</div>
+<div class="simple">هي الشكل التقليدي: أرقام ونصوص مرتبة بجداول.</div>
+<div class="exm">جدول موظفين فيه: الاسم (نص)، الراتب (رقم)، تاريخ التعيين.</div>
+<div class="note">هالنقطة مكتوبة كعنوان بس، بدون أي شرح بالمحاضرة. الشرح اللي فوق من عندي.</div>
+</div></details>
+<details class="it"><summary>قواعد المعطيات متعددة الوسائط <span class="en">(Multimedia)</span></summary><div class="b">
+<div class="dr">قواعد المعطيات متعددة الوسائط حيث جعلت تكنولوجيا الوسائط الجديدة من الممكن تخزين الصور والمقاطع الصوتية وتدفقات الفيديو رقميًا حيث أصبحت هذه الأنواع من الملفات مكونًا مهمًا لقواعد بيانات الوسائط المتعددة</div>
+<div class="simple">صار فينا نخزن صور وصوت وفيديو رقمياً، فصارت هي الأنواع جزء أساسي من قواعد البيانات.</div>
+<div class="exm">قاعدة بيانات تطبيق أغاني: بتخزن الملف الصوتي وصورة الألبوم مع اسم الأغنية.</div>
+</div></details>
+<details class="it"><summary>أنظمة المعلومات الجغرافية <span class="en">(GIS)</span></summary><div class="b">
+<div class="dr">أنظمة المعلومات الجغرافية (<span class="en">GIS</span>) حيث يمكن تخزين وتحليل الخرائط وبيانات الطقس وصور الأقمار الصناعية</div>
+<div class="simple"><span class="en">GIS</span> = <span class="en">Geographic Information Systems</span>: قواعد بيانات بتخزن وبتحلل خرائط وطقس وصور أقمار صناعية.</div>
+<div class="exm">تطبيق خرائط بيعرف وين الشوارع ووين الازدحام.</div>
+</div></details>
+<details class="it"><summary>الزمن الحقيقي وقاعدة المعطيات النشطة، ومستودعات البيانات و<span class="en">OLAP</span></summary><div class="b">
+<div class="dr">الزمن الحقيقي وقاعدة المعطيات النشطة <b>والوقت الحقيقي للتحكم في العمليات الصناعية والتصنيعية حيث تُستخدم مستودعات البيانات وأنظمة المعالجة التحليلية عبر الإنترنت (<span class="en">OLAP</span>)</b> في العديد من الشركات لاستخراج وتحليل معلومات الأعمال المفيدة من قواعد بيانات كبيرة جدًا لدعم عملية اتخاذ القرار.</div>
+<div class="simple">بهالنقطة في فكرتين:<br>
+• قواعد بيانات <b>الزمن الحقيقي <span class="en">(Real-time)</span></b> و<b>النشطة <span class="en">(Active)</span></b>: بتستخدم للتحكم بالعمليات الصناعية والتصنيع لحظة بلحظة.<br>
+• <b>مستودعات البيانات <span class="en">(Data Warehouses)</span></b> و<b><span class="en">OLAP</span></b> <small>(Online Analytical Processing = المعالجة التحليلية الفورية)</small>: الشركات بتستعملها لتطلّع وتحلل معلومات مفيدة من قواعد بيانات ضخمة كتير، مشان تاخد قرارات.</div>
+<div class="exm">معمل: حساس حرارة بيسجل كل ثانية، وإذا عليت الحرارة القاعدة النشطة بتطفي الآلة لحالها. وشركة: بتحلل مبيعات 5 سنين لتقرر أي منتج توقفه.</div>
+<div class="note">الجملة دامجة فكرتين مختلفتين بكلمة «حيث»، وكأن مستودعات البيانات هي سبب التحكم بالعمليات الصناعية. على الأغلب هما بندين منفصلين متل ما فصلتهم فوق. وكمان «<span class="en">Online</span>» بـ <span class="en">OLAP</span> معناها «فوري/تفاعلي»، مو «عبر الإنترنت».</div>
+</div></details>
+<details class="it"><summary>تقنيات البحث على شبكة الويب</summary><div class="b">
+<div class="dr">ويتم تطبيق تقنيات البحث في قواعد البيانات على شبكة الويب العالمية لتحسين البحث عن المعلومات التي يحتاجها المستخدمون الذين يتصفحون الإنترنت.</div>
+<div class="simple">نفس أفكار البحث بقواعد البيانات انطبقت على الويب، لحتى اللي عم يتصفح يلاقي المعلومة اللي بدو ياها أسرع وأدق.</div>
+<div class="exm">محرك بحث بيرتب ملايين الصفحات وبيرجعلك الأنسب.</div>
+</div></details>
+</div>
+<div class="dr">ولكن لفهم أساسيات تقنية قواعد البيانات، يجب أن نبدأ من أساسيات تطبيقات قواعد البيانات التقليدية</div>
+<p class="ex">يعني كل هالأنواع الحديثة حلوة، بس نحنا رح نبلّش من الأساس: قواعد البيانات التقليدية.</p>
+<div class="conc">في أنواع كتيرة: رقمية ونصية، متعددة وسائط، جغرافية، زمن حقيقي ونشطة، ومستودعات بيانات وتحليل، وبحث بالويب. بس منبلّش بالتقليدية.</div>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section class="sec" id="s-hist">
+<h2>التطور التاريخي لتقنية <span class="en">DB</span></h2>
+<p class="ex">امشِ على الخط الزمني بزر «الخطوة التالية»، أو كبوس على أي مرحلة:</p>
+<div class="diag" id="hist">
+  <div class="tl" id="tl">
+    <button class="nd" data-i="0">1. الأنظمة الهرمية والشبكية<small>تطبيقات قواعد البيانات المبكرة</small></button>
+    <button class="nd" data-i="1">2. قواعد البيانات العلائقية<small>تجريد البيانات ومرونة التطبيق</small></button>
+    <button class="nd" data-i="2">3. قواعد البيانات غرضية التوجه<small>ثمانينيات القرن العشرين</small></button>
+    <button class="nd" data-i="3">4. الويب والتجارة الإلكترونية و<span class="en">XML</span><small>تسعينيات القرن العشرين</small></button>
+    <button class="nd" data-i="4">5. التوسعات الحالية<small>دعم متطلبات تطبيقات متخصصة</small></button>
+  </div>
+  <div class="ctl"><button class="btn" id="hprev">السابقة</button><button class="btn pri" id="hnext">الخطوة التالية</button><span class="cnt" id="hcnt"></span></div>
+  <div class="panel" id="hpanel"></div>
+  <div hidden id="hdata">
+    <div data-i="0">
+      <div class="dr"><b>تطبيقات قواعد البيانات المبكرة باستخدام الأنظمة الهرمية والشبكية</b><br>احتفظت العديد من تطبيقات قواعد البيانات المبكرة بالسجلات في المنظمات الكبيرة مثل الشركات والجامعات والمستشفيات والبنوك. وفي العديد من هذه التطبيقات، كان هناك عدد كبير من السجلات ذات البنية المتشابهة. إحدى المشكلات الرئيسية في أنظمة قواعد البيانات المبكرة هي اختلاط العلاقات المفاهيمية مع التخزين المادي ووضع السجلات على القرص وبالتالي، لم توفر هذه الأنظمة تجريدًا كافيًا للبيانات وقدرات استقلالية البرنامج عن البيانات.</div>
+      <div class="simple">أول قواعد بيانات كانت <b>هرمية <span class="en">(Hierarchical)</span></b> (متل شجرة: أب وأولاد) أو <b>شبكية <span class="en">(Network)</span></b> (سجلات مربوطة بمؤشرات). استعملوها الشركات والجامعات والمشافي والبنوك، وعندهم سجلات كتير إلها نفس الشكل. المشكلة: طريقة <b>فهمنا</b> للعلاقات كانت مخلوطة مع طريقة <b>تخزينها</b> على القرص. فإذا تغيّر التخزين، لازم يتغير البرنامج. يعني ما في <b>تجريد <span class="en">(Abstraction)</span></b> كافي، ولا <b>استقلالية البرنامج عن البيانات <span class="en">(Program-data independence)</span></b>.</div>
+      <div class="exm">كأنه البرنامج لازم يعرف «السجل رقم 5 موجود بالقطاع 1200 من القرص». نقلنا السجل؟ انكسر البرنامج.</div>
+    </div>
+    <div data-i="1">
+      <div class="dr"><b>توفير تجريد البيانات ومرونة التطبيق باستخدام قواعد البيانات العلائقية</b><br>تم اقتراح قواعد البيانات العلائقية في الأصل لفصل التخزين المادي للبيانات عن تمثيلها المفاهيمي وتوفير أساس رياضي لتمثيل البيانات والاستعلام عنها. كما قدم نموذج البيانات العلائقية لغات استعلام عالية المستوى وفرت بديلاً لواجهات لغة البرمجة، مما جعل كتابة استعلامات جديدة أسر ع كثيرًا.</div>
+      <div class="note">كلمة «أسر ع» مقطوعة بالمحاضرة، والمقصود «أسرع».</div>
+      <div class="simple">القواعد <b>العلائقية <span class="en">(Relational)</span></b> إجت تحل مشكلة المرحلة الأولى: فصلت <b>كيف مخزنة</b> البيانات عن <b>كيف منشوفها</b> (جداول). وإلها <b>أساس رياضي</b> (هاد الجبر العلائقي اللي بأهداف المقرر). وجابت لغات استعلام عالية المستوى (متل <span class="en">SQL</span>) بدل ما تكتب برنامج كامل، فصار كتابة استعلام جديد أسرع بكتير.</div>
+      <div class="exm">بدل برنامج 50 سطر بيلف على الملف، بتكتب سطر: <span class="en">SELECT * FROM patients WHERE city='Homs';</span></div>
+    </div>
+    <div data-i="2">
+      <div class="dr"><b>التطبيقات غرضية التوجه والحاجة إلى قواعد بيانات أكثر تعقيدًا</b><br>أدى ظهور لغات البرمجة غرضية التوجه في ثمانينيات القرن العشرين والحاجة إلى تخزين ومشاركة كائنات معقدة ومنظمة إلى تطوير قواعد البيانات غرضية التوجه (<span class="en">OODBs</span>). في البداية، كانت قواعد البيانات غرضية التوجه تعتبر منافسًا لقواعد البيانات العلائقية، لأنها توفر هياكل بيانات أكثر عمومية. وهي تستخدم الآن بشكل أساسي في التطبيقات المتخصصة، مثل التصميم الهندسي، والنشر المتعدد الوسائط، وأنظمة التصنيع</div>
+      <div class="simple">بالثمانينات طلعت لغات <b>غرضية التوجه <span class="en">(Object-Oriented)</span></b> متل <span class="en">C++</span>، وصار بدنا نخزن <b>كائنات <span class="en">(Objects)</span></b> معقدة. فطلعت <span class="en">OODBs</span> <small>(Object-Oriented Databases)</small>. بالبداية اعتبروها منافسة للعلائقية لأنها بتسمح ببنى أعم، بس اليوم استعمالها صار بالتطبيقات المتخصصة: التصميم الهندسي، النشر متعدد الوسائط، أنظمة التصنيع.</div>
+      <div class="exm">برنامج تصميم سيارة: «السيارة» كائن فيه «محرك» فيه «قطع»… هيكل متداخل صعب تحطه بجداول بسيطة.</div>
+    </div>
+    <div data-i="3">
+      <div class="dr"><b>تبادل البيانات على الويب للتجارة الإلكترونية باستخدام <span class="en">XML (eXtended Markup Language)</span>.</b><br>يوفر الويب العالمي شبكة كبيرة من أجهزة الكمبيوتر المترابطة. يمكن للمستخدمين إنشاء مستندات باستخدام لغة نشر الويب، مثل لغة ترميز النص التشعبي (<span class="en">HTML</span>)، وتخزين هذه المستندات على خوادم الويب حيث يمكن للمستخدمين الآخرين (العملاء) الوصول إليها. في تسعينيات القرن العشرين، ظهرت التجارة الإلكترونية (التجارة الإلكترونية) كتطبيق رئيسي على الويب.</div>
+      <div class="note">اسم <span class="en">XML</span> الصحيح هو <span class="en">eXtensible Markup Language</span> (لغة الترميز القابلة للتوسعة)، مو <span class="en">eXtended</span>. وكمان الفقرة بتنتهي عند التجارة الإلكترونية وما بتشرح دور <span class="en">XML</span> رغم إنه بالعنوان. على الأغلب في تكملة مقصوصة.</div>
+      <div class="simple">الويب = شبكة ضخمة من كمبيوترات مربوطة. الناس بتعمل صفحات بـ <span class="en">HTML</span> <small>(HyperText Markup Language = لغة ترميز النص التشعبي)</small> وبتحطها على <b>خوادم <span class="en">(Servers)</span></b>، والباقي <b>(العملاء <span class="en">Clients</span>)</b> بيفتحوها. بالتسعينات طلعت <b>التجارة الإلكترونية <span class="en">(E-commerce)</span></b> كأهم تطبيق على الويب، وهون صار بدنا طريقة لتبادل البيانات بين المواقع، وهاد دور <span class="en">XML</span>.</div>
+      <div class="exm">متجر إلكتروني بيبعت طلبية لشركة الشحن كملف <span class="en">XML</span> فيه <span class="en">&lt;order&gt;&lt;item&gt;…</span> لحتى نظامهم يفهمها.</div>
+    </div>
+    <div data-i="4">
+      <div class="dr">تقدم أنظمة قواعد البيانات الآن التوسعات لدعم المتطلبات المتخصصة ببعض التطبيقات بشكل أفضل. وفيما يلي بعض الأمثلة على هذه التطبيقات:</div>
+      <div class="simple">اليوم أنظمة قواعد البيانات بتنضاف عليها <b>توسعات <span class="en">(Extensions)</span></b> لتخدم تطبيقات إلها حاجات خاصة. كبوس على الأمثلة الأربعة:</div>
+      <div class="items">
+        <details class="it"><summary>تخزين واسترجاع الصور والفيديو</summary><div class="b">
+          <div class="dr">تخزين واسترجاع الصور، بما في ذلك الصور الإخبارية أو الشخصية الممسوحة ضوئيًا، والصور الفوتوغرافية الملتقطة عبر الأقمار الصناعية، والصور من الإجراءات الطبية مثل الأشعة السينية والتصوير بالرنين المغناطيسي. وكذلك مقاطع الفيديو من الكاميرات الرقمية الإخبارية أو الشخصية.</div>
+          <div class="simple">قواعد بيانات بتخزن صور (أخبار، شخصية ممسوحة، أقمار صناعية، أشعة ورنين) وفيديو، وبتجيبها وقت تحتاجها.</div>
+          <div class="exm">أرشيف مشفى بتفتح فيه ملف المريض بتطلعلك صور الأشعة تبعه.</div>
+        </div></details>
+        <details class="it"><summary>قواعد المعرفة واستخراج البيانات <span class="en">(Data Mining)</span></summary><div class="b">
+          <div class="dr">قواعد المعرفة وتطبيقات استخراج البيانات التي تحلل كميات كبيرة من البيانات بحثًا عن حالات حدوث أنماط أو علاقات معينة، وتحديد الأنماط غير العادية في مجالات مثل استخدام بطاقات الائتمان.</div>
+          <div class="simple">برامج بتفلّي كميات هائلة من البيانات لتلاقي <b>أنماط <span class="en">(Patterns)</span></b> أو علاقات، وتكشف الشي الغريب.</div>
+          <div class="exm">البنك بيلاحظ إنه بطاقتك انسحب منها مبلغ كبير بدولة تانية الساعة 3 الفجر، فبيوقفها.</div>
+        </div></details>
+        <details class="it"><summary>التطبيقات المكانية <span class="en">(Spatial)</span></summary><div class="b">
+          <div class="dr">التطبيقات المكانية التي تخزن المواقع المكانية للبيانات، مثل معلومات الطقس، والخرائط المستخدمة في أنظمة المعلومات الجغرافية، وفي أنظمة الملاحة بالسيارات.</div>
+          <div class="simple">بتخزن <b>وين</b> الشي موجود (إحداثيات، مواقع).</div>
+          <div class="exm">الـ <span class="en">GPS</span> بالسيارة بيسأل: «شو أقرب كازية لموقعي؟»</div>
+        </div></details>
+        <details class="it"><summary>تطبيقات السلاسل الزمنية <span class="en">(Time Series)</span></summary><div class="b">
+          <div class="dr">تطبيقات السلاسل الزمنية التي تخزن المعلومات مثل البيانات الاقتصادية في نقاط زمنية منتظمة، مثل المبيعات اليومية وأرقام الناتج القومي الإجمالي الشهري.</div>
+          <div class="simple">بيانات بتنسجل كل فترة ثابتة (كل يوم، كل شهر) لنشوف كيف عم تتغير مع الوقت.</div>
+          <div class="exm">مبيعات محل كل يوم، أو سعر الصرف كل ساعة.</div>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mem">هرمي/شبكي (مخلوط مع التخزين) ← علائقي (فصل + رياضيات + لغة استعلام) ← غرضي التوجه (80s) ← ويب و<span class="en">XML</span> (90s) ← توسعات (صور، تنقيب، مكاني، زمني).</div>
+<div class="conc">كل مرحلة إجت لتحل مشكلة اللي قبلها. أهم نقلة كانت العلائقية لأنها فصلت التمثيل المفاهيمي عن التخزين المادي.</div>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section class="sec" id="s-def">
+<h2>تعريفات أولية</h2>
+<p class="ex">هي أهم مصطلحات المادة كلها. كبوس على كل تعريف:</p>
+<div class="items">
+<details class="it"><summary>قاعدة المعطيات <span class="en">(DB)</span></summary><div class="b">
+<div class="dr">قاعدة المعطيات (<span class="en">DB</span>): عبارة عن مجموعة متماسكة منطقيًا من البيانات ذات الصلة ومعنى متأصل.</div>
+<div class="simple"><span class="en">DB = Database</span>. مو أي كومة بيانات: لازم تكون <b>مرتبطة ببعض</b> و<b>إلها معنى</b> مع بعض.</div>
+<div class="exm">بيانات طلاب وكورسات وعلامات جامعة = قاعدة معطيات. أما «رقم تلفون + اسم فيلم + درجة حرارة» عشوائيين = مو قاعدة معطيات.</div>
+</div></details>
+<details class="it"><summary>المعطيات <span class="en">(Data)</span></summary><div class="b">
+<div class="dr">المعطيات (<span class="en">Data</span>): الحقائق المعروفة التي يمكن تسجيلها والتي تحمل معنى واضح.</div>
+<div class="simple">أي حقيقة فينا نسجلها وإلها معنى.</div>
+<div class="exm">«اسم الطالب: سارة»، «علامتها: 87».</div>
+</div></details>
+<details class="it"><summary>العالم المصغّر <span class="en">(Miniworld)</span></summary><div class="b">
+<div class="dr">تسمى أحيانًا العالم المصغر وتنعكس التغييرات التي تطرأ على العالم الصغير (جزء من العالم الواقعي والمعطيات المخزنة في قاعدة البيانات هي عنه) في قاعدة البيانات.</div>
+<div class="note">الجملة ناقصة بدايتها (ما بتقول شو اللي «تسمى أحياناً العالم المصغر»). المعنى المقصود: قاعدة البيانات بتمثل جزء من العالم الواقعي، وهاد الجزء بيسموه العالم المصغّر، وأي تغيير فيه بينعكس على قاعدة البيانات.</div>
+<div class="simple">العالم المصغّر = القطعة من الواقع اللي قاعدة البيانات عم تحكي عنها. إذا تغيّر شي فيها، لازم يتغير بالقاعدة كمان.</div>
+<div class="exm">العالم المصغّر لقاعدة بيانات الجامعة = الجامعة. سجّل طالب جديد بالواقع؟ لازم ينضاف سجله بالقاعدة.</div>
+</div></details>
+<details class="it"><summary>الغرض المحدد</summary><div class="b">
+<div class="dr">يتم تصميم قاعدة البيانات وبناؤها وتزويدها بالبيانات لغرض محدد.</div>
+<div class="simple">ما منعمل قاعدة بيانات «هيك وخلص». في هدف ومستخدمين بعينهم، وعلى أساسه منصمم.</div>
+<div class="exm">قاعدة بيانات صيدلية هدفها: تتبع الأدوية والمخزون والمبيعات.</div>
+</div></details>
+<details class="it"><summary>نظام إدارة قاعدة المعطيات <span class="en">(DBMS)</span></summary><div class="b">
+<div class="dr">نظام إدارة قاعدة المعطيات (<span class="en">DBMS</span>): عبارة عن مجموعة من البرامج تعمل كوسيط بين المستخدم النهائي وقاعدة البيانات؛ يسهل على المستخدمين عمليات تعريف قواعد البيانات وإنشائها ومعالجتها وصيانتها ومشاركتها بين مختلف المستخدمين والتطبيقات. يدير بنية قاعدة البيانات ويتحكم في الوصول إلى البيانات المخزنة فيها. يستقبل طلبات التطبيق ويُترجمها إلى العمليات اللازمة لتنفيذها؛ ويُخفي تعقيد برامج التطبيق الداخلية لقاعدة البيانات عن المستخدمين النهائيين.</div>
+<div class="simple"><span class="en">DBMS = Database Management System</span>. هو <b>البرنامج الوسيط</b>: إنت ما بتحكي مع الملفات على القرص مباشرة، بتحكي معه وهو بيتصرف. شغلاته: تعريف، إنشاء، معالجة، صيانة، مشاركة، إدارة البنية، التحكم بالوصول، ترجمة الطلبات لعمليات، وإخفاء التعقيد.</div>
+<div class="exm"><span class="en">MySQL</span> و<span class="en">Oracle</span> و<span class="en">SQL Server</span> و<span class="en">PostgreSQL</span> كلها <span class="en">DBMS</span>.</div>
+<div class="mem"><span class="en">DBMS</span> متل موظف الأرشيف: إنت بتطلب الملف، هو بيعرف وين محطوط وبيجيبلك ياه، وما بيخليك تفوت لجوا.</div>
+</div></details>
+<details class="it"><summary>نظام قاعدة المعطيات <span class="en">(Database System)</span></summary><div class="b">
+<div class="dr">نظام قاعدة المعطيات (<span class="en">Database System</span>): هو مجموع نظام إدارة قاعدة المعطيات مع المعطيات بحد ذاتها. وأحيانا تنضم إليهم التطبيقات</div>
+<div class="simple">نظام قاعدة المعطيات = <span class="en">DBMS</span> + البيانات نفسها (+ أحياناً التطبيقات).</div>
+<div class="exm">نظام المكتبة الكامل: <span class="en">MySQL</span> + بيانات الكتب والاستعارات + برنامج الإعارة.</div>
+<div class="mem">انتبه للفرق: <span class="en">DB</span> = البيانات. <span class="en">DBMS</span> = البرنامج. <span class="en">Database System</span> = الاتنين مع بعض.</div>
+</div></details>
+<details class="it"><summary>الكتالوج والبيانات الوصفية (ميتا-داتا)</summary><div class="b">
+<div class="dr">يتم تخزين تعريف قاعدة البيانات أو المعلومات الوصفية بواسطة نظام إدارة قواعد البيانات في شكل كتالوج أو قاموس لقاعدة البيانات؛ ويطلق عليه اسم <b>البيانات الوصفية (ميتا-داتا)</b></div>
+<div class="simple"><b>ميتا-داتا <span class="en">(Metadata)</span></b> = «بيانات عن البيانات». <span class="en">DBMS</span> بيخزن وصف القاعدة (شو الجداول، شو الأعمدة، شو أنواعها) بـ <b>كتالوج <span class="en">(Catalog)</span></b> أو <b>قاموس <span class="en">(Data Dictionary)</span></b>.</div>
+<div class="exm">البيانات: «سارة، 87». الميتا-داتا: «جدول STUDENT فيه عمود name نوعه نص، وعمود grade نوعه رقم».</div>
+</div></details>
+</div>
+
+<div class="diag" id="sys">
+  <div class="cap">رسمة: كيف بيمشي طلب جوّا نظام قاعدة المعطيات <span class="tag">للتوضيح</span></div>
+  <p class="ex" style="margin-top:0">الرسمة مو بالمحاضرة، بس مبنية على التعريفات اللي فوق. امشِ بالأزرار أو كبوس على أي مربع.</p>
+  <div class="sysbox">
+    <span class="lbl">نظام قاعدة المعطيات (Database System)</span>
+    <button class="nd" data-k="u">المستخدمون / المبرمجون<small>Users / Programmers</small></button>
+    <div class="arr" data-a="u-app">↓</div>
+    <button class="nd" data-k="app">برامج التطبيق / الاستعلامات<small>Application Programs / Queries</small></button>
+    <div class="arr" data-a="app-qp">↓</div>
+    <div class="dbmsbox">
+      <span class="lbl">DBMS</span>
+      <button class="nd" data-k="qp">برنامج معالجة الاستعلامات والبرامج<small>بيستقبل الطلب وبيترجمه لعمليات</small></button>
+      <div class="arr" data-a="qp-acc">↓</div>
+      <button class="nd" data-k="acc">برنامج الوصول للمعطيات المخزنة<small>Stored Data Access</small></button>
+    </div>
+    <div class="arr" data-a="acc-st">↓ ↓</div>
+    <div class="two">
+      <button class="nd" data-k="cat">الكتالوج<small>تعريف القاعدة (ميتا-داتا)</small></button>
+      <button class="nd" data-k="db">قاعدة المعطيات المخزنة<small>Stored Database</small></button>
+    </div>
+  </div>
+  <div class="ctl"><button class="btn" id="sprev">السابقة</button><button class="btn pri" id="snext">الخطوة التالية</button><span class="cnt" id="scnt"></span></div>
+  <div class="panel" id="spanel"></div>
+</div>
+<div class="conc">قاعدة المعطيات = بيانات مترابطة بمعنى ولغرض محدد عن عالم مصغّر. <span class="en">DBMS</span> = البرنامج الوسيط اللي بيديرها، وبيخزن وصفها (ميتا-داتا) بالكتالوج. والاتنين مع بعض = نظام قاعدة المعطيات.</div>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section class="sec" id="s-func">
+<h2>وظائف أنظمة إدارة قواعد المعطيات <span class="en">(DBMS)</span></h2>
+<p class="ex">شو بيعمل <span class="en">DBMS</span> فعلياً؟ المحاضرة بتعطي وظائف أساسية، وبعدين خصائص وميزات أخرى:</p>
+<h3>الوظائف الأساسية</h3>
+<div class="items">
+<details class="it"><summary>بناء أو تحميل قاعدة المعطيات</summary><div class="b">
+<div class="dr">بناء أو تحميل قاعدة المعطيات إلى وسط ثاني للحفظ</div>
+<div class="simple">تعبئة القاعدة بالبيانات وتخزينها على وسط تخزين دائم (قرص) اسمه «<b>وسط ثانوي <span class="en">(Secondary storage)</span></b>».</div>
+<div class="exm">أول ما تشغّل نظام المكتبة، بتحمّل بيانات 10,000 كتاب على القرص.</div>
+</div></details>
+<details class="it"><summary>استغلال (التحكم بـ) قاعدة المعطيات</summary><div class="b">
+<div class="dr">استغلال (التحكم بـ) قاعدة المعطيات: بطلب الارجاع، توليد التقارير، الادخال، الحذف والتعديل للمحتويات.</div>
+<div class="simple">يعني <b>معالجة <span class="en">(Manipulation)</span></b> البيانات: <b>استرجاع <span class="en">(Retrieval)</span></b>، تقارير، <b>إدخال <span class="en">(Insert)</span></b>، <b>حذف <span class="en">(Delete)</span></b>، <b>تعديل <span class="en">(Update)</span></b>.</div>
+<div class="exm">«جيبلي الكتب المعارة» = استرجاع. «طبعلي تقرير الشهر» = تقرير. «ضيف كتاب» = إدخال.</div>
+</div></details>
+<details class="it"><summary>توازي المعالجة والمشاركة</summary><div class="b">
+<div class="dr">توازي معالجة المعطيات ومشاركتها بين مجموعة من المستخدمين والبرامج – حتى حفظ كل المعطيات الصالحة والمتسقة.</div>
+<div class="simple">كذا مستخدم وبرنامج بيشتغلوا على البيانات <b>بنفس الوقت <span class="en">(Concurrent)</span></b>، و<span class="en">DBMS</span> بيضمن إنه البيانات تضل صحيحة و<b>متسقة <span class="en">(Consistent)</span></b>.</div>
+<div class="exm">اتنين بيسحبوا من نفس الحساب البنكي بنفس اللحظة: <span class="en">DBMS</span> بيرتبهم لحتى ما يطلع الرصيد غلط.</div>
+</div></details>
+</div>
+
+<h3>خصائص وميزات أخرى</h3>
+<div class="dr">وتتضمن الوظائف المهمة الأخرى التي يوفرها نظام إدارة قواعد البيانات حماية قاعدة البيانات وصيانتها لفترة طويلة من الزمن. وتتضمن الحماية حماية النظام:</div>
+<div class="items">
+<details class="it"><summary>حماية النظام: ضد عطل الأجهزة أو البرامج</summary><div class="b">
+<div class="dr">ضد عطل الأجهزة أو البرامج (أو الأعطال) والحماية الأمنية</div>
+<div class="simple">إذا انقطعت الكهربا أو ضرب القرص أو علّق البرنامج، <span class="en">DBMS</span> لازم يحمي البيانات وما تضيع.</div>
+<div class="exm">انقطعت الكهربا بنص عملية تحويل مصاري: لما يرجع النظام، يا العملية بتكمل كلها يا بتنلغى كلها.</div>
+</div></details>
+<details class="it"><summary>الحماية الأمنية: ضد الدخول غير المسموح</summary><div class="b">
+<div class="dr">ضد لمنع الدخول غير المسموح والغير مصرح به أو الضار.</div>
+<div class="note">«ضد لمنع» تكرار بالصياغة، والمقصود «لمنع الدخول…» أو «ضد الدخول…».</div>
+<div class="simple">ما حدا بيفوت على البيانات إلا إذا عنده صلاحية، وما حدا بيأذيها.</div>
+<div class="exm">الطالب بيشوف علاماته بس، ما بيقدر يعدّلها.</div>
+</div></details>
+<details class="it"><summary>الصيانة: تطوّر النظام مع الزمن</summary><div class="b">
+<div class="dr">وقد يكون لقاعدة البيانات الكبيرة النموذجية دورة حياة تمتد لعدة سنوات، لذا يجب أن يكون نظام إدارة قواعد البيانات قادرًا على <b>صيانة</b> نظام قاعدة البيانات من خلال السماح للنظام بالتطور مع تغير المتطلبات بمرور الوقت.</div>
+<div class="simple">قاعدة بيانات كبيرة بتعيش سنين، والمتطلبات بتتغير. فـ <span class="en">DBMS</span> لازم يسمح إنها تتطور بدون ما نهدها ونبنيها من جديد.</div>
+<div class="exm">بعد 5 سنين صارت الجامعة بدها تخزن إيميل الطالب: منضيف عمود جديد والنظام بيكمل عادي.</div>
+</div></details>
+<details class="it"><summary>تنشيط المعالجة</summary><div class="b">
+<div class="dr">تنشيط المعالجة للحصول على النشاط الداخلي للمعطيات</div>
+<div class="simple"><b>المعالجة النشطة <span class="en">(Active processing)</span></b>: القاعدة نفسها بتعمل أفعال داخلية لحالها لما يصير حدث معين، بدون ما حدا يطلب.</div>
+<div class="exm">لما الكمية بالمخزن تنزل تحت 10، القاعدة لحالها بتسجل طلب شراء جديد.</div>
+</div></details>
+<details class="it"><summary>تقديم المعطيات بعروض مرئية</summary><div class="b">
+<div class="dr">تقديم المعطيات بعروض مرئية.</div>
+<div class="simple">عرض البيانات بشكل مرئي <span class="en">(Presentation &amp; Visualization)</span>: جداول مرتبة، رسوم بيانية…</div>
+<div class="exm">لوحة بترسم مبيعات كل شهر كأعمدة.</div>
+</div></details>
+</div>
+<div class="mem">أساسي 3: <b>بناء</b> + <b>معالجة</b> + <b>توازي ومشاركة</b>. ومعها: <b>حماية</b> (أعطال + أمن) + <b>صيانة</b> + <b>نشاط داخلي</b> + <b>عرض مرئي</b>.</div>
+<div class="conc"><span class="en">DBMS</span> بيبني القاعدة، بيعالج بياناتها، بيشاركها بين الكل بأمان، بيحميها من الأعطال والمتطفلين، بيخليها تتطور سنين، وبيعرضها بشكل مرئي.</div>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section class="sec" id="s-ex">
+<h2>مثال لقاعدة معطيات</h2>
+<div class="dr">
+العالم الصغير مثلاً: جزء من وسط الجامعة<br>
+بعض كائنات العالم الصغير:<br>
+- طلاب/كورسات/ قسم (جزء) من الكورسات<br>
+- مديريات (أكاديمية)<br>
+- مدربين<br>
+ملاحظة: مما أعلاه نستطيع أن نشرح العلاقة بين الكائنات لنموذج المعطيات
+</div>
+<div class="dr">
+بعض العالم الصغير- الارتباطات:<br>
+- أجزاء (أقسام) من كورسات محددة<br>
+- طلاب يلتحقون بالأقسام<br>
+- كورسات لديها شروط أولية<br>
+- مدرب يعلم الأقسام<br>
+- الكورسات تقدمها المديريات<br>
+- الطلاب هم الأهم في المديريات<br>
+ملاحظة: ماذكر أعلاه يمكن أن يشرح في العلاقة بين الكائنات لنموذج المعطيات
+</div>
+<p class="ex">العالم المصغّر هون هو الجامعة. فيه <b>كائنات <span class="en">(Entities)</span></b> وفي <b>ارتباطات <span class="en">(Relationships)</span></b> بينها، وهاد بالضبط اللي بيوصفه <b>نموذج المعطيات <span class="en">(Data Model)</span></b>.</p>
+<div class="note">انتبه للمصطلحات: «قسم» هون يعني <span class="en">Section</span> (شعبة أو جزء من كورس، متل «فئة 1»)، و«مديرية أكاديمية» يعني <span class="en">Department</span> (القسم الأكاديمي، متل قسم هندسة البرمجيات).</div>
+<div class="note">«الطلاب هم الأهم في المديريات» على الأغلب ترجمة غلط لـ <span class="en">«Students major in departments»</span>، يعني «الطلاب بيتخصصوا بالأقسام الأكاديمية». <span class="en">major</span> هون فعل «يتخصص»، مو «الأهم». اعتمدت المعنى الصحيح بالرسمة.</div>
+
+<div class="diag" id="er">
+  <div class="cap">رسمة العالم المصغّر: الكائنات والارتباطات</div>
+  <p class="ex" style="margin-top:0">كبوس على أي كائن ليتلوّن مع ارتباطاته، أو امشِ على الارتباطات بزر «الخطوة التالية».</p>
+  <svg class="er" viewBox="0 0 395 500" role="img" aria-label="مخطط كائنات الجامعة">
+    <g class="rel" data-r="r6"><path d="M75 200 L180 40"/><text x="108" y="118">يتخصص في</text></g>
+    <g class="rel" data-r="r5"><path d="M285 200 L180 40"/><text x="250" y="118">تقدّم</text></g>
+    <g class="rel" data-r="r2"><path d="M75 200 L180 330"/><text x="112" y="272">يلتحق بـ</text></g>
+    <g class="rel" data-r="r1"><path d="M285 200 L180 330"/><text x="256" y="272">جزء من</text></g>
+    <g class="rel" data-r="r4"><path d="M180 460 L180 330"/><text x="180" y="400">يعلّم</text></g>
+    <g class="rel" data-r="r3"><path d="M330 172 C 330 120, 390 125, 390 180 C 390 215, 370 214, 352 210"/><text x="352" y="128">شرط أولي</text></g>
+    <g class="ent" data-e="dep" tabindex="0"><rect x="95" y="12" width="170" height="56"/><text x="180" y="37">مديرية أكاديمية</text><text class="s" x="180" y="57">DEPARTMENT</text></g>
+    <g class="ent" data-e="stu" tabindex="0"><rect x="8" y="172" width="134" height="56"/><text x="75" y="197">طالب</text><text class="s" x="75" y="217">STUDENT</text></g>
+    <g class="ent" data-e="crs" tabindex="0"><rect x="218" y="172" width="134" height="56"/><text x="285" y="197">كورس</text><text class="s" x="285" y="217">COURSE</text></g>
+    <g class="ent" data-e="sec" tabindex="0"><rect x="100" y="302" width="160" height="56"/><text x="180" y="327">قسم (شعبة)</text><text class="s" x="180" y="347">SECTION</text></g>
+    <g class="ent" data-e="ins" tabindex="0"><rect x="110" y="432" width="140" height="56"/><text x="180" y="457">مدرّب</text><text class="s" x="180" y="477">INSTRUCTOR</text></g>
+  </svg>
+  <div class="ctl"><button class="btn" id="eprev">السابقة</button><button class="btn pri" id="enext">الخطوة التالية</button><span class="cnt" id="ecnt"></span></div>
+  <div class="panel" id="epanel"></div>
+</div>
+<div class="conc">أي قاعدة بيانات منبلّش فيها بتحديد <b>الكائنات</b> بالعالم المصغّر و<b>الارتباطات</b> بينها. وهاد أساس مخطط <span class="en">ERD</span> اللي رح نتعلمه.</div>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section class="sec" id="s-char">
+<h2>الخاصيات الرئيسية لنهج قواعد المعطيات</h2>
+<div class="dr">هناك عدد من الخصائص التي تميز نهج قاعدة المعطيات عن نهج البرمجة بالملفات الأقدم كثيرًا</div>
+<div class="dr">في معالجة الملفات التقليدية، يقوم كل مستخدم بتعريف وتنفيذ الملفات المطلوبة لتطبيق برمجي معين كجزء من برمجة التطبيق. أما في نهج قاعدة المعطيات، يحتفظ مستودع واحد بالبيانات التي يتم تعريفها مرة واحدة ثم يتم الوصول إليها من قبل مستخدمين مختلفين.</div>
+<div class="dr">في معالجة الملفات التقليدية، يكون تعريف البيانات عادةً جزءًا من برامج التطبيق نفسها. وبالتالي، فإن هذه البرامج مقيدة بالعمل مع قاعدة بيانات واحدة فقط محددة، يتم إعلان بنيتها في برامج التطبيق</div>
+<div class="dr">يمكن لبرنامج <span class="en">DBMS</span> الوصول إلى قواعد بيانات متنوعة عن طريق استخراج تعريفات قاعدة البيانات من الكتالوج واستخدام هذه التعريفات</div>
+
+<div class="rule">بالملفات التعريف جوّا كل برنامج، وبقاعدة المعطيات التعريف مرة وحدة بالكتالوج والكل بيستخدمه.</div>
+<div class="swipe">↔ اسحب الجدول يمين ويسار لتشوفه كامل</div>
+<div class="cmpw"><div class="cmp">
+  <div class="row head"><div class="k">وجه المقارنة</div><div class="a">معالجة الملفات التقليدية</div><div class="bb">نهج قاعدة المعطيات</div></div>
+  <div class="row"><div class="k">مين بيعرّف البيانات؟</div><div class="a">كل مستخدم بيعرّف وبينفذ الملفات المطلوبة لتطبيقه كجزء من برمجة التطبيق</div><div class="bb">مستودع واحد بيحتفظ بالبيانات، معرّفة مرة وحدة، والوصول إلها من مستخدمين مختلفين</div></div>
+  <div class="row"><div class="k">وين التعريف؟</div><div class="a">جزء من برامج التطبيق نفسها</div><div class="bb">بالكتالوج (ميتا-داتا)</div></div>
+  <div class="row"><div class="k">مع كم قاعدة بيشتغل البرنامج؟</div><div class="a">مقيد بقاعدة بيانات وحدة محددة، بنيتها معلنة جوّا البرنامج</div><div class="bb"><span class="en">DBMS</span> بيوصل لقواعد متنوعة عن طريق استخراج التعريفات من الكتالوج</div></div>
+</div></div>
+
+<p class="ex">هلق الخاصيات نفسها، كبوس على كل وحدة:</p>
+<div class="items">
+<details class="it"><summary>1. طبيعة الوصف الذاتي <span class="en">(Self-describing)</span></summary><div class="b">
+<div class="dr">طبيعة الوصف الذاتي لنظام قاعدة المعطيات ويحتفظ به في كتلوج <span class="en">DBMS</span> حيث يحتفظ بوصف <span class="en">DB</span> و هذا الوصف يدعى بـ ( ميتا- داتا) وهو يتيح لبرمجيات نظام إدارة قواعد المعطيات بالعمل مع مختلف قواعد المعطيات.</div>
+<div class="simple">القاعدة <b>بتوصف حالها بحالها</b>: وصفها (ميتا-داتا) مخزّن جوّا الكتالوج. فـ <span class="en">DBMS</span> واحد بيقدر يشتغل مع أي قاعدة لأنه بيقرا وصفها.</div>
+<div class="exm">نفس <span class="en">MySQL</span> بيشغّل قاعدة مكتبة وقاعدة مشفى، لأنه كل قاعدة معها كتالوج بيقلّه شو فيها.</div>
+<div class="mem">متل علبة دوا عليها ورقة النشرة: أي حدا بيقرا النشرة بيعرف شو جواها.</div>
+</div></details>
+<details class="it"><summary>2. العزل بين البرامج والمعطيات <span class="en">(Program-data independence)</span></summary><div class="b">
+<div class="dr">العزل بين البرامج والمعطيات (يدعى العزل بين البرامج والمعطيات باستقلالية البرامج والمعطيات وهي تسمح بتغيير المعطيات، البنى والعمليات بدون أن تتغير برامج <span class="en">DBMS</span> المسؤولة عن الوصول إلى المعطيات)،</div>
+<div class="simple">فينا نغير بنية البيانات (نضيف عمود مثلاً) <b>بدون</b> ما نعدّل البرامج اللي بتوصل للبيانات. لأنه البنية بالكتالوج، مو محفورة جوّا البرنامج. وهاد بالضبط اللي كان ناقص بالأنظمة الهرمية والشبكية (شوف التطور التاريخي).</div>
+<div class="exm">ضفنا عمود «إيميل» لجدول الطلاب: برنامج كشف العلامات بيضل شغال متل ما هو.</div>
+</div></details>
+<details class="it"><summary>3. دعم وجهات نظر متعددة للبيانات <span class="en">(Multiple views)</span></summary><div class="b">
+<div class="dr">دعم وجهات نظر متعددة للبيانات</div>
+<div class="dr">يدعم المشاهدات المختلفة للمعطيات: كل مستخدم يرى مشاهدة مختلفة من قاعدة المعطيات التي تصف فقط المعطيات التي تهم هذا المستخدم.</div>
+<div class="simple">كل مستخدم بيشوف «<b>مشاهدة <span class="en">(View)</span></b>» خاصة فيه: بس البيانات اللي بتهمه، من نفس القاعدة. جرّبها بالأداة تحت.</div>
+<div class="exm">المحاسب بيشوف الرسوم، والمكتبة بتشوف الاسم والرقم بس، ونفس الجدول.</div>
+</div></details>
+<details class="it"><summary>4. مشاركة المعطيات ومعالجة المعاملات متعددة المستخدمين</summary><div class="b">
+<div class="dr">مشاركة المعطيات ومعالجة المعاملات متعددة المستخدمين وتضمن <span class="en">DBMS</span> أن كل مناقلة تنفذ بشكل صحيح وبشكل كامل.</div>
+<div class="simple">كتار بيشتغلوا على نفس البيانات بنفس الوقت. كل عملية اسمها <b>مناقلة / معاملة <span class="en">(Transaction)</span></b>، و<span class="en">DBMS</span> بيضمن إنها تتنفذ <b>صح</b> و<b>كاملة</b> (يا كلها يا ولا شي).</div>
+<div class="exm">تحويل 100 من حساب أ لحساب ب: إما الخصم والإضافة بيصيروا الاتنين، أو ولا واحد.</div>
+</div></details>
+<details class="it"><summary>5. تجريد المعطيات <span class="en">(Data abstraction)</span></summary><div class="b">
+<div class="dr">تجريد المعطيات: يستخدم نموذج المعطيات لإخفاء تفاصيل الحفظ (الخزن) ويقدم للمستخدم الرؤيا المفاهيمية لـ <span class="en">DB</span></div>
+<div class="simple">المستخدم بيشوف <b>المفهوم</b> (جداول: طلاب، كورسات) وما بيشوف <b>التخزين</b> (بايتات، قطاعات قرص). <b>نموذج المعطيات <span class="en">(Data Model)</span></b> هو اللي بيخبّي هالتفاصيل.</div>
+<div class="exm">إنت بتشوف «جدول طلاب فيه 3 أعمدة»، وما بتعرف إذا مخزن بملف واحد أو عشرة.</div>
+<div class="mem">متل السيارة: بتسوق بالمقود والدواسات، وما بتحتاج تعرف كيف بيشتغل المحرك.</div>
+</div></details>
+</div>
+
+<div class="diag" id="views">
+  <div class="cap">جرّب: نفس الجدول، مشاهدات مختلفة <span class="tag">للتوضيح</span></div>
+  <div class="ctl" id="vbtns"></div>
+  <div class="tw"><table class="t" id="vtab"></table></div>
+  <div class="panel" id="vmsg"></div>
+</div>
+<div class="conc">نهج قاعدة المعطيات بيختلف عن الملفات بخمس أشياء: بيوصف حاله بالكتالوج، البرامج معزولة عن البيانات، كل مستخدم إله مشاهدته، مشاركة مع مناقلات صحيحة وكاملة، وتجريد بيخبّي التخزين.</div>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section class="sec" id="s-users">
+<h2>مستخدمو قواعد المعطيات</h2>
+<div class="dr">يقسم المستخدمون إلى من فعلا يدير ويتحكم ويستخدم المحتوى بشكل مباشر (الجهات الفاعلة في المشهد على المنصة) ومن يستطيع أن يطور <span class="en">DB</span> وبرمجيات <span class="en">DBMS</span> لتكون مصممة وقابلة للتنفيذ (يدعون العاملون خلف الكواليس).</div>
+<p class="ex">يعني في فئتين كبار: ناس <b>على المنصة <span class="en">(Actors on the scene)</span></b> بيشتغلوا على محتوى القاعدة، وناس <b>خلف الكواليس <span class="en">(Workers behind the scene)</span></b> بيبنوا البرنامج والأدوات والبيئة.</p>
+
+<div class="rule">اللي على المنصة بيهمهم محتوى القاعدة، واللي خلف الكواليس ما بيهمهم المحتوى، بيهمهم نظام <span class="en">DBMS</span> وبيئته.</div>
+<div class="swipe">↔ اسحب الجدول يمين ويسار لتشوفه كامل</div>
+<div class="cmpw"><div class="cmp">
+  <div class="row head"><div class="k">وجه المقارنة</div><div class="a">الجهات الفاعلة على المنصة</div><div class="bb">العاملون خلف الكواليس</div></div>
+  <div class="row"><div class="k">شو بيعملوا؟</div><div class="a">بيديروا ويتحكموا ويستخدموا المحتوى بشكل مباشر</div><div class="bb">بيطوروا <span class="en">DB</span> وبرمجيات <span class="en">DBMS</span> لتكون مصممة وقابلة للتنفيذ</div></div>
+  <div class="row"><div class="k">محتوى القاعدة</div><div class="a">هو شغلهم</div><div class="bb">لا يهتمون عادةً بمحتوى قاعدة البيانات نفسه</div></div>
+  <div class="row"><div class="k">مين هنن؟</div><div class="a"><span class="en">DBA</span>، المصممون، المستخدمون النهائيون، محللو النظام والمبرمجون</div><div class="bb">مصممو ومنفذو <span class="en">DBMS</span>، مطورو الأدوات، المشغلون وموظفو الصيانة</div></div>
+</div></div>
+
+<div class="diag" id="users">
+  <div class="cap">شجرة المستخدمين: كبوس على أي واحد</div>
+  <div class="tree"><ul>
+    <li><button class="nd" data-k="root">مستخدمو قواعد المعطيات</button>
+      <ul>
+        <li><button class="nd" data-k="g1">1- الجهات الفاعلة في المشهد على المنصة</button>
+          <ul>
+            <li><button class="nd" data-k="dba">مدير قواعد المعطيات <span class="en">(DBA)</span></button></li>
+            <li><button class="nd" data-k="des">مصممو قاعدة المعطيات</button></li>
+            <li><button class="nd" data-k="end">المستخدم الأخير <span class="en">(End-user)</span></button>
+              <ul>
+                <li><button class="nd" data-k="cas">العاديون <span class="en">(Casual)</span></button></li>
+                <li><button class="nd" data-k="nai">السذج أو المعياريون <span class="en">(Naive)</span></button></li>
+                <li><button class="nd" data-k="sop">المتمرسون <span class="en">(Sophisticated)</span></button></li>
+                <li><button class="nd" data-k="sta">المستقلون <span class="en">(Stand-alone)</span></button></li>
+              </ul>
+            </li>
+            <li><button class="nd" data-k="sa">محللو النظام ومبرمجو التطبيقات</button></li>
+          </ul>
+        </li>
+        <li><button class="nd" data-k="g2">العاملون خلف الكواليس</button>
+          <ul>
+            <li><button class="nd" data-k="impl">مصممو ومنفذو نظام إدارة قواعد البيانات</button></li>
+            <li><button class="nd" data-k="tool">مطورو الأدوات</button></li>
+            <li><button class="nd" data-k="ops">المشغلون وموظفو الصيانة</button></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul></div>
+  <div class="ctl"><button class="btn" id="uprev">السابقة</button><button class="btn pri" id="unext">الخطوة التالية</button><span class="cnt" id="ucnt"></span></div>
+  <div class="panel" id="upanel"></div>
+  <div hidden id="udata">
+    <div data-k="root">
+      <div class="dr">يقسم المستخدمون إلى من فعلا يدير ويتحكم ويستخدم المحتوى بشكل مباشر (الجهات الفاعلة في المشهد على المنصة) ومن يستطيع أن يطور <span class="en">DB</span> وبرمجيات <span class="en">DBMS</span> لتكون مصممة وقابلة للتنفيذ (يدعون العاملون خلف الكواليس).</div>
+      <div class="simple">فئتين: على المنصة، وخلف الكواليس.</div>
+    </div>
+    <div data-k="g1">
+      <div class="dr">1- المستخدمون من الجهات الفاعلة في المشهد على المنصة:</div>
+      <div class="simple">هدول اللي شغلهم اليومي على القاعدة ومحتواها: المدير، المصممين، المستخدمين النهائيين، ومحللي النظام والمبرمجين.</div>
+      <div class="exm">بمسرحية: الممثلين اللي على الخشبة والجمهور شايفهم.</div>
+    </div>
+    <div data-k="dba">
+      <div class="dr">مدير قواعد المعطيات: (<span class="en">DBA</span>) مسؤول عن المورد الأساسي للنظام الذي هو قاعدة البيانات نفسها، وعن المورد الثانوي هو نظام إدارة قواعد البيانات والبرامج ذات الصلة. مسؤول عن تفويض الدخول إلى قاعدة المعطيات لتنسيق ورصد استخدامها وطلب الموارد البرمجية والعتادية ومراقبتها ورصدها بفعالية في العمليات. مسؤول قاعدة البيانات مسؤول عن مشاكل مثل خروقات الأمان ووقت استجابة النظام الضعيف.</div>
+      <div class="simple"><span class="en">DBA = Database Administrator</span>. مسؤول عن: القاعدة نفسها (مورد أساسي) و<span class="en">DBMS</span> والبرامج (مورد ثانوي)، مين بيفوت وبأي صلاحية، تنسيق ومراقبة الاستخدام، طلب برمجيات وعتاد، وأي خرق أمني أو بطء.</div>
+      <div class="exm">النظام صار بطيء الصبح؟ الـ <span class="en">DBA</span> بيتحقق. موظف جديد بدو صلاحية؟ الـ <span class="en">DBA</span> بيعطيه.</div>
+      <div class="mem">الـ <span class="en">DBA</span> = «حارس ومدير البناية»: المفاتيح، الصيانة، والأمن.</div>
+    </div>
+    <div data-k="des">
+      <div class="dr">مصممو قاعدة المعطيات: <span class="en">DB Designers</span> مسؤولون عن تحديد المحتوى، بنية وقيود والوظائف والمداولات على قاعدة المعطيات. يجب أن يتواصلوا مع المستخدم الأخير ويفهموا متطلباته وإنشاء تصميم يلبي هذه المتطلبات.</div>
+      <div class="simple">بيقرروا شو بدنا نخزن، كيف شكله (البنية)، شو القيود <span class="en">(Constraints)</span>، وشو الوظائف والمناقلات <span class="en">(Transactions)</span>. ولازم يقعدوا مع المستخدمين ويفهموا شو بدهم قبل ما يصمموا.</div>
+      <div class="exm">مصمم بيسأل الصيدلي: «شو بتحتاج تعرف عن كل دوا؟» وبعدين بيصمم الجداول.</div>
+      <div class="mem">المصمم = «المهندس المعماري» اللي بيرسم المخطط قبل البنا.</div>
+    </div>
+    <div data-k="end">
+      <div class="dr">المستخدم الأخير (<span class="en">End-user</span>): المستخدمون النهائيون هم الأشخاص الذين تتطلب وظائفهم الوصول إلى قاعدة البيانات للاستعلام وإنشاء التقارير والبعض منهم بشكل فعلي يحدث قاعدة المعطيات.</div>
+      <div class="simple">اللي شغلهم بيحتاج يسألوا القاعدة ويطلعوا تقارير، وبعضهم كمان بيعدّل فيها. وهنن 4 أنواع (تحت بالشجرة).</div>
+      <div class="exm">موظف البنك، المدير، المهندس، وإنت ببرنامج الضرايب.</div>
+    </div>
+    <div data-k="cas">
+      <div class="dr">المستخدمون النهائيون العاديون(<span class="en">casual</span>): يدخلون أحيانًا إلى قاعدة البيانات، ولكن قد يحتاجون إلى معلومات مختلفة في كل مرة. يستخدمون لغة استعلام قاعدة بيانات متطورة لتحديد طلباتهم وهم عادةً مديرون متوسطو المستوى أو رفيعو المستوى أومتصفحون عرضيون آخرون.</div>
+      <div class="simple">بيفوتوا <b>أحياناً</b>، وكل مرة بدهم شي <b>مختلف</b>، فبيستخدموا لغة استعلام متطورة. غالباً مدراء (متوسطين أو كبار) أو متصفحين عرضيين.</div>
+      <div class="exm">مدير فرع بيفوت آخر الشهر وبيسأل: «شو أكتر منتج انباع بحلب الشهر الماضي؟»</div>
+    </div>
+    <div data-k="nai">
+      <div class="dr">المستخدمون النهائيون السذج (<span class="en">Naive</span>) أو المعياريون ويشكلون نسبة كبيرة من مستخدمي قواعد البيانات النهائيين. وتتمحور وظيفتهم الرئيسية حول الاستعلام وتحديث قاعدة البيانات باستمرار، باستخدام أنواع قياسية من الاستعلامات والتحديثات - تسمى <b>المناقلات المعلبة</b> - والتي تم برمجتها واختبارها بعناية. وتتنوع المهام التي يؤديها هؤلاء المستخدمون:</div>
+      <div class="simple">هنن <b>الأكترية</b>. شغلهم استعلام وتحديث <b>دائم</b>، بس بعمليات <b>جاهزة ثابتة</b> اسمها <b>المناقلات المعلبة <span class="en">(Canned transactions)</span></b>: حدا برمجها واختبرها، وهنن بس بيكبسوا. أمثلة المحاضرة:</div>
+      <div class="items">
+        <details class="it"><summary>أمناء الصناديق في البنوك</summary><div class="b"><div class="dr">أمناء الصناديق في البنوك يتحققون من أرصدة الحسابات ويقومون بتسجيل عمليات السحب والإيداع.</div><div class="simple">موظف الصندوق: بيشوف رصيدك، وبيسجل سحب أو إيداع من شاشة جاهزة.</div></div></details>
+        <details class="it"><summary>وكلاء الحجز</summary><div class="b"><div class="dr">وكلاء الحجز لشركات الطيران والفنادق وشركات تأجير السيارات يتحققون من توافر طلب معين ويقومون بالحجز.</div><div class="simple">بيشوف إذا في مقعد أو غرفة أو سيارة فاضية، وبيحجز.</div></div></details>
+        <details class="it"><summary>موظفو محطات الاستقبال لشركات الشحن</summary><div class="b"><div class="dr">الموظفون في محطات الاستقبال لشركات الشحن يقومون بإدخال هويات الطرود عبر الرموز الشريطية والمعلومات الوصفية من خلال الأزرار لتحديث قاعدة بيانات مركزية للطرود المستلمة والمرسلة.</div><div class="simple">بيقرا <b>الباركود <span class="en">(Barcode)</span></b> تبع الطرد وبيكبس أزرار، فبتتحدث قاعدة بيانات مركزية للطرود.</div></div></details>
+      </div>
+      <div class="mem">«ساذج» هون مو إهانة: يعني ما بيحتاج يعرف شي عن القاعدة، بس بيكبس زر جاهز.</div>
+    </div>
+    <div data-k="sop">
+      <div class="dr">المستخدمون النهائيون المتمرسون (<span class="en">Sophisticated</span>): المهندسين والعلماء ومحللي الأعمال وغيرهم ممن يتعرفون تمامًا على مرافق نظام إدارة قواعد البيانات من أجل تنفيذ تطبيقاتهم الخاصة لتلبية متطلباتهم المعقدة. الكثيرون يستخدمون أدوات تشبه صيغة حزم البرمجة التي تعمل مع قواعد المعطيات المخزنة.</div>
+      <div class="simple">بيعرفوا إمكانيات <span class="en">DBMS</span> منيح، وبيبنوا تطبيقاتهم الخاصة لحاجات معقدة، وكتير منهم بيستخدموا أدوات قريبة من البرمجة.</div>
+      <div class="exm">محلل بيانات بيكتب استعلامات <span class="en">SQL</span> معقدة وسكربت <span class="en">Python</span> ليحلل سلوك الزبائن.</div>
+    </div>
+    <div data-k="sta">
+      <div class="dr">المستخدمون المستقلون: <span class="en">stand-alone</span><br>المستخدمون المستقلون يحتفظون بقواعد البيانات الشخصية باستخدام حزم البرامج التطبيقية الجاهزة التي توفر واجهات سهلة الاستخدام تعتمد على القوائم أو تعتمد على الرسومات. ومن الأمثلة على ذلك مستخدم حزمة برامج ضريبية التي تخزن مجموعة متنوعة من البيانات المالية الشخصية لأغراض ضريبية.</div>
+      <div class="simple">عندهم قاعدة بيانات <b>شخصية</b>، بيستخدموها ببرنامج جاهز فيه قوائم أو واجهة رسومية سهلة.</div>
+      <div class="exm">مثال المحاضرة هو برنامج الضرايب. ومثال تاني: برنامج بتسجل فيه مصاريفك الشهرية.</div>
+    </div>
+    <div data-k="sa">
+      <div class="dr">محللو النظام ومبرمجو التطبيقات (مهندسو البرمجيات)<br>يحدد محللو النظام متطلبات المستخدمين النهائيين، وخاصة المستخدمين النهائيين السذج والمستخدمين ذوي المعايير، ويطورون مواصفات للمعاملات الجاهزة القياسية التي تلبي هذه المتطلبات. ينفذ مبرمجو التطبيقات هذه المواصفات كبرامج؛ ثم يختبرون هذه المعاملات الجاهزة ويصححونها ويوثقونها ويحافظون عليها. يجب أن يكون هؤلاء المحللون والمبرمجون - الذين يشار إليهم عادةً باسم <b>مطوري البرمجيات أو مهندسي البرمجيات</b> - على دراية بمجموعة كاملة من القدرات التي يوفرها نظام إدارة قواعد البيانات لإنجاز مهامهم.</div>
+      <div class="simple"><b>المحلل <span class="en">(System Analyst)</span></b> بيفهم شو بدهم المستخدمين (خصوصاً السذج/المعياريين) وبيكتب <b>مواصفات</b> المناقلات المعلبة. <b>المبرمج <span class="en">(Application Programmer)</span></b> بيحوّل المواصفات لبرامج، وبيختبرها ويصححها ويوثقها ويصونها. والاتنين لازم يعرفوا كل إمكانيات <span class="en">DBMS</span>.</div>
+      <div class="exm">المحلل بيكتب: «شاشة إيداع: رقم حساب + مبلغ ← زيادة الرصيد». المبرمج بيبرمجها، وموظف الصندوق (الساذج) بيستخدمها.</div>
+      <div class="mem">سلسلة: محلل بيكتب المواصفة ← مبرمج بيبنيها ← المستخدم الساذج بيكبسها.</div>
+    </div>
+    <div data-k="g2">
+      <div class="dr">العاملون خلف الكواليس<br>بالإضافة إلى أولئك الذين يصممون ويستخدمون ويديرون قاعدة البيانات، يرتبط آخرون بتصميم وتطوير وتشغيل بيئة برنامج ونظام نظام إدارة قواعد البيانات. لايهتم هؤلاء الأشخاص عادةً بمحتوى قاعدة البيانات نفسه. نطلق عليهم اسم العاملين خلف الكواليس، وهم يشملون الفئات التالية:</div>
+      <div class="simple">ناس شغلهم <b>برنامج <span class="en">DBMS</span> وبيئته</b>، مو البيانات اللي جوّا.</div>
+      <div class="exm">بمسرحية: عمال الإضاءة والديكور. ما بيطلعوا عالخشبة، بس بدونهم ما في عرض.</div>
+    </div>
+    <div data-k="impl">
+      <div class="dr">مصممو ومنفذو نظام إدارة قواعد البيانات يقومون بتصميم وتنفيذ وحدات وواجهات نظام إدارة قواعد البيانات كحزمة برمجية.</div>
+      <div class="simple">اللي بيبنوا الـ <span class="en">DBMS</span> نفسه كبرنامج: وحداته <span class="en">(Modules)</span> وواجهاته <span class="en">(Interfaces)</span>.</div>
+      <div class="exm">فريق مطوري <span class="en">PostgreSQL</span>.</div>
+    </div>
+    <div data-k="tool">
+      <div class="dr">مطورو الأدوات يقومون بتصميم وتنفيذ الأدوات - حزم البرامج التي تسهل نمذجة وتصميم قواعد البيانات، وتصميم نظام قواعد البيانات، وتحسين الأداء</div>
+      <div class="simple">بيعملوا <b>أدوات <span class="en">(Tools)</span></b> مساعدة: للنمذجة والتصميم وتحسين الأداء.</div>
+      <div class="exm">برنامج بترسم فيه <span class="en">ERD</span> وبيطلعلك الجداول أوتوماتيك.</div>
+    </div>
+    <div data-k="ops">
+      <div class="dr">المشغلون وموظفو الصيانة (موظفو إدارة النظام) مسؤولين عن التشغيل والصيانة الفعلية لبيئة الأجهزة والبرامج لنظام قاعدة البيانات.</div>
+      <div class="simple">بيشغّلوا وبيصونوا <b>الأجهزة والبرامج</b> اللي عليها النظام. اسمهم كمان «موظفو إدارة النظام <span class="en">(System administration)</span>».</div>
+      <div class="exm">موظف بيبدّل قرص خربان بالسيرفر أو بيحدّث نظام التشغيل.</div>
+    </div>
+  </div>
+</div>
+<div class="mem">على المنصة: <b>مدير، مصمم، نهائي (عادي/ساذج/متمرس/مستقل)، محلل ومبرمج</b>. خلف الكواليس: <b>بناة DBMS، مطورو أدوات، مشغلون وصيانة</b>.</div>
+<div class="conc">كل نوع مستخدم إله علاقة مختلفة مع القاعدة: اللي على المنصة بيشتغلوا على المحتوى، واللي خلف الكواليس بيبنوا ويشغّلوا النظام نفسه.</div>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section class="sec" id="s-pros">
+<h2>الإيجابيات من استخدام نهج قاعدة المعطيات</h2>
+<p class="ex">ليش منستعمل قواعد البيانات أصلاً؟ هي الإيجابيات، كبوس على كل وحدة:</p>
+<div class="items">
+<details class="it"><summary>التحكم في التكرار <span class="en">(Data redundancy)</span></summary><div class="b">
+<div class="dr">التحكم في التكرار(<span class="en">data redundancy</span>) وبفائض المعطيات المخزنة والتحكم بجهد تطويرها وصيانتها.</div>
+<div class="simple">ما منخزن نفس المعلومة كذا مرة بلا داعي، فبيخف التخزين وبيخف شغل التطوير والصيانة. (متل أداة «تعديل الاسم» بقسم المقارنة فوق.)</div>
+<div class="exm">عنوان الطالب مخزن مرة وحدة، مو بملف التسجيل وملف السكن وملف المكتبة.</div>
+</div></details>
+<details class="it"><summary>تناسق البيانات <span class="en">(Data consistency)</span></summary><div class="b">
+<div class="dr">تناسق البيانات (<span class="en">Data consistency</span>)</div>
+<div class="simple">ما في نسختين متناقضتين لنفس المعلومة.</div>
+<div class="exm">ما بيصير اسمك «أحمد» بالتسجيل و«أحمد محمود» بالمحاسبة.</div>
+</div></details>
+<details class="it"><summary>استقلالية البيانات <span class="en">(Data independence)</span></summary><div class="b">
+<div class="dr">استقلالية البيانات (<span class="en">Data independence</span>)</div>
+<div class="simple">نفس فكرة «العزل بين البرامج والمعطيات»: منغير البنية بدون ما نغير البرامج.</div>
+<div class="exm">ضفنا عمود، والبرامج القديمة بتضل شغالة.</div>
+</div></details>
+<details class="it"><summary>مشاركة المعطيات <span class="en">(Data Sharing)</span></summary><div class="b">
+<div class="dr">مشاركة المعطيات بين الكثير من المستخدمين (<span class="en">Data Sharing</span>)</div>
+<div class="simple">نفس البيانات بيستخدمها كتير من المستخدمين.</div>
+<div class="exm">الأستاذ والطالب والإدارة كلهم بيشوفوا نفس جدول العلامات (كل واحد بصلاحيته).</div>
+</div></details>
+<details class="it"><summary>الحد من الدخول غير المسموح وتوحيد الأمن والخصوصية والتكامل</summary><div class="b">
+<div class="dr">الحد من الدخول غير المسموح إلى المعطيات، وجعل جوانب السرية والخصوصية والتكامل متناسقة ومتماثلة (<span class="en">Uniform security, privacy and integrity</span>)</div>
+<div class="simple">بيمنع اللي ما إله صلاحية، وبيطبق قواعد <b>أمن <span class="en">(Security)</span></b> و<b>خصوصية <span class="en">(Privacy)</span></b> و<b>تكامل <span class="en">(Integrity)</span></b> وحدة على الكل، بدل ما كل برنامج إله قواعده.</div>
+<div class="exm">قاعدة وحدة: «العلامات ما بيعدلها إلا الأستاذ»، مطبقة على كل البرامج.</div>
+</div></details>
+<details class="it"><summary>أماكن تخزين لكتل البرمجيات</summary><div class="b">
+<div class="dr">إعطاء أماكن تخزين موثوقة لكتل البرمجيات.</div>
+<div class="note">على الأغلب ترجمة لـ <span class="en">«Providing persistent storage for program objects»</span>، يعني «تخزين دائم لكائنات البرامج». <span class="en">persistent</span> معناها «دائم/مستمر» مو «موثوق».</div>
+<div class="simple">البرنامج عنده كائنات <span class="en">(Objects)</span> بالذاكرة بتروح لما يسكّر. قاعدة البيانات بتحفظها بشكل دائم لترجع تلاقيها.</div>
+<div class="exm">لعبة بتحفظ «كائن اللاعب» (المستوى، النقاط) بالقاعدة، وبكرا بتكمل من محل ما وقفت.</div>
+</div></details>
+<details class="it"><summary>بنى تخزين وتقنيات بحث لمعالجة الاستعلامات بكفاءة</summary><div class="b">
+<div class="dr">توفير بنى للتخزين وتقنيات البحث لمعالجة الاستعلامات بكفاءة.</div>
+<div class="simple">عندها طرق تخزين وبحث ذكية متل <b>الفهارس <span class="en">(Indexes)</span></b> لتجاوب بسرعة.</div>
+<div class="exm">بدل ما تدور على طالب بين مليون سطر واحد واحد، الفهرس بيوصلك عليه فوراً.</div>
+</div></details>
+<details class="it"><summary>النسخ الاحتياطي والاستعادة</summary><div class="b">
+<div class="dr">تقديم خدمة النسخ الاحتياطي والاستعادة.</div>
+<div class="simple"><b>نسخ احتياطي <span class="en">(Backup)</span></b> و<b>استعادة <span class="en">(Recovery)</span></b> بعد أي عطل.</div>
+<div class="exm">ضرب السيرفر؟ منرجع البيانات من نسخة البارحة.</div>
+</div></details>
+<details class="it"><summary>واجهات متعددة لمختلف المستخدمين</summary><div class="b">
+<div class="dr">تقديم العديد من الواجهات لمختلف مستويات المستخدمين.</div>
+<div class="simple">كل نوع مستخدم إله واجهة تناسبه (متذكر أنواع المستخدمين؟).</div>
+<div class="exm">الساذج: شاشة أزرار. المتمرس: <span class="en">SQL</span>. المستقل: قوائم ورسومات.</div>
+</div></details>
+<details class="it"><summary>عرض الروابط بين المعطيات</summary><div class="b">
+<div class="dr">عرض مجموعة من الروابط بين المعطيات.</div>
+<div class="simple">بتقدر تمثل علاقات (حتى المعقدة) بين البيانات.</div>
+<div class="exm">متل رسمة الطلاب والكورسات والمدربين بالمثال فوق.</div>
+</div></details>
+<details class="it"><summary>فرض قيود التكامل وتكامل البيانات <span class="en">(Data Integration)</span></summary><div class="b">
+<div class="dr">التكامل القيود القسري على قاعدة المعطيات وتكامل البيانات (<span class="en">Data Integration</span>)</div>
+<div class="simple">بتفرض <b>قيود تكامل <span class="en">(Integrity constraints)</span></b> إجبارية، فما بتقبل بيانات غلط. وبتجمع البيانات المرتبطة مع بعض.</div>
+<div class="exm">قيد: «العلامة بين 0 و100». حدا دخّل 150؟ القاعدة بترفض.</div>
+</div></details>
+<details class="it"><summary>الاستنتاج والإجراءات باستخدام القواعد</summary><div class="b">
+<div class="dr">السماح بالاستنتاج والاخراجات المنطقية (النتائج) والاجراءات باستخدام القواعد.</div>
+<div class="simple">فيك تحط <b>قواعد <span class="en">(Rules)</span></b> والقاعدة بتستنتج معلومات جديدة أو بتعمل إجراء لحالها.</div>
+<div class="exm">قاعدة: «إذا معدل الطالب فوق 85 ← بيدخل لائحة الشرف». ما حدا بيكتبها بإيده.</div>
+</div></details>
+<details class="it"><summary>آثار إضافية مفيدة لمعظم المؤسسات</summary><div class="b">
+<div class="dr">الآثار الاضافية لاستخدام النهج المفيدة لمعظم المؤسسات من مرونة وتوافر المعلومات المحدثة و سهولة تطوير وبناء التطبيقات (<span class="en">Ease of application development</span>) وتوحيد البيانات والتطبيقات.</div>
+<div class="simple">فوق كل شي: <b>مرونة</b>، معلومات <b>محدثة</b> دايماً، <b>سهولة بناء التطبيقات</b>، و<b>توحيد</b> البيانات والتطبيقات. وهي مشروحة بالقسم الجاي.</div>
+<div class="exm">برنامج جديد للجامعة؟ ما بيحتاج يعمل بياناته من الصفر، بيستخدم القاعدة الموجودة.</div>
+</div></details>
+</div>
+<div class="conc">قاعدة المعطيات بتقلل التكرار، بتحافظ على التناسق والاستقلالية، بتشارك وتحمي، بتخزن وبتبحث بكفاءة، بتعمل نسخ احتياطي، بتعطي واجهات لكل مستخدم، بتمثل الروابط، بتفرض القيود، وبتستنتج بالقواعد.</div>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section class="sec" id="s-extra">
+<h2>نتيجة إضافية من استخدام نهج قاعدة المعطيات</h2>
+<div class="items">
+<details class="it"><summary>المرونة</summary><div class="b">
+<div class="dr"><b>المرونة</b>: قد يكون من الضروري تغيير بنية قاعدة البيانات مع تغير المتطلبات.</div>
+<div class="simple">المتطلبات بتتغير، والقاعدة بتسمح بتغيير بنيتها معها.</div>
+<div class="exm">صارت الجامعة تقبل طلاب أونلاين: منضيف حقل «نوع الدراسة».</div>
+</div></details>
+<details class="it"><summary>توافر المعلومات المحدثة</summary><div class="b">
+<div class="dr"><b>توافر المعلومات المحدثة</b>. يجعل نظام إدارة قواعد البيانات قاعدة البيانات متاحة لجميع المستخدمين. وبمجرد تطبيق تحديث مستخدم واحد على قاعدة البيانات، يمكن لجميع المستخدمين الآخرين رؤية هذا التحديث على الفور. امكانية توفيرمعلومات حتى تاريخه – من المهم جدا لأنظمة المداولات الآنية، مثل أنظمة الحجزللسيارات والفنادق والطيران وقواعد بيانات البنوك، ويتحقق ذلك من خلال أنظمة التحكم في التزامن واسترداد البيانات الخاصة بنظام إدارة قواعد البيانات.</div>
+<div class="simple">أي تعديل بيعمله واحد، <b>الكل بيشوفه فوراً</b>. هاد ضروري كتير لـ <b>أنظمة المناقلات الآنية <span class="en">(Online transaction systems)</span></b>: حجوزات وبنوك. والسر: <b>التحكم بالتزامن <span class="en">(Concurrency control)</span></b> و<b>الاسترداد <span class="en">(Recovery)</span></b>.</div>
+<div class="exm">حجزت آخر مقعد بالطيارة؟ الوكيل التاني فوراً بيشوف «ما في مقاعد».</div>
+</div></details>
+<details class="it"><summary>توفير المعايير وتنفيذها</summary><div class="b">
+<div class="dr"><b>توفير المعاييروتنفيذها</b>: بتوحيد البيانات والتطبيقات، وبالتالي تقليل مقدار التداخل غير الضروري بين أنشطة موظفي معالجة البيانات في مشاريع أو أقسام مختلفة وكذلك التكرار بين التطبيقات.</div>
+<div class="simple">لما نوحّد البيانات والتطبيقات تحت <b>معايير <span class="en">(Standards)</span></b> وحدة، بيخف التداخل بين شغل الأقسام وبيخف التكرار بين التطبيقات.</div>
+<div class="exm">كل الأقسام بتكتب التاريخ بنفس الصيغة وبتستخدم نفس رقم الطالب، فما في لخبطة.</div>
+</div></details>
+</div>
+<div class="conc">فوق الإيجابيات: القاعدة مرنة مع تغير المتطلبات، معلوماتها محدثة للكل لحظياً، وبتفرض معايير بتقلل التداخل والتكرار.</div>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section class="sec" id="s-not">
+<h2>متى لا نستخدم <span class="en">DBMS</span></h2>
+<p class="ex"><span class="en">DBMS</span> مو دايماً الحل. المحاضرة بتعطي 3 مجموعات: الكلفة، متى ما في داعي إله، ومتى ما بيكفي.</p>
+<h3>الكلفة</h3>
+<div class="items">
+<details class="it"><summary>المثبط الرئيسي: الكلفة</summary><div class="b">
+<div class="dr">المثبط الرئيسي هو الكلفة من استخدام <span class="en">DBMS</span></div>
+<div class="simple">أكبر شي بيخلي الناس ما تستخدم <span class="en">DBMS</span>: <b>الكلفة</b>.</div>
+</div></details>
+<details class="it"><summary>استثمارات مرتفعة بالبداية</summary><div class="b">
+<div class="dr">الاستثمارات المرتفعة في البداية وامكانية الحاجة إلى عتاديات إضافية.</div>
+<div class="simple">بدك تدفع كتير بالأول (رخص، تدريب) وممكن تحتاج <b>عتاد <span class="en">(Hardware)</span></b> إضافي.</div>
+<div class="exm">سيرفر جديد + رخصة <span class="en">Oracle</span> + تدريب موظفين.</div>
+</div></details>
+<details class="it"><summary>نفقات إضافية للتزويد بالوظائف</summary><div class="b">
+<div class="dr">نفقات مرتفعة بالتزويد عموماً، بالأمن، المراقبة المتوازية، الاستعادة وتكامل الوظائف.</div>
+<div class="note">على الأغلب ترجمة لـ <span class="en">«Overhead for providing generality, security, concurrency control, recovery, and integrity functions»</span>. يعني «عموماً» هون اسم وظيفة: <b>العمومية <span class="en">(Generality)</span></b>، و«المراقبة المتوازية» = <b>التحكم بالتزامن <span class="en">(Concurrency control)</span></b>.</div>
+<div class="simple"><span class="en">DBMS</span> بيعمل شغلات كتير (أمن، تزامن، استعادة، تكامل، وإنه يكون عام لكل شي)، وهي الشغلات إلها <b>حمل إضافي <span class="en">(Overhead)</span></b> بالسرعة والموارد، حتى لو إنت ما بحاجتها.</div>
+<div class="exm">تطبيق صغير لحفظ 20 رقم تلفون، ما بيحتاج كل هالآليات.</div>
+</div></details>
+</div>
+<h3>متى <span class="en">DBMS</span> ليست ضرورية؟</h3>
+<div class="items">
+<details class="it"><summary>قاعدة وتطبيقات بسيطة وثابتة</summary><div class="b">
+<div class="dr">إذا كانت قاعدة المعطيات والتطبيقات بسيطة ومعرفة بشكل جيد ولايتوقع تغييرها.</div>
+<div class="simple">إذا كل شي بسيط وواضح وما رح يتغير، ملف عادي بيكفي.</div>
+<div class="exm">ملف إعدادات لبرنامج صغير.</div>
+</div></details>
+<details class="it"><summary>متطلبات زمن حقيقي صارمة</summary><div class="b">
+<div class="dr">إذا لانلتقي هناك بطلبات مشددة (صارمة) في الزمن الحقيقي لأن <span class="en">DBMS</span> عالية الكلفة.</div>
+<div class="note">الصياغة ملخبطة. على الأغلب المقصود: <span class="en">«When there are stringent real-time requirements that may not be met because of DBMS overhead»</span>، يعني «لما يكون في متطلبات زمن حقيقي صارمة ما رح نقدر نلبيها بسبب الحمل الإضافي تبع <span class="en">DBMS</span>».</div>
+<div class="simple">إذا النظام لازم يرد بأجزاء من الثانية بشكل صارم، الحمل الإضافي تبع <span class="en">DBMS</span> ممكن يبطّئه، فما منستخدمه.</div>
+<div class="exm">نظام وسادة الأمان بالسيارة: لازم يقرر بميلي ثانية، ما في وقت لـ <span class="en">DBMS</span>.</div>
+</div></details>
+<details class="it"><summary>ما في حاجة لعدة مستخدمين</summary><div class="b">
+<div class="dr">عندما لاتوجد حاجة لدخول مستخدمين متعددين إلى المعطيات.</div>
+<div class="simple">إذا شخص واحد بس بيستخدم البيانات، ميزة المشاركة ما إلها لزوم.</div>
+<div class="exm">ملف ملاحظاتك الشخصية.</div>
+</div></details>
+</div>
+<h3>عند احتمال أن <span class="en">DBMS</span> لاتكفي</h3>
+<div class="dr">عند احتمال أن <span class="en">DBMS</span> لاتكفي.</div>
+<div class="items">
+<details class="it"><summary>معطيات معقدة والنمذجة محدودة</summary><div class="b">
+<div class="dr">إذا كان نظام قاعدة المعطيات لايستطيع معالجة المعطيات المعقدة لأن النمذجة محدودة.</div>
+<div class="simple">بعض البيانات أعقد من إنه يمثلها نموذج <span class="en">DBMS</span> المتاح.</div>
+<div class="exm">بيانات تصميم هندسي متداخلة جداً (تذكّر ليش طلعت <span class="en">OODBs</span>).</div>
+</div></details>
+<details class="it"><summary>عمليات خاصة غير مدعومة</summary><div class="b">
+<div class="dr">إذا كان يلزم للمستخدم عمليات خاصة غير مدعومة من قبل <span class="en">DBMS</span>.</div>
+<div class="simple">المستخدم بده عمليات <span class="en">DBMS</span> أصلاً ما بيدعمها.</div>
+<div class="exm">عملية تحليل صور طبية خاصة ما في منها بلغة الاستعلام.</div>
+</div></details>
+</div>
+
+<div class="rule">قبل ما تختار <span class="en">DBMS</span> اسأل: هل الكلفة بتستاهل؟ وهل هو ضروري؟ وهل بيكفي؟</div>
+<div class="swipe">↔ اسحب الجدول يمين ويسار لتشوفه كامل</div>
+<div class="cmpw"><div class="cmp">
+  <div class="row head"><div class="k">الحالة</div><div class="a">ليست ضرورية</div><div class="bb">لا تكفي</div></div>
+  <div class="row"><div class="k">المعنى</div><div class="a">المشكلة أبسط من <span class="en">DBMS</span></div><div class="bb">المشكلة أعقد من <span class="en">DBMS</span></div></div>
+  <div class="row"><div class="k">الحالات</div><div class="a">بسيطة ومعرفة وثابتة • زمن حقيقي صارم • ما في عدة مستخدمين</div><div class="bb">نمذجة محدودة لمعطيات معقدة • عمليات خاصة غير مدعومة</div></div>
+</div></div>
+<div class="conc">منتجنب <span class="en">DBMS</span> إذا كلفته أكبر من فايدته، أو إذا المشكلة أبسط من إنها تحتاجه، أو أعقد من إنه يغطيها.</div>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section class="sec" id="s-quiz">
+<h2>اختبر حالك <span class="tag">الأسئلة من عندي، مبنية على المحاضرة</span></h2>
+<p class="ex">المحاضرة ما فيها تمارين، فهي أسئلة اختيار من متعدد لتتأكد إنك حافظ وفاهم. <span id="score"></span></p>
+<div id="quiz"></div>
+<div class="ctl"><button class="btn pri" id="solbtn">اعرض الحل الكامل</button><button class="btn" id="qreset">أعد الاختبار</button></div>
+<div id="sol" class="panel"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ===== أداة التكرار ===== */
+(function(){
+  var OLD="أحمد", NEW="أحمد محمود";
+  var progs=["شؤون الطلاب","المحاسبة","المكتبة"];
+  var files, db, changed;
+  function reset(){ files=progs.map(function(){return OLD}); db=OLD; changed=false; draw(); }
+  function distinct(a){ var s={}; a.forEach(function(x){s[x]=1}); return Object.keys(s).length; }
+  function draw(){
+    $("#rf").innerHTML=progs.map(function(p,i){return '<div class="file'+(files[i]!==OLD?' chg':'')+'"><b>ملف '+p+'</b>'+files[i]+'</div>'}).join("");
+    $("#rd").innerHTML=progs.map(function(p){return '<div class="file'+(db!==OLD?' chg':'')+'"><b>برنامج '+p+' بيقرا</b>'+db+'</div>'}).join("");
+    var fCopies=files.length, dCopies=1, fd=distinct(files);
+    var m='<b>عدد النسخ المخزنة من الاسم:</b> بالملفات '+fCopies+'، بقاعدة البيانات '+dCopies+'.<br>';
+    if(!changed){ m+='كل شي متطابق هلق. كبوس الزر لنغيّر الاسم.'; }
+    else{
+      m+='<b>بالملفات:</b> صار عنا <span class="bad">'+fd+' قيم مختلفة</span> لنفس الطالب ('+Object.keys(files.reduce(function(o,x){o[x]=1;return o},{})).join(" / ")+'). هاد تكرار خرّب دقة المعلومة.<br>';
+      m+='<b>بقاعدة البيانات:</b> <span class="ok">'+1+' قيمة وحدة</span> والكل شاف التعديل فوراً.';
+    }
+    $("#rmsg").innerHTML=m;
+    $("#rbtn").disabled=changed;
+  }
+  $("#rbtn").addEventListener("click",function(){ files[0]=NEW; db=NEW; changed=true; draw(); });
+  $("#rreset").addEventListener("click",reset);
+  reset();
+})();
+
+/* ===== stepper عام ===== */
+function stepper(o){
+  var i=-1;
+  function go(n){
+    i=Math.max(0,Math.min(o.n-1,n));
+    o.show(i);
+    if(o.cnt) o.cnt.textContent="الخطوة "+(i+1)+" من "+o.n;
+    if(o.prev) o.prev.disabled=(i<=0);
+    if(o.next) o.next.disabled=(i>=o.n-1);
+  }
+  if(o.next) o.next.addEventListener("click",function(){go(i+1)});
+  if(o.prev) o.prev.addEventListener("click",function(){go(i-1)});
+  if(o.prev) o.prev.disabled=true;
+  if(o.cnt) o.cnt.textContent="0 من "+o.n;
+  return {go:go,get:function(){return i}};
+}
+
+/* ===== الخط الزمني ===== */
+(function(){
+  var nodes=$$("#tl .nd");
+  var data={}; $$("#hdata>[data-i]").forEach(function(d){data[d.getAttribute("data-i")]=d.innerHTML});
+  $("#hpanel").innerHTML='<p>كبوس «الخطوة التالية» لتبلّش من أول مرحلة.</p>';
+  var s=stepper({n:nodes.length,next:$("#hnext"),prev:$("#hprev"),cnt:$("#hcnt"),show:function(i){
+    nodes.forEach(function(nd,j){nd.classList.toggle("on",j===i);nd.classList.toggle("path",j<i)});
+    $("#hpanel").innerHTML=data[i];
+  }});
+  nodes.forEach(function(nd,j){nd.addEventListener("click",function(){s.go(j)})});
+})();
+
+/* ===== مخطط نظام قاعدة المعطيات ===== */
+(function(){
+  var info={
+    u:"<b>المستخدمون / المبرمجون:</b> هنن اللي بيطلبوا. ما بيحكوا مع القرص مباشرة أبداً.",
+    app:"<b>برامج التطبيق / الاستعلامات:</b> الطلب بيوصل عبر برنامج أو استعلام متل <span class='en'>SELECT</span>.",
+    qp:"<b>معالجة الاستعلامات (جوّا DBMS):</b> «يستقبل طلبات التطبيق ويُترجمها إلى العمليات اللازمة لتنفيذها».",
+    acc:"<b>الوصول للمعطيات المخزنة (جوّا DBMS):</b> «يدير بنية قاعدة البيانات ويتحكم في الوصول إلى البيانات المخزنة فيها».",
+    cat:"<b>الكتالوج:</b> فيه تعريف القاعدة (الميتا-داتا): شو الجداول وشو أعمدتها. <span class='en'>DBMS</span> بيقراه ليعرف كيف يوصل للبيانات.",
+    db:"<b>قاعدة المعطيات المخزنة:</b> البيانات نفسها على القرص."
+  };
+  var steps=[
+    {k:["u"],a:[],t:"1. المستخدم بيطلب شي، مثلاً: «بدي علامات الطالبة سارة»."},
+    {k:["app"],a:["u-app"],t:"2. الطلب بيمشي عبر برنامج التطبيق أو كاستعلام."},
+    {k:["qp"],a:["app-qp"],t:"3. <span class='en'>DBMS</span> بيستقبل الطلب وبيترجمه لعمليات (هون دوره كوسيط)."},
+    {k:["acc","cat"],a:["qp-acc","acc-st"],t:"4. قبل ما يوصل للبيانات، بيقرا <b>تعريفها من الكتالوج</b>: وين جدول العلامات وشو أعمدته."},
+    {k:["acc","db"],a:["qp-acc","acc-st"],t:"5. بيوصل للمعطيات المخزنة وبيجيب العلامات."},
+    {k:["u","app"],a:[],t:"6. النتيجة بترجع للمستخدم، وهو ما عرف شي عن التخزين. هاد هو «إخفاء التعقيد». وكل اللي جوّا الإطار المنقط = <b>نظام قاعدة المعطيات</b>."}
+  ];
+  var nds=$$("#sys .nd"), arrs=$$("#sys .arr");
+  function hl(keys,ar){
+    nds.forEach(function(n){n.classList.toggle("on",keys.indexOf(n.getAttribute("data-k"))>=0)});
+    arrs.forEach(function(a){a.classList.toggle("on",ar.indexOf(a.getAttribute("data-a"))>=0)});
+  }
+  $("#spanel").innerHTML="<p>كبوس «الخطوة التالية» لتشوف طلب ماشي بالنظام، أو كبوس على أي مربع لتعرف شو هو.</p>";
+  stepper({n:steps.length,next:$("#snext"),prev:$("#sprev"),cnt:$("#scnt"),show:function(i){
+    hl(steps[i].k,steps[i].a); $("#spanel").innerHTML="<p>"+steps[i].t+"</p>";
+  }});
+  nds.forEach(function(n){n.addEventListener("click",function(){var k=n.getAttribute("data-k");hl([k],[]);$("#spanel").innerHTML="<p>"+info[k]+"</p>";})});
+})();
+
+/* ===== مخطط العالم المصغّر ===== */
+(function(){
+  var ent={dep:"مديرية أكاديمية (DEPARTMENT)",stu:"طالب (STUDENT)",crs:"كورس (COURSE)",sec:"قسم/شعبة (SECTION)",ins:"مدرّب (INSTRUCTOR)"};
+  var rels=[
+    {r:"r1",e:["sec","crs"],dr:"أجزاء (أقسام) من كورسات محددة",t:"كل <b>قسم/شعبة</b> هو جزء من <b>كورس</b> محدد. مثلاً كورس «قواعد معطيات» إله شعبة 1 وشعبة 2."},
+    {r:"r2",e:["stu","sec"],dr:"طلاب يلتحقون بالأقسام",t:"<b>الطالب</b> بيسجّل بـ <b>شعبة</b>، مو بالكورس بشكل عام."},
+    {r:"r3",e:["crs"],dr:"كورسات لديها شروط أولية",t:"<b>كورس</b> إله <b>كورس تاني</b> كشرط أولي <span class='en'>(Prerequisite)</span>. لهيك الارتباط من الكورس لنفسه."},
+    {r:"r4",e:["ins","sec"],dr:"مدرب يعلم الأقسام",t:"<b>المدرّب</b> بيعلّم <b>شعب</b>."},
+    {r:"r5",e:["dep","crs"],dr:"الكورسات تقدمها المديريات",t:"<b>المديرية الأكاديمية</b> هي اللي بتقدّم <b>الكورس</b>."},
+    {r:"r6",e:["stu","dep"],dr:"الطلاب هم الأهم في المديريات",t:"<b>الطالب</b> بيتخصص <span class='en'>(major)</span> بـ <b>مديرية أكاديمية</b>. (شوف الملاحظة على الترجمة فوق.)"}
+  ];
+  var G=$$("#er .ent"), R=$$("#er .rel");
+  function hl(es,rs){
+    G.forEach(function(g){g.classList.toggle("on",es.indexOf(g.getAttribute("data-e"))>=0)});
+    R.forEach(function(g){g.classList.toggle("on",rs.indexOf(g.getAttribute("data-r"))>=0)});
+  }
+  function relHtml(x){return '<div class="dr">'+x.dr+'</div><p>'+x.t+'</p>'}
+  $("#epanel").innerHTML="<p>5 كائنات و6 ارتباطات. كبوس على أي كائن أو امشِ بالأزرار.</p>";
+  stepper({n:rels.length,next:$("#enext"),prev:$("#eprev"),cnt:$("#ecnt"),show:function(i){
+    hl(rels[i].e,[rels[i].r]); $("#epanel").innerHTML=relHtml(rels[i]);
+  }});
+  G.forEach(function(g){
+    function act(){
+      var e=g.getAttribute("data-e");
+      var mine=rels.filter(function(x){return x.e.indexOf(e)>=0});
+      hl([e],mine.map(function(x){return x.r}));
+      $("#epanel").innerHTML="<p><b>"+ent[e]+"</b>: إله "+mine.length+" ارتباطات:</p>"+mine.map(relHtml).join("");
+    }
+    g.addEventListener("click",act);
+    g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();act()}});
+  });
+})();
+
+/* ===== المشاهدات ===== */
+(function(){
+  var cols=["الرقم","الاسم","الاختصاص","المعدل","الرسوم المدفوعة"];
+  var rows=[[101,"سارة","برمجيات",87,"300,000"],[102,"علي","شبكات",74,"150,000"],[103,"ريم","ذكاء صنعي",91,"300,000"]];
+  var views=[
+    {n:"الجدول الكامل (المخزن فعلياً)",c:[0,1,2,3,4],t:"هاد الجدول المخزن فعلياً بالقاعدة، مرة وحدة."},
+    {n:"مشاهدة شؤون الطلاب",c:[0,1,2,3],t:"شؤون الطلاب بتهمها العلامات والاختصاص، ما بتهمها الرسوم."},
+    {n:"مشاهدة المحاسبة",c:[0,1,4],t:"المحاسبة بيهمها مين دفع كم، وما بيهمها المعدل."},
+    {n:"مشاهدة المكتبة",c:[0,1],t:"المكتبة بس بدها رقم الطالب واسمه لتعيره كتاب."}
+  ];
+  var box=$("#vbtns");
+  views.forEach(function(v,i){var b=document.createElement("button");b.className="btn";b.textContent=v.n;b.addEventListener("click",function(){show(i)});box.appendChild(b)});
+  function show(i){
+    var v=views[i];
+    $$("#vbtns .btn").forEach(function(b,j){b.classList.toggle("pri",j===i)});
+    var h="<tr>"+v.c.map(function(c){return "<th>"+cols[c]+"</th>"}).join("")+"</tr>";
+    rows.forEach(function(r){h+="<tr>"+v.c.map(function(c){return "<td>"+r[c]+"</td>"}).join("")+"</tr>"});
+    $("#vtab").innerHTML=h;
+    var hidden=cols.length-v.c.length;
+    $("#vmsg").innerHTML="<p>"+v.t+" بيشوف <b>"+v.c.length+"</b> أعمدة من أصل "+cols.length+(hidden?" (مخفي عنه "+hidden+")":"")+". والبيانات نفسها ما تكررت.</p>";
+  }
+  show(0);
+})();
+
+/* ===== شجرة المستخدمين ===== */
+(function(){
+  var nds=$$("#users .nd");
+  var data={}; $$("#udata>[data-k]").forEach(function(d){data[d.getAttribute("data-k")]=d.innerHTML});
+  function pick(nd){
+    nds.forEach(function(n){n.classList.remove("on","path")});
+    nd.classList.add("on");
+    var li=nd.closest("li").parentElement.closest("li");
+    while(li){var b=li.querySelector(":scope>.nd"); if(b) b.classList.add("path"); li=li.parentElement.closest("li");}
+    $("#upanel").innerHTML=data[nd.getAttribute("data-k")];
+  }
+  $("#upanel").innerHTML="<p>كبوس على أي مستخدم بالشجرة، أو امشِ عليهم بالترتيب بزر «الخطوة التالية».</p>";
+  var s=stepper({n:nds.length,next:$("#unext"),prev:$("#uprev"),cnt:$("#ucnt"),show:function(i){pick(nds[i])}});
+  nds.forEach(function(n,j){n.addEventListener("click",function(){s.go(j)})});
+})();
+
+/* ===== الاختبار ===== */
+(function(){
+  var Q=[
+    {q:"حسب المحاضرة، الفرق الرئيس بين أنظمة الملفات وقواعد البيانات بيكمن في:",o:["سرعة المعالج المستخدم","طريقة تنظيم البيانات وإدارتها والوصول إليها","حجم القرص الصلب","لغة البرمجة المستخدمة"],a:1,e:"نص المحاضرة: «الفرق الرئيس يكمن في طريقة تنظيم البيانات وإدارتها والوصول إليها»."},
+    {q:"ليش قواعد البيانات بتقلل التكرار؟",o:["لتوفير الكهربا","لأنها ما بتقبل أكتر من مستخدم","لضمان دقة المعلومات","لأنها بتخزن صور بس"],a:2,e:"«تهدف قواعد البيانات إلى تقليل التكرار إلى حد ممكن لضمان دقة المعلومات». التكرار بيعمل نسخ متناقضة."},
+    {q:"شو كانت المشكلة الرئيسية بالأنظمة الهرمية والشبكية المبكرة؟",o:["ما كانت بتخزن أرقام","اختلاط العلاقات المفاهيمية مع التخزين المادي","كانت غالية كتير","ما بتشتغل على الويب"],a:1,e:"المحاضرة: «اختلاط العلاقات المفاهيمية مع التخزين المادي ووضع السجلات على القرص»، فما في تجريد ولا استقلالية."},
+    {q:"قواعد البيانات العلائقية انقترحت بالأصل لـ:",o:["تخزين كائنات معقدة","فصل التخزين المادي عن التمثيل المفاهيمي وتوفير أساس رياضي","تبادل البيانات بالتجارة الإلكترونية","تخزين الصور والفيديو"],a:1,e:"«لفصل التخزين المادي للبيانات عن تمثيلها المفاهيمي وتوفير أساس رياضي لتمثيل البيانات والاستعلام عنها»."},
+    {q:"قواعد البيانات غرضية التوجه (OODBs) بتُستخدم اليوم بشكل أساسي في:",o:["البنوك","التطبيقات المتخصصة متل التصميم الهندسي وأنظمة التصنيع","كل مواقع الويب","السلاسل الزمنية"],a:1,e:"«وهي تستخدم الآن بشكل أساسي في التطبيقات المتخصصة، مثل التصميم الهندسي، والنشر المتعدد الوسائط، وأنظمة التصنيع»."},
+    {q:"المبيعات اليومية وأرقام الناتج القومي الشهري مثال على:",o:["التطبيقات المكانية","قواعد المعرفة","تطبيقات السلاسل الزمنية","قواعد الوسائط المتعددة"],a:2,e:"السلاسل الزمنية بتخزن معلومات «في نقاط زمنية منتظمة، مثل المبيعات اليومية وأرقام الناتج القومي الإجمالي الشهري»."},
+    {q:"«نظام قاعدة المعطيات» (Database System) هو:",o:["البيانات بس","برنامج DBMS بس","مجموع DBMS مع المعطيات نفسها، وأحياناً التطبيقات","الكتالوج بس"],a:2,e:"«هو مجموع نظام إدارة قاعدة المعطيات مع المعطيات بحد ذاتها. وأحيانا تنضم إليهم التطبيقات»."},
+    {q:"الميتا-داتا (البيانات الوصفية) هي:",o:["تعريف قاعدة البيانات المخزن بالكتالوج","نسخة احتياطية من البيانات","البيانات المحذوفة","كلمات سر المستخدمين"],a:0,e:"«يتم تخزين تعريف قاعدة البيانات أو المعلومات الوصفية… في شكل كتالوج أو قاموس… ويطلق عليه اسم البيانات الوصفية (ميتا-داتا)»."},
+    {q:"شو الوظيفة اللي بتسمح لكذا مستخدم يشتغلوا بنفس الوقت مع الحفاظ على صحة البيانات؟",o:["بناء القاعدة","توازي معالجة المعطيات ومشاركتها","تقديم المعطيات بعروض مرئية","تنشيط المعالجة"],a:1,e:"«توازي معالجة المعطيات ومشاركتها بين مجموعة من المستخدمين والبرامج – حتى حفظ كل المعطيات الصالحة والمتسقة»."},
+    {q:"«العزل بين البرامج والمعطيات» (استقلالية البرامج والمعطيات) يعني:",o:["كل برنامج إله ملفه","فينا نغير المعطيات والبنى والعمليات بدون ما تتغير برامج DBMS المسؤولة عن الوصول","البرامج ما بتقدر توصل للبيانات","البيانات مشفرة"],a:1,e:"المحاضرة: «وهي تسمح بتغيير المعطيات، البنى والعمليات بدون أن تتغير برامج DBMS المسؤولة عن الوصول إلى المعطيات»."},
+    {q:"«كل مستخدم يرى مشاهدة مختلفة تصف فقط المعطيات التي تهمه» هاد تعريف:",o:["تجريد المعطيات","دعم المشاهدات المختلفة (Multiple views)","الوصف الذاتي","التحكم بالتكرار"],a:1,e:"هاد نص «يدعم المشاهدات المختلفة للمعطيات». أما التجريد فهو إخفاء تفاصيل التخزين."},
+    {q:"<span class='en'>DBMS</span> بيضمن إنه كل مناقلة (Transaction) تتنفذ:",o:["بسرعة بس","بشكل صحيح وبشكل كامل","مرتين للتأكد","بدون تسجيل"],a:1,e:"«وتضمن DBMS أن كل مناقلة تنفذ بشكل صحيح وبشكل كامل»."},
+    {q:"مين المسؤول عن تفويض الدخول وعن خروقات الأمان ووقت الاستجابة الضعيف؟",o:["مصمم قاعدة المعطيات","المستخدم الساذج","مدير قواعد المعطيات (DBA)","مطور الأدوات"],a:2,e:"الـ DBA «مسؤول عن تفويض الدخول… مسؤول عن مشاكل مثل خروقات الأمان ووقت استجابة النظام الضعيف»."},
+    {q:"أمين الصندوق بالبنك اللي بيسجل سحب وإيداع بشاشة جاهزة هو مستخدم:",o:["عادي (Casual)","ساذج / معياري (Naive)","متمرس (Sophisticated)","مستقل (Stand-alone)"],a:1,e:"المستخدمون السذج بيستخدموا «المناقلات المعلبة»، وأمناء الصناديق أول مثال بالمحاضرة."},
+    {q:"«المناقلات المعلبة» هي:",o:["استعلامات بيكتبها المدير كل مرة من جديد","أنواع قياسية من الاستعلامات والتحديثات مبرمجة ومختبرة بعناية","نسخ احتياطية","أدوات تصميم"],a:1,e:"«باستخدام أنواع قياسية من الاستعلامات والتحديثات - تسمى المناقلات المعلبة - والتي تم برمجتها واختبارها بعناية»."},
+    {q:"مدير متوسط المستوى بيفوت أحياناً وكل مرة بده معلومة مختلفة، بلغة استعلام متطورة. هاد مستخدم:",o:["ساذج","مستقل","عادي (Casual)","محلل نظام"],a:2,e:"العاديون «يدخلون أحياناً… قد يحتاجون إلى معلومات مختلفة في كل مرة… يستخدمون لغة استعلام قاعدة بيانات متطورة»."},
+    {q:"مستخدم حزمة برامج ضريبية بتخزن بياناته المالية الشخصية هو:",o:["مستقل (Stand-alone)","متمرس","ساذج","DBA"],a:0,e:"هاد المثال حرفياً بالمحاضرة عن «المستخدمون المستقلون»."},
+    {q:"مين من هدول من «العاملين خلف الكواليس»؟",o:["مصممو قاعدة المعطيات","المستخدمون المتمرسون","مطورو الأدوات","محللو النظام"],a:2,e:"خلف الكواليس: مصممو ومنفذو DBMS، مطورو الأدوات، المشغلون وموظفو الصيانة."},
+    {q:"شو أكبر مثبط لاستخدام DBMS حسب المحاضرة؟",o:["صعوبة SQL","الكلفة","قلة الأمان","البطء دايماً"],a:1,e:"«المثبط الرئيسي هو الكلفة من استخدام DBMS»."},
+    {q:"أي حالة منها DBMS «ليست ضرورية»؟",o:["البيانات معقدة والنمذجة محدودة","المستخدم بده عمليات خاصة غير مدعومة","قاعدة وتطبيقات بسيطة ومعرفة جيداً وما متوقع تتغير","آلاف المستخدمين بنفس الوقت"],a:2,e:"الخيارين الأولين من حالات «DBMS لا تكفي»، والأخير سبب لاستخدامها. الحالة الصحيحة: «بسيطة ومعرفة بشكل جيد ولايتوقع تغييرها»."}
+  ];
+  var box=$("#quiz"), answered=0, correct=0;
+  function build(){
+    answered=0;correct=0;box.innerHTML="";
+    Q.forEach(function(x,qi){
+      var d=document.createElement("div");d.className="q";
+      d.innerHTML='<div class="qt">'+(qi+1)+'. '+x.q+'</div><div class="opts"></div><div class="fb"></div>';
+      var opts=$(".opts",d);
+      x.o.forEach(function(t,oi){
+        var b=document.createElement("button");b.className="opt";b.innerHTML=t;
+        b.addEventListener("click",function(){
+          if(d.classList.contains("done"))return;
+          d.classList.add("done");answered++;
+          var bs=$$(".opt",d);
+          bs[x.a].classList.add("right");
+          var ok=(oi===x.a); if(ok)correct++; else b.classList.add("wrong");
+          $(".fb",d).innerHTML=(ok?'<span class="ok">✔ صح.</span> ':'<span class="bad">✘ غلط.</span> الجواب الصح: <b>'+x.o[x.a]+'</b>. ')+x.e;
+          score();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(d);
+    });
+    score();
+  }
+  function score(){ $("#score").textContent=answered?("نتيجتك: "+correct+" من "+answered+" (من أصل "+Q.length+")"):""; }
+  $("#solbtn").addEventListener("click",function(){
+    var s=$("#sol");
+    if(!s.innerHTML) s.innerHTML="<h3 style='margin-top:4px'>الحل الكامل</h3><ol>"+Q.map(function(x){return "<li><b>"+x.o[x.a]+"</b><br>"+x.e+"</li>"}).join("")+"</ol>";
+    s.classList.toggle("show");
+    this.textContent=s.classList.contains("show")?"خبّي الحل الكامل":"اعرض الحل الكامل";
+  });
+  $("#qreset").addEventListener("click",build);
+  build();
+})();
+
+})();
+</script>
+</body>
+</html>
