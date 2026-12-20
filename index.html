@@ -14,13 +14,23 @@
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Cairo",system-ui,sans-serif;font-size:17px;line-height:1.8}
 main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
 h1{margin:0 0 22px;font-size:2rem;color:var(--teal);font-weight:800;border-bottom:3px solid var(--teal);padding-bottom:12px}
+.sub{margin:-12px 0 22px;color:var(--muted)}
 .list{display:flex;flex-direction:column;gap:12px;padding:0;margin:0;list-style:none}
-.list a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .2s}
+.list a,.soon{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .2s}
 .list a:hover,.list a:focus{border-color:var(--teal)}
+.list a:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
 .num{flex:0 0 46px;height:46px;border-radius:10px;background:var(--teal);color:var(--on-fg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem}
 .t b{display:block;color:var(--wine);font-size:1.05rem}
-.t span{color:var(--muted);font-size:.95rem}
-.sub{margin:-12px 0 22px<main>
+.t span{display:block;color:var(--muted);font-size:.95rem}
+.t small{display:block;color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:2px}
+.soon{border-style:dashed;color:var(--muted);cursor:not-allowed;opacity:.75}
+.soon .num{background:var(--line);color:var(--muted)}
+.soon .t b{color:var(--muted)}
+.t .badge{display:inline-block;margin-inline-start:8px;font-size:.78rem;font-weight:800;color:var(--wine);border:1px solid var(--wine);border-radius:20px;padding:0 9px;vertical-align:middle}
+</style>
+</head>
+<body>
+<main>
 <h1>قواعد المعطيات</h1>
 <p class="sub">أساسيات في أنظمة قواعد المعطيات · ملخصات المحاضرات</p>
 <ul class="list">
@@ -29,9 +39,6 @@ h1{margin:0 0 22px;font-size:2rem;color:var(--teal);font-weight:800;border-botto
   <li><a href="lecture-3/"><span class="num">3</span><span class="t"><b>Lecture 3</b><span>المحاضرة رقم 3: مخطط ER المحسن (EER)</span><small>الصفوف الرئيسية والفرعية، الوراثة، التخصيص والتعميم وقيودهما، المشابك، الفئات</small></span></a></li>
   <li><a href="lecture-4/"><span class="num">4</span><span class="t"><b>Lecture 4</b><span>المحاضرة رقم 4: نمذجة المعطيات باستخدام نموذج ER</span><small>خطوات التصميم، الواصفات والمفاتيح، العلاقات، الكائنات الضعيفة، القيود البنيوية، التحويل لجداول</small></span></a></li>
   <li><a href="lecture-5/"><span class="num">5</span><span class="t"><b>Lecture 5</b><span>المحاضرة رقم 5: نموذج المعطيات العلاقاتي وقيوده</span><small>العلاقة والنطاق والـ Tuple، خصائص الجداول، قيود المفتاح وتكامل الكائن والتكامل المرجعي، عمليات التحديث</small></span></a></li>
-</ul>
-</main>خطط ER المحسن (EER)</span></span></a></li>
-  <li><a href="lecture-4/"><span class="num">4</span><span class="t"><b>المحاضرة رقم 4</b><span>نمذجة المعطيات باستخدام نموذج ER</span></span></a></li>
 </ul>
 </main>
 </body>
