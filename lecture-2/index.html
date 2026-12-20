@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قواعد المعطيات — المحاضرة رقم 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d7680; --wine:#990f3d;
+  --bg:#ffffff; --fg:#1d2124; --muted:#5d676e; --line:#d6dfe1; --card:#f5f8f8;
+  --teal-soft:#e2f1f2; --wine-soft:#f8e8ee; --note:#fff5dc; --note-b:#b97f00;
+  --on-fg:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --teal:#4cb8c2; --wine:#e2678f;
+    --bg:#121517; --fg:#e7eaec; --muted:#a1abb2; --line:#323b3f; --card:#1b2023;
+    --teal-soft:#12333a; --wine-soft:#3a1824; --note:#2f2711; --note-b:#e0b04a;
+    --on-fg:#0d1517;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Cairo",system-ui,sans-serif;font-size:17px;line-height:1.85;overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:22px 18px 90px}
+a{color:var(--teal)}
+.back{display:inline-block;font-weight:700;text-decoration:none;margin-bottom:10px}
+header.top{border-bottom:3px solid var(--teal);padding-bottom:14px}
+header.top h1{margin:0;font-size:2rem;color:var(--teal);font-weight:800;line-height:1.4}
+header.top .lec{display:block;font-size:1.15rem;color:var(--wine);font-weight:700}
+.en{direction:ltr;unicode-bidi:isolate}
+code,.code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.88em}
+pre{direction:ltr;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:.88rem;line-height:1.6;margin:10px 0}
+
+/* شريط التنقل */
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px;padding:8px 18px}
+nav.toc .scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+nav.toc a{flex:none;text-decoration:none;font-size:.88rem;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:20px;padding:3px 12px;white-space:nowrap}
+nav.toc a.on{background:var(--teal);border-color:var(--teal);color:var(--on-fg)}
+
+section.sec{margin-top:56px}
+section.sec>h2{font-size:1.6rem;font-weight:800;color:var(--teal);margin:0 0 6px;line-height:1.45}
+.pg{display:inline-block;font-size:.82rem;font-weight:700;color:var(--wine);border:1px solid var(--wine);border-radius:20px;padding:0 10px;margin-bottom:12px}
+h3{font-size:1.15rem;color:var(--wine);margin:26px 0 8px;line-height:1.5}
+p{margin:8px 0}
+ul,ol{margin:6px 0;padding-inline-start:24px}
+li{margin:3px 0}
+li>ul{margin:2px 0}
+b{font-weight:800}
+
+/* جداول */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1.5px solid var(--line);border-radius:10px}
+table.g{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--bg)}
+table.g th,table.g td{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+table.g tr:last-child td{border-bottom:0}
+table.g th{background:var(--teal-soft);color:var(--teal);font-weight:800}
+table.g td:first-child{font-weight:700;background:var(--card)}
+table.g.wide{min-width:620px}
+
+/* صناديق */
+.mem{border-inline-start:4px solid var(--teal);background:var(--card);border-radius:8px;padding:8px 14px;margin:14px 0}
+.mem::before{content:"نقاط كتير بتنسأل";display:block;font-weight:800;color:var(--teal);font-size:.9rem}
+.note{background:var(--note);border-inline-start:4px solid var(--note-b);border-radius:8px;padding:8px 14px;margin:12px 0;font-size:.94rem}
+.note::before{content:"ملاحظة على نص المحاضرة: ";font-weight:800;color:var(--note-b)}
+.link{background:var(--wine-soft);border-inline-start:4px solid var(--wine);border-radius:8px;padding:8px 14px;margin:12px 0;font-size:.94rem}
+.link::before{content:"ربط: ";font-weight:800;color:var(--wine)}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:var(--card)}
+
+/* مخطط البنية الثلاثية */
+.arch{display:grid;gap:6px;margin:14px 0;text-align:center;font-weight:700}
+.arch .lv{border:2px solid var(--teal);border-radius:10px;padding:8px;background:var(--bg)}
+.arch .lv small{display:block;color:var(--muted);font-weight:600;font-size:.8rem}
+.arch .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.arch .views div{border:1.5px solid var(--line);border-radius:8px;padding:4px;background:var(--card);font-size:.88rem}
+.arch .ar{color:var(--muted);line-height:1}
+.arch .db{border:2px dashed var(--wine);color:var(--wine)}
+
+.top-btn{position:fixed;left:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--teal);color:var(--on-fg);font-size:1.3rem;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.top-btn.show{opacity:1;pointer-events:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+@media (max-width:560px){
+  body{font-size:16px}
+  header.top h1{font-size:1.6rem}
+  section.sec>h2{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<a class="back" href="../">→ كل المحاضرات</a>
+<header class="top">
+  <h1>قواعد المعطيات</h1>
+  <span class="lec">المحاضرة رقم 2 — نظام قاعدة المعطيات: بنية ومفاهيم</span>
+</header>
+
+<nav class="toc" aria-label="مواضيع المحاضرة"><div class="scroll">
+  <a href="#s1">1. نماذج المعطيات</a>
+  <a href="#s2">2. تاريخ النماذج</a>
+  <a href="#s3">3. المخطط والحالة</a>
+  <a href="#s4">4. البنية الثلاثية والاستقلالية</a>
+  <a href="#s5">5. لغات DBMS</a>
+  <a href="#s6">6. الواجهات</a>
+  <a href="#s7">7. الأدوات والقاموس</a>
+  <a href="#s8">8. بنى DBMS</a>
+  <a href="#s9">9. التصنيف والموزعة</a>
+</div></nav>
+
+<!-- ===================== 1 ===================== -->
+<section class="sec" id="s1">
+<h2>1. نماذج المعطيات وتصنيفاتها</h2>
+<span class="pg">ص3 – ص4</span>
+
+<h3>نموذج المعطيات</h3>
+<ul>
+  <li><b>مجموعة مفاهيم</b>، و<b>تجريد أو تمثيل</b> لكائن أو حدث من العالم الحقيقي.</li>
+  <li>بيوصف <b>بنية</b> قاعدة المعطيات و<b>القيود</b> يلي بتخضع إلها.</li>
+  <li>من الخصائص الأساسية لنهج قاعدة البيانات: <b>بيوفر مستويات من تجريد البيانات</b>.</li>
+</ul>
+
+<h3>تجريد البيانات</h3>
+<ul>
+  <li><b>إخفاء تفاصيل تنظيم البيانات وتخزينها.</b></li>
+  <li><b>إبراز الميزات الأساسية</b> لتحسين الفهم.</li>
+  <li>ليشوف <b>كل مستخدم البيانات بمستوى التفاصيل يلي بيفضله</b>.</li>
+</ul>
+
+<h3>شو بيقدم نموذج المعطيات</h3>
+<ul>
+  <li><b>نظرة شاملة</b> على القاعدة.</li>
+  <li><b>تنظيم البيانات</b> لمختلف المستخدمين.</li>
+  <li><b>أساس متين</b> لإنشاء قاعدة فعالة.</li>
+  <li><b>فعالية وكفاءة القاعدة مرتبطة مباشرة ببنيتها.</b></li>
+</ul>
+
+<h3>العمليات على نموذج المعطيات</h3>
+<ul>
+  <li><b>استرجاع وتحديث</b> بالإشارة لمفاهيم النموذج.</li>
+  <li>وممكن تضم <b>عمليات بيحددها المستخدم</b>.</li>
+</ul>
+
+<h3>التصنيفات (حسب أنواع المفاهيم المستخدمة لوصف البنية)</h3>
+<div class="tw"><table class="g wide">
+  <tr><th></th><th>المفاهيمي</th><th>المنطقي</th><th>الفيزيائي</th></tr>
+  <tr><td>أسماء تانية</td><td>عالي المستوى، معنوي (دلالي)</td><td>التنفيذي <span class="en">(Implementation)</span></td><td>المستوى الأدنى، داخلي</td></tr>
+  <tr><td>الفكرة</td><td>تمثيل عالي المستوى بمفاهيم <b>قريبة من فهم المستخدم</b></td><td><b>أكتر تفصيلاً</b> من المفاهيمي، <b>بين المستويين</b></td><td><b>الترجمة التقنية الفعلية</b> على الأجهزة والـ<span class="en">DBMS</span></td></tr>
+  <tr><td>بيركز على</td><td><b>الكائنات، والخصائص (الواصفات)، والعلاقات</b></td><td><b>التوازن:</b> مفاهيم بيفهمها المستخدم + بعض تفاصيل الخزن، <b>لينفذ على الكمبيوتر مباشرة</b></td><td><b>أسماء الجداول، وأنواع البيانات بدقة لكل حقل، والأطوال، والمفاتيح الأساسية والثانوية، والقيود</b></td></tr>
+  <tr><td>التمثيل / الأمثلة</td><td><b><span class="en">ERD</span></b> (مخطط الكيان والعلاقة)</td><td><b>العلائقي</b> (واسع الاستخدام) + القديمة: <b>الشبكي والهرمي</b></td><td>–</td></tr>
+</table></div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section class="sec" id="s2">
+<h2>2. تاريخ نماذج المعطيات</h2>
+<span class="pg">ص5 – ص12</span>
+
+<h3>القائمة (ص5)</h3>
+<ol>
+  <li><b>العلائقي.</b></li>
+  <li><b>الشبكي:</b> بيسمح <b>بأكتر من مسار</b> بين سجلين.</li>
+  <li><b>الهرمي (التراتبي):</b> <b>حرج زمنياً</b> بالوصول للمعطيات لأنو بيسمح <b>بمسار واحد</b>.</li>
+  <li><b>الغرضية:</b> نماذج تنفيذ <b>بمستوى أعلى</b>، و<b>أقرب للمفاهيمية</b>. مثالها <b><span class="en">ODMG</span></b> (مجموعة إدارة بيانات الكائنات)، وبتنستخدم كتير <b>كنماذج مفاهيمية عالية المستوى، وخاصة بهندسة البرمجيات</b>.</li>
+  <li><b>الغرضية-العلاقاتية.</b></li>
+</ol>
+
+<h3>الهرمي (ص6)</h3>
+<ul>
+  <li><b>شجرة <span class="en">(Tree)</span></b>، علاقة <b>أب – ابن</b>، و<b>الابن إلو أب واحد بس</b>، وعلاقات <b><span class="en">1:M</span></b>.</li>
+  <li><b>المزايا:</b>
+    <ul>
+      <li>بيعزز <b>مشاركة البيانات</b>.</li>
+      <li>علاقة الأصل والفرع بتعزز <b>البساطة المفاهيمية وسلامة البيانات</b>.</li>
+      <li><b>فعال مع <span class="en">1:M</span></b>.</li>
+    </ul></li>
+  <li><b>العيوب:</b>
+    <ul>
+      <li><b>الملاحة بتتطلب معرفة بالمسار الهرمي.</b></li>
+      <li><b>تغيير البنية بيتطلب تغيير كل برامج التطبيق.</b></li>
+      <li><b>قيود التنفيذ:</b> ما في <b>تعريف للبيانات</b>، و<b>نقص بالمعايير</b>.</li>
+    </ul></li>
+</ul>
+
+<h3>الشبكي (ص7)</h3>
+<ul>
+  <li><b>امتداد للهرمي</b>، بس <b>الابن إلو أكتر من أب</b>، فبتتشكل <b>شبكة متشابكة</b>، وعلاقات <b><span class="en">1:M</span></b> و<b><span class="en">M:N</span></b>.</li>
+  <li><b>المزايا:</b>
+    <ul>
+      <li><b>بساطة التصميم.</b></li>
+      <li>بيدعم <b>أنواع متعددة من العلاقات</b>.</li>
+    </ul></li>
+  <li><b>العيوب:</b>
+    <ul>
+      <li><b>تعقيد النظام بيحد من كفاءته.</b></li>
+      <li><b>الملاحة بتعقّد التنفيذ وتطوير التطبيقات وإدارتها.</b></li>
+      <li><b>التغييرات الهيكلية بتتطلب تغيير كل برامج التطبيقات.</b></li>
+    </ul></li>
+</ul>
+
+<h3>العلائقي (ص8)</h3>
+<ul>
+  <li>بيعتمد على <b>الجبر العلائقي <span class="en">(Relational Algebra)</span></b>.</li>
+  <li>البيانات بـ<b>جداول</b>: الجدول <b>مصفوفة من صفوف وخصائص متقاطعة</b>. <b>الصف = <span class="en">Rows</span></b>، و<b>الخاصية = <span class="en">Columns</span></b>.</li>
+  <li>بيوصف <b>مجموعة دقيقة من بنى معالجة البيانات</b>.</li>
+  <li>بيتكون من <b>كائنات <span class="en">(Entities)</span>، وسمات <span class="en">(Attributes)</span>، وعلاقات <span class="en">(Relationships)</span></b>.</li>
+  <li>النموذج <b>الأكثر شيوعاً</b> لتمثيله: <b>نموذج الكيان والعلاقة <span class="en">(ER Model)</span></b>.</li>
+</ul>
+
+<h3>مزايا وعيوب العلائقي (ص9)</h3>
+<ul>
+  <li><b>المزايا:</b>
+    <ul>
+      <li><b>الاستقلالية الهيكلية</b> بالجداول المستقلة.</li>
+      <li><b>العرض الجدولي</b> بيسهّل النموذج المفاهيمي.</li>
+      <li><b>الاستعلام المخصص <span class="en">(Ad hoc)</span></b> بالاعتماد على <b><span class="en">SQL</span></b>.</li>
+      <li>بيعزل المستخدم عن <b>تفاصيل المستوى المادي</b>.</li>
+      <li>بيسهّل <b>التنفيذ والإدارة</b>.</li>
+    </ul></li>
+  <li><b>العيوب:</b>
+    <ul>
+      <li>بيتطلب <b>موارد كبيرة</b> من الأجهزة وبرامج النظام.</li>
+      <li><b>بساطة المفهوم</b> بتمكّن <b>غير المدربين</b> من استخدام نظام جيد <b>بطريقة سيئة</b>.</li>
+      <li>ممكن يؤدي لـ<b>مشاكل بالمعلومات</b>.</li>
+    </ul></li>
+</ul>
+
+<h3>الغرضي <span class="en">(OODM)</span> أو الدلالي (ص10)</h3>
+<ul>
+  <li><b>نموذج مفاهيمي</b> بينظم البيانات بطريقة منطقية محددة، وبيتضمن <b>معلومات دلالية</b> بتضيف <b>معنى</b> للبيانات وعلاقاتها.</li>
+  <li>البيانات بتتخزن <b>على هيئة كائنات</b>.</li>
+  <li><b>الكائن <span class="en">(Object)</span>:</b>
+    <ul>
+      <li>بيحتوي <b>البيانات وعلاقاتها بالعمليات (الأساليب / <span class="en">Methods</span>)</b> يلي بتنفذ عليها.</li>
+      <li><b>وحدة بناء أساسية</b> للهياكل المستقلة.</li>
+      <li><b>تجريد للكيانات</b> من العالم الحقيقي.</li>
+    </ul></li>
+  <li><b>السمات <span class="en">(Attributes)</span>:</b> بتوصف خصائص الكائن.</li>
+  <li><b><span class="en">OODBMS</span></b> مبني على <b><span class="en">OODM</span></b>.</li>
+</ul>
+
+<h3>مفاهيم الغرضي (ص11)</h3>
+<ul>
+  <li><b>الفئة <span class="en">(Class)</span>:</b> مجموعة كائنات متشابهة <b>ببنية وسلوك مشتركين</b>، منظمة بتسلسل هرمي.</li>
+  <li><b>التسلسل الهرمي للفئات:</b> <b>شجرة مقلوبة</b>، و<b>لكل فئة أصل واحد بس</b>.</li>
+  <li><b>الوراثة <span class="en">(Inheritance)</span>:</b> الكائن <b>بيرث أساليب وخصائص</b> الفئة الأصلية.</li>
+  <li><b><span class="en">UML</span> (لغة النمذجة الموحدة):</b> أسلوب <b>رسومي</b>، مجموعات <b>مخططات ورموز</b> لنمذجة النظام بيانياً.</li>
+</ul>
+
+<h3>مزايا وعيوب الغرضي (ص12)</h3>
+<ul>
+  <li><b>المزايا:</b>
+    <ul>
+      <li><b>إضافة محتوى دلالي.</b></li>
+      <li><b>التمثيل المرئي</b> فيه محتوى دلالي.</li>
+      <li><b>التوريث بيعزز سلامة البيانات.</b></li>
+    </ul></li>
+  <li><b>العيوب:</b>
+    <ul>
+      <li><b>بطء تطوير المعايير</b> خلّى البائعين يقدموا <b>تحسيناتهم الخاصة</b>.</li>
+      <li><b>انتهاك للمعايير</b> المقبولة على نطاق واسع.</li>
+      <li><b>نظام ملاحي معقد.</b></li>
+      <li><b>منحنى تعلم حاد.</b></li>
+      <li><b>ارتفاع عبء النظام بيبطئ المعاملات.</b></li>
+    </ul></li>
+</ul>
+
+<h3>مقارنة سريعة</h3>
+<div class="tw"><table class="g wide">
+  <tr><th></th><th>الهرمي</th><th>الشبكي</th><th>العلائقي</th><th>الغرضي</th></tr>
+  <tr><td>الشكل</td><td>شجرة</td><td>شبكة</td><td>جداول</td><td>كائنات</td></tr>
+  <tr><td>العلاقات</td><td><span class="en">1:M</span></td><td><span class="en">1:M</span> و <span class="en">M:N</span></td><td>كائنات وسمات وعلاقات</td><td>فئات ووراثة</td></tr>
+  <tr><td>آباء الابن</td><td>أب واحد</td><td>أكتر من أب</td><td>–</td><td>كل فئة إلها أصل واحد</td></tr>
+  <tr><td>المسارات بين سجلين</td><td>مسار واحد</td><td>أكتر من مسار</td><td>–</td><td>–</td></tr>
+  <tr><td>الرسم</td><td>–</td><td>–</td><td><span class="en">ERD</span></td><td><span class="en">UML</span></td></tr>
+</table></div>
+
+<div class="mem"><ul>
+  <li><b>عيب الملاحة:</b> بالهرمي والشبكي والغرضي، <b>مو بالعلائقي</b>.</li>
+  <li><b>تغيير البنية بيغير كل البرامج:</b> بالهرمي والشبكي.</li>
+  <li><b>سلامة البيانات كميزة:</b> بالهرمي (أب وابن) وبالغرضي (التوريث).</li>
+  <li><b>الرسم:</b> العلائقي ← <b><span class="en">ERD</span></b>، والغرضي ← <b><span class="en">UML</span></b>.</li>
+</ul></div>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section class="sec" id="s3">
+<h2>3. المخطط والنسخة</h2>
+<span class="pg">ص13 – ص14</span>
+
+<h3>ص13</h3>
+<ul>
+  <li><b>مخطط <span class="en">DB (Database Schema)</span>:</b>
+    <ul>
+      <li><b>وصف</b> لقاعدة المعطيات: <b>بنيتها + القيود المطبقة عليها</b>.</li>
+      <li><b>التنظيم المفاهيمي أو التصميم المنطقي</b> لكامل القاعدة <b>كما يراها الـ<span class="en">DBA</span></b>.</li>
+    </ul></li>
+  <li><b>المخطط البياني <span class="en">(Schema Diagram)</span>:</b> إظهار المخطط <b>بشكل رسومي</b> (لبعض المفاهيم).</li>
+  <li><b>مكونات المخطط <span class="en">(Schema Construct)</span>:</b> <b>كائن من المخطط</b>، متل طالب أو كورس.</li>
+  <li><b>نسخة <span class="en">DB (Database Instance)</span>:</b> <b>المعطيات الحقيقية</b> المخزنة <b>بلحظة محددة</b>، وبتتسمى كمان <b>حالة <span class="en">DB (Database State)</span></b>.</li>
+</ul>
+
+<h3>ص14</h3>
+<ul>
+  <li><b>الحالة الأولية:</b> القاعدة <b>لما بتنحمّل بالمعطيات</b> أول مرة.</li>
+  <li><b>الحالة الصالحة:</b> الحالة يلي <b>بترضي بنية وقيود</b> القاعدة.</li>
+</ul>
+<div class="tw"><table class="g">
+  <tr><th></th><th>المخطط</th><th>الحالة</th></tr>
+  <tr><td>كم مرة بيتغير؟</td><td><b>نادراً</b></td><td><b>كل ما تتحدث القاعدة</b></td></tr>
+  <tr><td>المصطلح</td><td><b><span class="en">Intension</span></b></td><td><b><span class="en">Extension</span></b> (توسّع)</td></tr>
+</table></div>
+<div class="note">السلايد كاتب «الحالة الأولية = <span class="en">extension</span>»، وبالكتاب الأصلي <b>الحالة بشكل عام</b> هي الـ<span class="en">Extension</span>.</div>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section class="sec" id="s4">
+<h2>4. البنية الثلاثية واستقلالية المعطيات</h2>
+<span class="pg">ص15 – ص19</span>
+
+<h3>الرسم (ص15)</h3>
+<div class="arch" aria-label="رسم البنية الثلاثية">
+  <div class="views"><div>مستخدم 1 ← <span class="en">View 1</span></div><div>مستخدم 2 ← <span class="en">View 2</span></div><div>مستخدم n ← <span class="en">View n</span></div></div>
+  <div class="lv">المستوى الخارجي<small>مشاهدات كتيرة</small></div>
+  <div class="ar">↕</div>
+  <div class="lv">المستوى المفاهيمي<small>وصف مفاهيمي واحد</small></div>
+  <div class="ar">↕</div>
+  <div class="lv">المستوى الداخلي<small>وصف داخلي واحد</small></div>
+  <div class="ar">↕</div>
+  <div class="lv db">قاعدة البيانات</div>
+</div>
+
+<h3>مثال الموظفين (ص16)</h3>
+<ul>
+  <li><b>خارجي:</b> <span class="en">View 1</span> = (<span class="en">Emp_No, FName, LName, Dept_No</span>)، و<span class="en">View 2</span> = (<span class="en">Staff_No, LName, Salary</span>). كل مستخدم بيشوف جزء، وممكن <b>بأسماء مختلفة</b> لنفس الحقل.</li>
+  <li><b>مفاهيمي:</b> جدول <b><span class="en">EMPLOYEE</span></b> كامل بكل الأعمدة وأنواعها (<span class="en">CHAR(6)</span>، <span class="en">CHAR(15)</span>، <span class="en">NUMBER(5)</span>…).</li>
+  <li><b>داخلي:</b> وصف التخزين <b>بالبايت</b>: <b><span class="en">TYPE</span></b> (الحجم)، و<b><span class="en">OFFSET</span></b> (مكان البداية بالسجل)، و<b><span class="en">INDEX=EMPX</span></b> (فهرس)، و<b><span class="en">PREFIX</span></b> (معلومات تحكم داخلية)، وأسماء داخلية مختلفة (<span class="en">EMP#, LNM, FNM, DPT#, PAY</span>).</li>
+</ul>
+<pre>View 1:  Emp_No | FName | LName | Dept_No
+View 2:  Staff_No | LName | Salary
+
+EMPLOYEE:  Emp_No CHAR(6), FName CHAR(15), LName CHAR(15),
+           Dept_No CHAR(3), Salary NUMBER(5)
+
+PREFIX TYPE=BYTE(6),  OFFSET=0
+EMP#   TYPE=BYTE(6),  OFFSET=6, INDEX=EMPX
+LNM    TYPE=BYTE(15), OFFSET=12
+FNM    TYPE=BYTE(15), OFFSET=27
+DPT#   TYPE=BYTE(4),  OFFSET=42
+PAY    TYPE=FULLWORD, OFFSET=46</pre>
+
+<h3>تعريف المستويات (ص17)</h3>
+<p>الـ<span class="en">DBMS</span> بيحدد المخططات بتلات مستويات:</p>
+<div class="tw"><table class="g">
+  <tr><th>المستوى</th><th>شو بيوصف؟</th><th>النموذج المستخدم</th></tr>
+  <tr><td>الداخلي</td><td><b>بنى الخزن الفيزيائية</b> + <b>مسالك الوصول</b></td><td><b>الفيزيائي</b> عادةً</td></tr>
+  <tr><td>المفاهيمي</td><td><b>البنية والقيود لكامل القاعدة، لمجتمع المستخدمين</b></td><td><b>المفاهيمي أو التنفيذي</b></td></tr>
+  <tr><td>الخارجي</td><td><b>مختلف مشاهدات المستخدمين</b></td><td><b>نفس نماذج المفاهيمي</b> عادةً</td></tr>
+</table></div>
+
+<h3>الخطط <span class="en">(Mappings)</span> (ص18)</h3>
+<ul>
+  <li>البنية الثلاثية فيها <b>خطط بين المستويات</b>، لازمة <b>لتحويل طلبات الاستعلامات والنتائج</b>.</li>
+  <li><b>البرامج بتتعامل مع المخطط الخارجي، والـ<span class="en">DBMS</span> بيعمل الخطة لتحويله للداخلي من أجل التنفيذ.</b></li>
+</ul>
+
+<h3>استقلالية المعطيات (ص19)</h3>
+<ul>
+  <li><b>التعريف:</b> القدرة على <b>تغيير المخطط بمستوى</b>، <b>بدون تغيير المخطط بالمستوى الأعلى</b> يلي بعده.</li>
+  <li><b>لما يتغير المستوى الأدنى:</b> <b>بس الخطة</b> بينه وبين الأعلى بتتغير، بـ<span class="en">DBMS</span> <b>داعم بشكل كامل</b> للاستقلالية.</li>
+</ul>
+<div class="tw"><table class="g">
+  <tr><th></th><th>المنطقية</th><th>الفيزيائية</th></tr>
+  <tr><td>شو بيتغير؟</td><td><b>المفاهيمي</b></td><td><b>الداخلي</b></td></tr>
+  <tr><td>شو ما بيتغير؟</td><td><b>الخارجي وبرامجه التطبيقية</b></td><td><b>المفاهيمي</b>، وبالتالي <b>الخارجي</b> و<b>البرامج</b> (لأنها بتشير للخارجي)</td></tr>
+  <tr><td>مثال</td><td>إضافة عمود للجدول</td><td>إضافة فهرس، أو نقل الملف لقرص تاني</td></tr>
+</table></div>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section class="sec" id="s5">
+<h2>5. لغات DBMS</h2>
+<span class="pg">ص20 – ص24</span>
+
+<h3><span class="en">DDL</span>: لغة تعريف البيانات <span class="en">(Data Definition Language)</span></h3>
+<ul>
+  <li>بيستخدمها <b>الـ<span class="en">DBA</span> والمصممين</b> لتحديد المخططين <b>المفاهيمي والداخلي</b>.</li>
+  <li>بكتير من الأنظمة، الـ<span class="en">DDL</span> بتعرّف كمان <b>الداخلي والخارجي (المشاهدات)</b>.</li>
+  <li>ببعض الأنظمة في لغات منفصلة:
+    <ul>
+      <li><b><span class="en">SDL</span></b> <span class="en">(Storage Definition Language)</span>: لتعريف المخطط <b>الداخلي</b>.</li>
+      <li><b><span class="en">VDL</span></b> <span class="en">(View Definition Language)</span>: لتعريف المخطط <b>الخارجي</b>.</li>
+    </ul></li>
+  <li>بتسمح بتعريف <b>الجداول مع أنواع البيانات وقيود التكامل</b>.</li>
+  <li><b>المثال:</b> بينشئ جدول القسم بتلات أعمدة: اسم القسم، والبناء، والميزانية، ولكل عمود نوع بيانات محدد.</li>
+</ul>
+<pre>create table department
+  (dept_name char(20),
+   building  char(15),
+   budget    numeric(12,2));</pre>
+
+<h3><span class="en">DML</span>: لغة معالجة المعطيات <span class="en">(Data Manipulation Language)</span></h3>
+<ul>
+  <li>لتحديد <b>الإرجاعات والتحديثات</b>: استرجاع، وإدراج، وحذف، وتعديل.</li>
+  <li>أوامرها ممكن تكون:
+    <ul>
+      <li><b>مضمّنة</b> بلغة برمجة عامة (<span class="en">C</span>، <span class="en">COBOL</span>، <span class="en">Assembly</span>)، وبتتسمى <b>لغة فرعية للمعطيات</b>.</li>
+      <li>أو <b>مستقلة</b> وبتنفذ مباشرة، وبتتسمى <b>لغة الاستعلامات</b>.</li>
+    </ul></li>
+  <li><b><span class="en">SQL</span></b> بالأنظمة العلائقية = <b>مزيج من <span class="en">DDL</span> و<span class="en">VDL</span> و<span class="en">DML</span></b>، مع عبارات للقيود وتطور المخطط وميزات تانية.</li>
+</ul>
+
+<h3>مستوى اللغة</h3>
+<div class="tw"><table class="g">
+  <tr><th></th><th>عالي المستوى (غير إجرائية)</th><th>منخفض المستوى (إجرائية)</th></tr>
+  <tr><td>مثال</td><td><span class="en">SQL</span></td><td>–</td></tr>
+  <tr><td>الطبيعة</td><td>مجموعية التوجه <span class="en">(Set-oriented)</span>، تصريحية</td><td>تتابعية، بتعالج سجل سجل</td></tr>
+  <tr><td>بتحدد</td><td><b>شو</b> المعطيات المطلوبة، مو كيف</td><td><b>كيف</b> بترجع المعطيات</td></tr>
+  <tr><td>فيها حلقات؟</td><td>لأ</td><td>إي (حلقات تكرارية)</td></tr>
+</table></div>
+
+<h3>استعلام <span class="en">SQL</span></h3>
+<ul>
+  <li><b>بياخد</b> جدول أو أكتر كدخل، و<b>بيرجع دائماً جدول واحد</b>.</li>
+  <li><b>المثال:</b> بيجيب الصفوف من جدول المدرسين يلي قسمهن <span class="en">History</span> وبيعرض حقل الاسم.</li>
+  <li><b>النتيجة:</b> جدول بعمود واحد (<span class="en">name</span>)، وكل صف فيه اسم مدرس من قسم التاريخ.</li>
+</ul>
+<pre>select instructor.name
+from instructor
+where instructor.dept_name = 'History';</pre>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section class="sec" id="s6">
+<h2>6. واجهات DBMS</h2>
+<span class="pg">ص25 – ص26</span>
+
+<h3>الواجهات سهلة الاستخدام</h3>
+<ol>
+  <li><b>واجهات مستقلة</b> خاصة بلغة الاستعلامات.</li>
+  <li><b>واجهات المبرمج:</b> الـ<span class="en">DML</span> <b>مضمّنة</b> بلغات البرمجة.</li>
+  <li><b>واجهات مريحة للمستخدم:</b>
+    <ul>
+      <li><b>أساسها قوائم الخيارات <span class="en">(Menu)</span>:</b> مرغوبة للويب.</li>
+      <li><b>أساسها الاستمارات <span class="en">(Forms)</span>:</b> للمستخدمين <b>البسيطين</b>.</li>
+      <li><b>أساسها الرسوميات:</b> تأشير ونقر وسحب وإفلات.</li>
+      <li><b>أساسها اللغات الطبيعية:</b> الطلبات مكتوبة <b>بالإنكليزي</b>.</li>
+    </ul></li>
+  <li><b>واجهات بتجمع</b> بين يلي فوق.</li>
+</ol>
+
+<h3>واجهات تانية</h3>
+<ul>
+  <li><b>بالكلام:</b> إدخال وإخراج صوتي.</li>
+  <li><b>متصفح الويب</b> كواجهة.</li>
+  <li><b>بالموسطات <span class="en">(Parametric)</span>:</b> متل <b>أمين الصندوق</b> يلي بيستخدم <b>مفاتيح الوظائف</b>.</li>
+  <li><b>واجهة الـ<span class="en">DBA</span>:</b>
+    <ul>
+      <li>إنشاء حسابات ومنح صلاحيات</li>
+      <li>إعداد موسطات <span class="en">(Parameters)</span> النظام</li>
+      <li>تغيير المخططات أو مسالك الدخول للمعطيات</li>
+    </ul></li>
+</ul>
+<div class="link">الواجهة بالموسطات هي يلي بيستخدمها <b>المستخدمين السذج</b> من المحاضرة الأولى.</div>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section class="sec" id="s7">
+<h2>7. أدوات النظام وقاموس المعطيات</h2>
+<span class="pg">ص27 – ص28</span>
+
+<h3>أدوات نظام <span class="en">DB (Utilities)</span></h3>
+<p>بتساعد <b>الـ<span class="en">DBA</span></b> بإدارة النظام:</p>
+<ul>
+  <li><b>التحميل:</b> تحميل معطيات من ملفات (نصية أو متسلسلة) للقاعدة، مع <b>أدوات تحويل</b> المعطيات.</li>
+  <li><b>إعادة ترتيب</b> بنى ملفات <span class="en">DB</span>.</li>
+  <li><b>إعادة تنظيم التخزين:</b> لمنظمات ملفات مختلفة، وإنشاء <b>مسارات وصول جديدة لتحسين الأداء</b>.</li>
+  <li><b>النسخ الاحتياطي:</b> عادةً بتفريغ القاعدة على <b>شريط</b> أو وسيط تخزين ضخم.</li>
+  <li><b>توليد التقارير.</b></li>
+  <li><b>مراقبة أداء</b> <span class="en">DB</span>.</li>
+  <li><b>وظائف تانية.</b></li>
+</ul>
+<div class="note">آخر سطر بص27 مشوّه بالسلايد. بالكتاب الأصلي الوظائف التانية متل فرز الملفات وضغط البيانات.</div>
+
+<h3>قاموس المعطيات / المستودع <span class="en">(Data Dictionary / Repository)</span></h3>
+<ul>
+  <li><b>مفيد جداً بالمؤسسات الكبيرة.</b></li>
+  <li>بيحفظ <b>وصف المخطط</b> + معلومات تانية: قرارات التخطيط، ومواصفات البرامج، ومعلومات المستخدمين، والمعايير.</li>
+  <li>يعني أوسع من الكتالوج، لهيك بيتسمى كمان <b>مستودع المعلومات</b>.</li>
+</ul>
+<div class="tw"><table class="g">
+  <tr><th></th><th>القاموس النشط</th><th>القاموس الخامل</th></tr>
+  <tr><td>مين بيوصل؟</td><td>برمجيات الـ<span class="en">DBMS</span> + المستخدمين + الـ<span class="en">DBA</span></td><td>المستخدمين + الـ<span class="en">DBA</span> <b>بس</b></td></tr>
+</table></div>
+
+<h3>أدوات <span class="en">CASE</span> (هندسة البرمجيات بمعونة الحاسوب)</h3>
+<ul>
+  <li>بتُستخدم بـ<b>مرحلة تصميم</b> أنظمة قواعد البيانات.</li>
+  <li><b>أمثلة:</b> <span class="en">PowerBuilder (Sybase)</span>، <span class="en">JBuilder (Borland)</span>.</li>
+</ul>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section class="sec" id="s8">
+<h2>8. بنى DBMS</h2>
+<span class="pg">ص29 – ص36</span>
+
+<h3>رسم مكونات النظام (ص29)</h3>
+<ul>
+  <li><b>المستخدمين وأدواتهن:</b> السذج ← واجهات التطبيق، والمبرمجين ← برامج التطبيق، والمتمرسين ← أدوات الاستعلام، والـ<span class="en">DBA</span> ← أدوات الإدارة.</li>
+  <li><b>معالج الاستعلامات <span class="en">(Query Processor)</span>:</b> مفسّر <span class="en">DDL</span>، ومترجم ومنظّم <span class="en">DML</span>، والمترجم والرابط، ومحرك تقييم الاستعلامات.</li>
+  <li><b>مدير التخزين <span class="en">(Storage Manager)</span>:</b> مدير الذاكرة المؤقتة <span class="en">(Buffer)</span>، ومدير الملفات، ومدير الصلاحيات والتكامل، ومدير المناقلات.</li>
+  <li><b>القرص:</b> البيانات، والفهارس، وقاموس البيانات، والبيانات الإحصائية.</li>
+</ul>
+
+<h3>نص السلايد (ص29)</h3>
+<ul>
+  <li><b>البنية المركزية</b> بتنطبق على مخدمات <b>الذاكرة المشتركة <span class="en">(Shared-memory)</span></b>: كذا معالج مركزي مع <b>معالجة متوازية</b>، بس <b>كلهن بيوصلوا لذاكرة مشتركة</b>.</li>
+  <li><b>قواعد البيانات المتوازية <span class="en">(Parallel)</span>:</b> بتشتغل على <b>عنقود <span class="en">(Cluster)</span></b> من أجهزة متعددة، لحجوم أكبر وسرعات أعلى.</li>
+  <li><b>قواعد البيانات الموزعة <span class="en">(Distributed)</span>:</b> تخزين ومعالجة عبر أجهزة متعددة <b>مفصولة جغرافياً</b>.</li>
+</ul>
+
+<h3>المركزية مقابل الزبون/المخدم (ص30)</h3>
+<ul>
+  <li><b>المركزية:</b> <b>كل شي بنظام واحد</b>: الـ<span class="en">DBMS</span> والعتاد والتطبيقات وواجهة المستخدم.</li>
+  <li><b>الزبون/المخدم:</b> مخدمات <b>مخصصة بوظائف مخصصة</b>: مخدم ملفات، ومخدم طباعة، ومخدم ويب، ومخدم بريد إلكتروني، ومخدم زبائن، ومخدمات <span class="en">DBMS</span>.</li>
+</ul>
+
+<h3>الزبون ومخدم DBMS (ص31)</h3>
+<ul>
+  <li><b>الزبون <span class="en">(Client)</span>:</b>
+    <ul>
+      <li>بيوفر واجهات مناسبة للدخول واستخدام موارد المخدم.</li>
+      <li>ممكن يكون <b>آلة بدون ديسك</b>، أو <b>كمبيوتر شخصي</b>، أو <b>محطة عمل</b> بديسك بس فيها برمجيات الزبون بس.</li>
+      <li>بيتصل بالمخدمات عبر <b>شبكة</b> (<span class="en">LAN</span>، لاسلكية…).</li>
+    </ul></li>
+  <li><b>مخدم <span class="en">DBMS</span>:</b>
+    <ul>
+      <li>بيدعم الزبون بوظائف <b>استعلامات ومداولات <span class="en">SQL</span></b>.</li>
+      <li>اسمه <b>مخدم <span class="en">SQL</span></b>، وأحياناً <b>مخدم الاستعلام والمداولات</b>.</li>
+    </ul></li>
+</ul>
+
+<h3>بنية الطبقتين <span class="en">(Two-tier)</span> (ص32 – ص33)</h3>
+<ul>
+  <li><b>واجهة الزبون والبرامج التطبيقية بتشتغل على الزبون.</b></li>
+  <li><b><span class="en">ODBC</span></b> <span class="en">(Open Database Connectivity)</span>: <b>واجهة <span class="en">API</span></b> بتسمح لبرامج الزبون تدخل على الـ<span class="en">DBMS</span>، و<b>معظم المصنعين بيدعموا سواقات <span class="en">ODBC</span></b>.</li>
+  <li>التطبيق على <b>جهاز الزبون</b>، وبيستدعي وظائف قاعدة البيانات <b>بالمخدم</b> عبر لغة الاستعلام.</li>
+  <li>برنامج الزبون <b>بيقدر يتصل بأكتر من <span class="en">DBMS</span></b>.</li>
+  <li><b>تنويع تاني:</b> تفاعل أوثق، ووحدات الـ<span class="en">DBMS</span> <b>بعضها عند الزبون وبعضها عند المخدم</b>، والتقسيم بيختلف بين الأنظمة. ببعضها بينتقل للزبون أكتر الشغل (قاموس المعطيات، والاستمثال، والاسترجاع عبر مخدمات متعددة).
+    <ul>
+      <li>هون المخدم اسمه <b>مخدم المعطيات <span class="en">(Data Server)</span></b>، لأنو بيعطي البيانات <b>بصفحات القرص</b>، وبرنامج الـ<span class="en">DBMS</span> عند الزبون بيرتبها <b>بكائنات</b>.</li>
+    </ul></li>
+</ul>
+
+<h3>بنية التلات طبقات <span class="en">(Three-tier)</span> (ص34 – ص35)</h3>
+<ul>
+  <li><b>عادةً لتطبيقات الويب.</b></li>
+  <li><b>الطبقة الوسطى = مخدم التطبيق أو مخدم الويب <span class="en">(Application / Web Server)</span>:</b>
+    <ul>
+      <li>دور <b>وسيط</b>: بيشغّل البرامج التطبيقية، وبيخزن <b>قواعد العمل</b> (الإجراءات والقيود).</li>
+      <li>بيستقبل طلب الزبون ← بيعالجه ← بيبعت الاستعلامات لمخدم القاعدة ← بيرجّع البيانات المعالجة للزبون.</li>
+    </ul></li>
+  <li><b>طريقة العمل:</b>
+    <ul>
+      <li>الزبون <b>واجهة أمامية <span class="en">(Front end)</span></b>، و<b>ما فيه أي استدعاء مباشر للقاعدة</b>. أكتر الزبائن استخداماً: <b>المتصفحات وتطبيقات الموبايل</b>.</li>
+      <li>الواجهة الأمامية ← مخدم التطبيق ← نظام قاعدة البيانات.</li>
+      <li><b>منطق العمل <span class="en">(Business Logic)</span></b> موجود <b>بمخدم التطبيق</b>، بدل ما يكون موزع على الزبائن.</li>
+    </ul></li>
+  <li><b>الميزة:</b> <b>أمان وسرية أفضل + أداء أفضل</b> من الطبقتين.</li>
+</ul>
+
+<h3>الرسم (ص36)</h3>
+<div class="tw"><table class="g">
+  <tr><th></th><th>الطبقتين</th><th>التلات طبقات</th></tr>
+  <tr><td>عند الزبون</td><td>المستخدم + <b>التطبيق</b></td><td>المستخدم + <b>عميل التطبيق</b></td></tr>
+  <tr><td>عند المخدم</td><td>نظام قاعدة البيانات</td><td><b>مخدم التطبيق</b> + نظام قاعدة البيانات</td></tr>
+  <tr><td>وين منطق العمل؟</td><td>عند الزبون</td><td>بمخدم التطبيق</td></tr>
+</table></div>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section class="sec" id="s9">
+<h2>9. تصنيف DBMS والأنظمة الموزعة</h2>
+<span class="pg">ص37 – ص38</span>
+
+<h3>التصنيف</h3>
+<ul>
+  <li><b>حسب نموذج المعطيات:</b> علائقية، وشبكية، وهرمية، وغرضية، وغرضية-علاقاتية.</li>
+  <li><b>حسب عدد المستخدمين:</b> <b>مستخدم واحد</b> (عادةً ميكرو كمبيوتر) مقابل <b>متعددين</b> (أغلب الأنظمة).</li>
+  <li><b>حسب عدد المواقع:</b>
+    <ul>
+      <li><b>مركزي:</b> كمبيوتر واحد وقاعدة وحدة.</li>
+      <li><b>موزّع:</b> كمبيوترات عديدة متصلة بشبكة وقواعد عديدة.</li>
+    </ul></li>
+  <li><b>ملاحظة السلايد:</b> أنظمة كتير معروفة كموزعة هي فعلياً <b>زبون/مخدم</b>، لأنها ما بتدعم البيئة الموزعة الكاملة، بس بتدعم مجموعة مخدمات <span class="en">DB</span> لمجموعة زبائن.</li>
+</ul>
+
+<h3>أنواع الموزعة</h3>
+<div class="tw"><table class="g">
+  <tr><th></th><th>متجانسة <span class="en">(Homogeneous)</span></th><th>غير متجانسة <span class="en">(Heterogeneous)</span></th></tr>
+  <tr><td>برنامج الـDBMS بالمواقع</td><td><b>نفس البرنامج</b> بكل المواقع</td><td><b>برامج مختلفة</b> بكل موقع</td></tr>
+</table></div>
+<ul>
+  <li><b>ضمن غير المتجانسة:</b> <b>النظام الفيدرالي</b> أو <b>متعدد قواعد البيانات <span class="en">(Multidatabase)</span></b>:
+    <ul>
+      <li><b>برامج وسيطة</b> للوصول لقواعد بيانات <b>مستقلة موجودة مسبقاً</b>.</li>
+      <li>الأنظمة المشاركة <b>مرتبطة بشكل فضفاض</b> وإلها <b>استقلالية محلية</b>.</li>
+    </ul></li>
+  <li><b>كتير من الأنظمة الموزعة بتستخدم بنية زبون/مخدم.</b></li>
+</ul>
+</section>
+
+<footer>المحاضرة رقم 2 — أساسيات في أنظمة قواعد المعطيات · <a href="../">كل المحاضرات</a></footer>
+</main>
+
+<button class="top-btn" id="topBtn" aria-label="ارجع لفوق">↑</button>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  var topBtn=document.getElementById('topBtn');
+  function setOn(id){
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('on',on);
+      if(on&&a.scrollIntoView){
+        var p=a.parentNode, l=a.offsetLeft, w=a.offsetWidth;
+        if(l<p.scrollLeft||l+w>p.scrollLeft+p.clientWidth) p.scrollTo({left:l-p.clientWidth/2+w/2,behavior:'smooth'});
+      }
+    });
+  }
+  function onScroll(){
+    var y=window.scrollY+90, cur=secs[0].id;
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+    setOn(cur);
+    topBtn.classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  onScroll();
+})();
+</script>
+</body>
+</html>
