@@ -101,328 +101,313 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 <a class="back" href="../">→ كل المحاضرات</a>
 <header class="top">
   <h1>قواعد المعطيات</h1>
-  <span class="lec">المحاضرة رقم 4 — نمذجة المعطيات باستخدام نموذج <span class="en">ER</span></span>
+  <span class="lec">المحاضرة رقم 4 — مخطط ER المحسن <span class="en">(EER)</span></span>
 </header>
 
 <nav class="toc" aria-label="مواضيع المحاضرة"><div class="scroll">
-  <a href="#s1">1. خطوات التصميم</a>
-  <a href="#s2">2. مثال الشركة</a>
-  <a href="#s3">3. الكائنات والواصفات</a>
-  <a href="#s4">4. أنواع الواصفات</a>
-  <a href="#s5">5. المفاتيح</a>
-  <a href="#s6">6. رموز المخطط</a>
-  <a href="#s7">7. العلاقات</a>
-  <a href="#s8">8. الكائنات الضعيفة</a>
-  <a href="#s9">9. التعددية والعودية</a>
-  <a href="#s10">10. واصفات العلاقات</a>
-  <a href="#s11">11. القيود البنيوية</a>
-  <a href="#s12">12. من المخطط للجداول</a>
+  <a href="#s1">1. مفاهيم EER</a>
+  <a href="#s2">2. الصفوف الرئيسية والفرعية</a>
+  <a href="#s3">3. الوراثة</a>
+  <a href="#s4">4. التخصيص</a>
+  <a href="#s5">5. التعميم</a>
+  <a href="#s6">6. الترميز</a>
+  <a href="#s7">7. القيود</a>
+  <a href="#s8">8. الهرمية والمشابك</a>
+  <a href="#s9">9. الفئات</a>
+  <a href="#s10">10. التعريف الرياضي</a>
 </div></nav>
 
 <!-- ===================== 1 ===================== -->
 <section class="sec" id="s1">
-<h2>1. خطوات تصميم قاعدة معطيات</h2>
-<span class="pg">ص3</span>
-<ol>
-  <li><b>جمع المتطلبات وتحليلها:</b> المصممين بيقابلوا المستخدمين المحتملين ليفهموا ويوثقوا متطلبات بياناتهن. <b>النتيجة:</b> متطلبات المستخدمين مكتوبة بشكل موجز.</li>
-  <li><b>التصميم المفاهيمي:</b> إنشاء <b>مخطط مفاهيمي</b> بنموذج بيانات <b>عالي المستوى</b>. المخطط = وصف موجز لمتطلبات البيانات، فيه وصف تفصيلي <b>للكيانات والعلاقات والقيود</b>.</li>
-  <li><b>التصميم المنطقي (تعيين نموذج البيانات):</b> تحويل المخطط المفاهيمي لـ<b>نموذج بيانات التنفيذ</b>. <b>النتيجة:</b> مخطط قاعدة بيانات بنموذج التنفيذ تبع الـ<span class="en">DBMS</span>.</li>
-  <li><b>التصميم المادي:</b> تحديد <b>هياكل التخزين الداخلية، وتنظيم الملفات، والفهارس، ومسارات الوصول، ومعلمات التصميم المادي</b>.
-    <br><b>وبالتوازي:</b> تصميم وتنفيذ <b>برامج التطبيق</b> كمعاملات قاعدة بيانات بتتوافق مع مواصفات المعاملات عالية المستوى.</li>
-</ol>
-<div class="link">الخطوات 2 و3 و4 بتقابل النماذج التلاتة من المحاضرة التانية: المفاهيمي، والمنطقي (التنفيذي)، والفيزيائي.</div>
+<h2>1. مفاهيم نموذج ER المحسن</h2>
+<span class="pg">ص2</span>
+<ul>
+  <li><b>السبب:</b> الحاجة لمخططات <b>أدق</b> بتعكس خصائص البيانات وقيودها، وخاصة للتطبيقات <b>الأحدث</b>:
+    <ul>
+      <li>التصميم الهندسي والتصنيع <b><span class="en">(CAD/CAM)</span></b></li>
+      <li>الاتصالات</li>
+      <li>الأنظمة البرمجية</li>
+      <li>نظم المعلومات الجغرافية <b><span class="en">(GIS)</span></b></li>
+    </ul></li>
+  <li>هالشي أدى لتطوير <b>مفاهيم إضافية للنمذجة الدلالية</b> للبيانات، وانضافت لنماذج مفاهيمية متل <b>ER</b>.</li>
+  <li>كتير من هالمفاهيم <b>تطورت بشكل مستقل</b> بمجالات تانية:
+    <ul>
+      <li><b>تمثيل المعرفة</b> بالذكاء الاصطناعي.</li>
+      <li><b>نمذجة الكائنات</b> بهندسة البرمجيات.</li>
+    </ul></li>
+  <li><b>EER = كل مفاهيم ER الأولي +</b>
+    <ul>
+      <li>الصف الرئيسي / الصف الفرعي <span class="en">(superclass / subclass)</span></li>
+      <li>التخصيص / التعميم <span class="en">(specialization / generalization)</span></li>
+      <li>الفئات <span class="en">(categories)</span></li>
+      <li>وراثة الواصفات <span class="en">(attribute inheritance)</span></li>
+    </ul></li>
+  <li>النموذج الناتج اسمه <b><span class="en">EER (Enhanced Entity-Relationship)</span></b>، وبيُستخدم لنمذجة التطبيقات <b>بشكل أكمل وأدق</b> إذا لزم.</li>
+  <li>بيضم <b>بعض مفاهيم غرضية التوجه، متل الوراثة</b>.</li>
+</ul>
+<div class="link">الوراثة هون نفس فكرة الوراثة بالنموذج الغرضي <span class="en">(OODM)</span> بالمحاضرة التانية.</div>
 </section>
 
 <!-- ===================== 2 ===================== -->
 <section class="sec" id="s2">
-<h2>2. مثال قاعدة معطيات شركة</h2>
-<span class="pg">ص2 + ص4</span>
+<h2>2. الصفوف الرئيسية والصفوف الفرعية</h2>
+<span class="pg">ص3 – ص5</span>
 <ul>
-  <li><b>النمذجة المفاهيمية مرحلة مهمة جداً</b> لنجاح التطبيق، فمنركز فيها على <b>هياكل وقيود</b> القاعدة، ومنستخدم مفاهيم <b>ER</b> الأساسية.</li>
-  <li>الشركة <b>مبسطة</b> لنقدر نوضحها بالرسوم.</li>
+  <li>الكائن الرئيسي (E) ممكن يكون إلو <b>مجموعات فرعية ذات معنى</b> من عناصره.</li>
+  <li><b>مثال:</b> أعضاء <span class="en">EMPLOYEE</span> بنقسمهن لـ: سكرتيرة، مهندس، مدير، فني، موظف براتب، موظف ساعي…
+    <br><span class="en">(SECRETARY, ENGINEER, MANAGER, TECHNICIAN, SALARIED_EMPLOYEE, HOURLY_EMPLOYEE)</span></li>
+  <li>كل مجموعة منهن = <b>صف فرعي <span class="en">(subclass)</span></b> من <span class="en">EMPLOYEE</span>.</li>
+  <li><span class="en">EMPLOYEE</span> = <b>صف رئيسي <span class="en">(superclass)</span></b> لكل هالصفوف.</li>
+  <li>العلاقة اسمها <b>صف رئيسي / صف فرعي</b>، متل <span class="en">EMPLOYEE/SECRETARY</span> و<span class="en">EMPLOYEE/TECHNICIAN</span>.</li>
+  <li>وبتتسمى كمان <b>علاقة <span class="en">IS-A</span></b>: <span class="en">SECRETARY IS-A EMPLOYEE</span> (السكرتيرة – هي – موظف).</li>
 </ul>
-<h3>متطلبات الشركة</h3>
+
+<h3>قواعد مهمة (ص4)</h3>
 <ul>
-  <li><b>القسم:</b> اسم، رقم، وموظف بيديره، ومنتابع <b>تاريخ بدء</b> الإدارة.</li>
-  <li><b>القسم بيدير عدة مشاريع.</b> <b>المشروع:</b> اسم، رقم، و<b>مكان واحد</b>.</li>
-  <li><b>الموظف:</b> رقم وطني، عنوان، راتب، جنس، تاريخ ميلاد. <b>بيشتغل بقسم واحد</b>، و<b>على عدة مشاريع</b>.</li>
-  <li>منتابع <b>عدد ساعات</b> شغل الموظف بالأسبوع على كل مشروع، و<b>المراقب المباشر</b> لكل موظف.</li>
-  <li><b>المعتمدين (للتأمين):</b> لكل معتمد على الموظف منتابع الاسم، والجنس، وتاريخ الميلاد.</li>
+  <li>عضو الصف الفرعي <b>بيمثل نفس كائن العالم الواقعي</b> يلي بيمثله بالصف الرئيسي.</li>
+  <li><b>ما بيصير الكائن يكون موجود بالصف الفرعي بس</b>، لازم يكون <b>كمان عضو بالصف الرئيسي</b>.</li>
+  <li>عضو الصف الرئيسي ممكن يكون عضو <b>بأي عدد</b> من الصفوف الفرعية، <b>بشكل اختياري</b>.
+    <br>مثال: موظف براتب وهو كمان مهندس ← بينتمي لـ <span class="en">ENGINEER</span> و<span class="en">SALARIED_EMPLOYEE</span>.</li>
+  <li><b>مو ضروري</b> كل كائن بالصف الرئيسي يكون عضو بصف فرعي.</li>
 </ul>
+
+<h3>مثال الرسم (ص5)</h3>
+<figure class="fig"><a href="img/p05.jpg" target="_blank" rel="noopener"><img src="img/p05.jpg" loading="lazy" alt="مخطط Person و Student بعلاقة ISA مع جدولي البيانات"></a><figcaption>ص5: Person و Student بعلاقة ISA</figcaption></figure>
+<p><span class="en">Person</span> (<span class="en">SSN, Name, Gender</span>) صف رئيسي، و<span class="en">Student</span> (<span class="en">SID, Status, Major, GPA</span>) صف فرعي، مربوطين بمثلث <b><span class="en">ISA</span></b>.</p>
+<div class="tw"><table class="g">
+  <tr><th>SSN</th><th>Name</th><th>Gender</th></tr>
+  <tr><td>1234</td><td>Homer</td><td>Male</td></tr>
+  <tr><td>5678</td><td>Marge</td><td>Female</td></tr>
+</table></div>
+<div class="tw"><table class="g">
+  <tr><th>SSN</th><th>SID</th><th>Status</th><th>Major</th><th>GPA</th></tr>
+  <tr><td>1234</td><td>9999</td><td>Full</td><td>CS</td><td>2.8</td></tr>
+  <tr><td>5678</td><td>8888</td><td>Part</td><td>EE</td><td>3.6</td></tr>
+</table></div>
+<p>لاحظ: نفس الـ<span class="en">SSN</span> موجود بالجدولين، لأنو الطالب هو نفس الشخص (نفس كائن العالم الواقعي).</p>
 </section>
 
 <!-- ===================== 3 ===================== -->
 <section class="sec" id="s3">
-<h2>3. الكائنات والواصفات</h2>
-<span class="pg">ص5</span>
+<h2>3. وراثة الواصفات</h2>
+<span class="pg">ص6</span>
 <ul>
-  <li><b>الكائن <span class="en">(Entity)</span>:</b> شي بالعالم المصغر ممثل بالقاعدة.
-    <ul>
-      <li><b>وجود مادي:</b> شخص، سيارة، منزل، موظف.</li>
-      <li><b>وجود مفاهيمي:</b> شركة، وظيفة، دورة جامعية.</li>
-      <li>مثال: الموظف جون سميث، قسم البحث، مشروع <span class="en">ProductX</span>.</li>
-    </ul></li>
-  <li><b>الواصف <span class="en">(Attribute)</span>:</b> خاصية بتوصف الكائن، وإلو <b>نوع معطيات</b> (صحيح، محرفي، تاريخ…).
-    <br>مثال: الموظف إلو اسم "جون سميث"، ورقم وطني "123456789"، وعنوان، وجنس، وتاريخ ميلاد "09-Jan-55".</li>
+  <li>عضو الصف الفرعي بيمثل نفس الكائن الحقيقي، فلازم يكون إلو <b>قيم لواصفاته الخاصة + قيم لواصفاته كعضو بالصف الرئيسي</b>.</li>
+  <li>الصف الفرعي <b>بيرث كل واصفات</b> الصف الرئيسي.</li>
+  <li>وبيرث <b>كل العلاقات</b> يلي بيشارك فيها الصف الرئيسي.</li>
+  <li>وممكن يكون إلو <b>واصفات وعلاقات خاصة فيه</b> فوق يلي ورثه، و<b>بيُعتبر كائن رئيسي بحد ذاته</b>.</li>
 </ul>
 </section>
 
 <!-- ===================== 4 ===================== -->
 <section class="sec" id="s4">
-<h2>4. أنواع الواصفات</h2>
-<span class="pg">ص6 – ص8</span>
-<div class="tw"><table class="g wide">
-  <tr><th>النوع</th><th>الفكرة</th><th>مثال</th></tr>
-  <tr><td>بسيط</td><td>قيمة <b>غير قابلة للتقسيم</b></td><td>الرقم الوطني <span class="en">(ssn)</span>، الجنس</td></tr>
-  <tr><td>مركب</td><td>من <b>عدة مكونات</b> إلها معنى مستقل، وممكن يشكل <b>هرمية</b> إذا المكونات نفسها مركبة</td><td>العنوان (بلد، ولاية، مدينة، شارع، بناء، شقة، ص.ب)، الاسم (الأول، الأب، الكنية)</td></tr>
-  <tr><td>متعدد القيم</td><td>الكائن إلو <b>عدة قيم</b> لنفس الواصف، وممكن يكون إلو <b>حد أدنى وأعلى</b> لعدد القيم</td><td>ألوان السيارة، الشهادات الجامعية (ممكن 0 أو 1 أو أكتر)</td></tr>
-  <tr><td>معقد</td><td><b>تعشيش</b> المركب ومتعدد القيم. المركب بين <b>( )</b> ومكوناته بفواصل، ومتعدد القيم بين <b>{ }</b></td><td><span class="en">Address_phone</span> (تحت)</td></tr>
-  <tr><td>مخزن / مشتق</td><td><b>المشتق</b> بينحسب من واصف تاني، و<b>المخزن</b> هو المصدر</td><td>العمر <b>مشتق</b> من تاريخ الميلاد (<b>مخزن</b>) والتاريخ الحالي</td></tr>
-</table></div>
-<p><b>مثال الواصف المعقد:</b> الشخص ممكن يكون إلو أكتر من محل إقامة، ولكل محل عنوان واحد وهواتف متعددة:</p>
-<pre>{Address_phone( {Phone(Area_code, Phone_number)},
-                Address(Street_address(Number, Street, Apartment_number),
-                        City, State, Zip) )}</pre>
-
-<h3>القيم الفارغة NULL (ص8)</h3>
+<h2>4. التخصيص (Specialization)</h2>
+<span class="pg">ص7 – ص8</span>
 <ul>
-  <li>لما الكائن <b>ما إلو قيمة قابلة للتطبيق</b> لواصف معين، منستخدم قيمة خاصة اسمها <b><span class="en">NULL</span></b>.</li>
-  <li>أمثلة: <span class="en">Apartment_number</span> لعنوان منزل عائلي مستقل = <span class="en">NULL</span>. و<span class="en">College_degrees</span> لشخص بلا شهادة = <span class="en">NULL</span>.</li>
+  <li><b>التعريف:</b> عملية <b>تحديد مجموعة صفوف فرعية</b> من كائن رئيسي (يلي بيصير اسمه الصف الرئيسي).</li>
+  <li>الصفوف الفرعية بتعتمد على <b>خاصية مميزة</b> لأعضاء الصف الرئيسي.</li>
+  <li><b>مثال:</b> <span class="en">{SECRETARY, ENGINEER, TECHNICIAN}</span> تخصيص لـ<span class="en">EMPLOYEE</span> <b>حسب نوع الوظيفة <span class="en">(job type)</span></b>.</li>
+  <li><b>ممكن أكتر من تخصيص لنفس الصف الرئيسي.</b> مثال: <span class="en">{SALARIED_EMPLOYEE, HOURLY_EMPLOYEE}</span> حسب <b>طريقة الدفع <span class="en">(method of pay)</span></b>.</li>
+  <li>علاقة الصف الرئيسي/الفرعي والتخصيص <b>بيترسموا بمخطط EER</b>.</li>
+  <li><b>الواصفات الخاصة:</b> واصفات موجودة بالصف الفرعي بس. مثال: <span class="en">TypingSpeed</span> للسكرتيرة.</li>
+  <li>الصف الفرعي ممكن يشارك <b>بعلاقة خاصة (R)</b> مع كائنات أو صفوف فرعية تانية. مثال: <span class="en">HOURLY_EMPLOYEE BELONGS_TO TRADE_UNION</span>.</li>
 </ul>
+
+<h3>مثال الرسم (ص8): تلات تخصيصات لـ EMPLOYEE</h3>
+<figure class="fig"><a href="img/p08.jpg" target="_blank" rel="noopener"><img src="img/p08.jpg" loading="lazy" alt="مخطط EER لتخصيصات EMPLOYEE"></a><figcaption>ص8: تلات تخصيصات لـ EMPLOYEE</figcaption></figure>
+<div class="tw"><table class="g wide">
+  <tr><th>التخصيص</th><th>الصفوف الفرعية</th><th>الواصفات / العلاقات الخاصة</th><th>بالرسم</th></tr>
+  <tr><td>حسب نوع الوظيفة</td><td><span class="en">SECRETARY, TECHNICIAN, ENGINEER</span></td><td><span class="en">TypingSpeed, TGrade, EngType</span></td><td>دائرة <b>d</b>، خط مفرد</td></tr>
+  <tr><td>صف فرعي واحد</td><td><span class="en">MANAGER</span></td><td>علاقة <span class="en">MANAGES</span> مع <span class="en">PROJECT</span></td><td>بدون دائرة</td></tr>
+  <tr><td>حسب طريقة الدفع</td><td><span class="en">SALARIED_EMPLOYEE, HOURLY_EMPLOYEE</span></td><td><span class="en">Salary, PayScale</span> + علاقة <span class="en">BELONGS_TO</span> مع <span class="en">TRADE_UNION</span></td><td>دائرة <b>d</b>، <b>خط مزدوج</b></td></tr>
+</table></div>
 </section>
 
 <!-- ===================== 5 ===================== -->
 <section class="sec" id="s5">
-<h2>5. الكائنات الرئيسية والواصفات المفاتيح</h2>
-<span class="pg">ص9</span>
+<h2>5. التعميم (Generalization)</h2>
+<span class="pg">ص9 – ص10</span>
 <ul>
-  <li>الكائنات يلي إلها <b>نفس الواصفات</b> بتنجمع بـ<b>كائن رئيسي (نوع كائن) E</b>. مثال: <span class="en">EMPLOYEE</span> و<span class="en">PROJECT</span>.</li>
-  <li><b>الواصف المفتاح:</b> الواصف يلي لازم يكون إلو <b>قيمة فريدة</b> لكل كائن. مثال: <span class="en">ssn</span> للموظف.</li>
-  <li><b>المفتاح ممكن يكون مركب.</b> مثال: رقم تسجيل السيارة (الرقم، الولاية) مفتاح لـ<span class="en">CAR</span>.</li>
-  <li><b>الكائن الرئيسي ممكن يكون إلو أكتر من مفتاح.</b> مثال: <span class="en">CAR</span> إلها <span class="en">VIN</span> (رقم المركبة الفريد) ورقم التسجيل (الرقم، الولاية).</li>
+  <li><b>العملية المعاكسة للتخصيص.</b></li>
+  <li>منهمل <b>الاختلافات</b> بين كذا كائن رئيسي، ومنحدد <b>الواصفات المشتركة</b>، ومنعممها <b>بصف رئيسي واحد</b>، والكائنات الأصلية بتصير <b>صفوف فرعية</b>.</li>
+  <li><b>مثال:</b> <span class="en">CAR</span> و<span class="en">TRUCK</span> بيتعمموا لـ<span class="en">VEHICLE</span>.</li>
+  <li>فينا نشوف <span class="en">{CAR, TRUCK}</span> <b>كتخصيص</b> لـ<span class="en">VEHICLE</span>، أو نشوف <span class="en">VEHICLE</span> <b>كتعميم</b> لـ<span class="en">CAR</span> و<span class="en">TRUCK</span>.</li>
 </ul>
-<pre>CAR: Registration(Number, State), VehicleID, Make, Model, Year, {Color}
-
-Car1: ((ABC 123, TEXAS),    TK629,  Ford Mustang,  convertible, 1999, {red, black})
-Car2: ((ABC 123, NEW YORK), WP9872, Nissan 300ZX,  2-door,      2002, {blue})
-Car3: ((VSY 720, TEXAS),    TD729,  Buick LeSabre, 4-door,      2003, {white, blue})</pre>
-<p>لاحظ: Car1 وCar2 نفس الرقم <span class="en">ABC 123</span> بس ولاية مختلفة، لهيك المفتاح لازم يكون (الرقم + الولاية) مع بعض. واللون متعدد القيم.</p>
+<h3>مثال الرسم (ص10)</h3>
+<figure class="fig"><a href="img/p10.jpg" target="_blank" rel="noopener"><img src="img/p10.jpg" loading="lazy" alt="مخطط تعميم CAR و TRUCK إلى VEHICLE"></a><figcaption>ص10: تعميم CAR و TRUCK إلى VEHICLE</figcaption></figure>
+<ul>
+  <li><b>قبل:</b> <span class="en">CAR</span> (<span class="en">VehicleId, LicensePlateNo, Price, MaxSpeed, NoOfPassengers</span>) و<span class="en">TRUCK</span> (<span class="en">VehicleId, LicensePlateNo, Price, NoOfAxles, Tonnage</span>).</li>
+  <li><b>بعد:</b> الواصفات المشتركة (<span class="en">VehicleId, Price, LicensePlateNo</span>) طلعت لـ<span class="en">VEHICLE</span>، وضل عند <span class="en">CAR</span>: <span class="en">MaxSpeed, NoOfPassengers</span>، وعند <span class="en">TRUCK</span>: <span class="en">NoOfAxles, Tonnage</span>. والرسم: دائرة <b>d</b> و<b>خط مزدوج</b>.</li>
+</ul>
 </section>
 
 <!-- ===================== 6 ===================== -->
 <section class="sec" id="s6">
-<h2>6. رموز مخطط ER</h2>
-<span class="pg">ص10 – ص11</span>
-<figure class="fig"><a href="img/p10.jpg" target="_blank" rel="noopener"><img src="img/p10.jpg" loading="lazy" alt="جدول رموز مخطط ER"></a><figcaption>ص10: رموز مخطط ER</figcaption></figure>
+<h2>6. الترميز والنمذجة بالتخصيص والتعميم</h2>
+<span class="pg">ص11</span>
+<ul>
+  <li>أحياناً بيُستخدم ترميز رسومي للتمييز بينهن:
+    <ul>
+      <li><b>سهم بيأشّر على الصف الرئيسي ← تعميم.</b></li>
+      <li><b>أسهم بتأشّر على الصفوف الفرعية ← تخصيص.</b></li>
+    </ul></li>
+  <li>الصف الرئيسي أو الفرعي بيمثل <b>مجموعة من الكائنات</b>.</li>
+  <li>بمخطط EER بيترسموا <b>مستطيلات</b> متل الكائنات الرئيسية.</li>
+  <li>أحياناً بنسمي مجموعات الكائنات <b>صفوف</b> ببساطة، مع إنها كائنات رئيسية (صفوف فرعية وصفوف رئيسية).</li>
+</ul>
+
+<h3>رموز مخطط EER (من كل أمثلة المحاضرة)</h3>
 <div class="tw"><table class="g">
   <tr><th>الرمز</th><th>المعنى</th></tr>
-  <tr><td>مستطيل</td><td>كائن رئيسي <span class="en">(ET)</span></td></tr>
-  <tr><td>مستطيل مزدوج</td><td>كائن ضعيف <span class="en">(weak ET)</span></td></tr>
-  <tr><td>معين</td><td>علاقة رئيسية <span class="en">(RT)</span></td></tr>
-  <tr><td>معين مزدوج</td><td>علاقة ضعيفة (معرّفة)</td></tr>
-  <tr><td>شكل بيضوي</td><td>واصف</td></tr>
-  <tr><td>بيضوي والاسم تحته خط</td><td>واصف مفتاح</td></tr>
-  <tr><td>بيضوي مزدوج</td><td>واصف متعدد القيم</td></tr>
-  <tr><td>بيضوي متفرع لبيضويات</td><td>واصف مركب</td></tr>
-  <tr><td>بيضوي منقّط</td><td>واصف مشتق</td></tr>
-  <tr><td>خط مزدوج بين R و E2</td><td>مشاركة <b>كاملة</b> من E2 بـR</td></tr>
-  <tr><td>1 و N على الخطوط</td><td>أقصى عدد نسخ بيشارك فيها E1 وE2 بـR</td></tr>
-  <tr><td><span class="en">(min, max)</span> على الخط</td><td>القيد البنيوي لمشاركة E بـR</td></tr>
+  <tr><td>دائرة فيها <b>d</b></td><td>منفصل <span class="en">(disjoint)</span></td></tr>
+  <tr><td>دائرة فيها <b>o</b></td><td>متداخل <span class="en">(overlap)</span></td></tr>
+  <tr><td>دائرة فيها <b>∪</b></td><td>فئة / اتحاد <span class="en">(category)</span></td></tr>
+  <tr><td>خط مزدوج</td><td>إتمام <b>كلي</b></td></tr>
+  <tr><td>خط مفرد</td><td>إتمام <b>جزئي</b></td></tr>
+  <tr><td>رمز <b>⊂</b> على الخط</td><td>جهة الصف الفرعي</td></tr>
+  <tr><td>شرط مكتوب على الخط</td><td>صف فرعي <b>معرّف شرطياً</b></td></tr>
+  <tr><td>مثلث <span class="en">ISA</span></td><td>طريقة تانية لرسم علاقة رئيسي/فرعي (ص5)</td></tr>
 </table></div>
-
-<h3>مخطط ER للشركة (ص11)</h3>
-<p>كائناته: <b>موظف، قسم، مشروع، معتمد</b> (للتأمين).</p>
-<figure class="fig"><a href="img/p11.jpg" target="_blank" rel="noopener"><img src="img/p11.jpg" loading="lazy" alt="مخطط ER لقاعدة معطيات الشركة"></a><figcaption>ص11 (ونفسه ص16): مخطط ER للشركة</figcaption></figure>
-<ul>
-  <li><span class="en">EMPLOYEE</span>: <span class="en">Name</span> مركب (<span class="en">Fname, Minit, Lname</span>)، <span class="en">Ssn, Sex, Address, Salary, Bdate</span>.</li>
-  <li><span class="en">DEPARTMENT</span>: <span class="en">Name, Number</span>، <span class="en">Locations</span> متعدد القيم، <span class="en">NumberOfEmployees</span> مشتق.</li>
-  <li><span class="en">PROJECT</span>: <span class="en">Name, Number, Location</span>.</li>
-  <li><span class="en">DEPENDENT</span> (كائن ضعيف): <span class="en">Name, Sex, BirthDate, Relationship</span>.</li>
-</ul>
 </section>
 
 <!-- ===================== 7 ===================== -->
 <section class="sec" id="s7">
-<h2>7. العلاقات ونوع العلاقة (RT)</h2>
-<span class="pg">ص12 – ص16</span>
+<h2>7. القيود على التخصيص والتعميم</h2>
+<span class="pg">ص12 – ص15</span>
+
+<h3>تحديد العضوية (ص12)</h3>
 <ul>
-  <li><b>العلاقة (الرابطة):</b> بتربط <b>كائنين محددين بمعنى محدد</b>. مثال: جون سميث <b>بيشتغل على</b> مشروع <span class="en">ProductX</span>، وفرانكلين <b>بيدير</b> قسم البحث.</li>
-  <li><b>العلاقة الرئيسية (R):</b> تجميع الروابط من <b>نفس النوع</b>. مثال: <span class="en">WORKS_ON</span> بين الموظف والمشروع، و<span class="en">MANAGES</span> بين الموظف والقسم.</li>
-  <li><b>درجة العلاقة:</b> <b>عدد الكائنات المشاركة</b> فيها. <span class="en">WORKS_ON</span> و<span class="en">MANAGES</span> علاقات <b>ثنائية</b>.</li>
-  <li><b>ممكن يكون بين نفس الكائنات أكتر من علاقة</b> (ص15): <span class="en">WORKS_FOR</span> و<span class="en">MANAGES</span> كلهن بين <span class="en">EMPLOYEE</span> و<span class="en">DEPARTMENT</span>، بس <b>بمعنى مختلف ونسخ مختلفة</b>.</li>
+  <li>التخصيص ممكن يكون <b>لصف فرعي واحد بس</b> (متل <span class="en">{MANAGER}</span>)، وهون <b>ما منرسم الدائرة</b>.</li>
+  <li><b>صفوف معرّفة شرطياً:</b> إذا فينا نحدد أعضاء كل صف فرعي بالضبط بـ<b>شرط على قيمة واصف</b> من الصف الرئيسي.
+    <ul>
+      <li>الشرط = القيد يلي بيحدد الأعضاء.</li>
+      <li>بينكتب الشرط <b>على الخط</b> يلي بيوصل الصف الفرعي بالرئيسي.</li>
+    </ul></li>
+  <li><b>تخصيص معرّف على الواصف:</b> إذا <b>كل</b> الصفوف الفرعية شرطها على <b>نفس الواصف</b>.
+    <ul>
+      <li>هالواصف اسمه <b>واصف تعريف التخصيص</b>.</li>
+      <li>مثال: <span class="en">JobType</span> لتخصيص <span class="en">{SECRETARY, TECHNICIAN, ENGINEER}</span> من <span class="en">EMPLOYEE</span>.</li>
+    </ul></li>
+  <li><b>صف فرعي معرّف من قبل المستخدم:</b> إذا <b>ما في شرط</b>.
+    <ul>
+      <li>المستخدم بيحدد العضوية بعملية <b>إضافة كائن</b> للصف الفرعي.</li>
+      <li>العضوية بتتحدد <b>لكل كائن لحاله</b>.</li>
+    </ul></li>
 </ul>
 
-<h3>مثال WORKS_FOR (ص13)</h3>
-<figure class="fig"><a href="img/p13.jpg" target="_blank" rel="noopener"><img src="img/p13.jpg" loading="lazy" alt="نسخ علاقة WORKS_FOR بين الموظفين والأقسام"></a><figcaption>ص13: كل نسخة r بتربط موظف واحد بقسم واحد</figcaption></figure>
-
-<h3>مثال WORKS_ON (ص14)</h3>
-<figure class="fig"><a href="img/p14.jpg" target="_blank" rel="noopener"><img src="img/p14.jpg" loading="lazy" alt="نسخ علاقة WORKS_ON بين الموظفين والمشاريع"></a><figcaption>ص14: الموظف بيشتغل على كذا مشروع، والمشروع فيه كذا موظف</figcaption></figure>
-
-<h3>علاقات مخطط الشركة (ص16)</h3>
+<h3>قيد الانفصال وقيد الإتمام (ص13)</h3>
 <div class="tw"><table class="g">
-  <tr><th>العلاقة</th><th>بين</th><th>النسبة</th></tr>
-  <tr><td><span class="en">WORKS_FOR</span> (يعمل لـ)</td><td>موظف – قسم</td><td><span class="en">N:1</span></td></tr>
-  <tr><td><span class="en">MANAGES</span> (يدير)</td><td>موظف – قسم، وإلها واصف <span class="en">StartDate</span></td><td><span class="en">1:1</span></td></tr>
-  <tr><td><span class="en">WORKS_ON</span> (يعمل في)</td><td>موظف – مشروع، وإلها واصف <span class="en">Hours</span></td><td><span class="en">M:N</span></td></tr>
-  <tr><td><span class="en">CONTROLS</span> (يتحكم)</td><td>قسم – مشروع</td><td><span class="en">1:N</span></td></tr>
-  <tr><td><span class="en">SUPERVISION</span> (يراقب)</td><td>موظف – موظف (عودية: <span class="en">supervisor / supervisee</span>)</td><td><span class="en">1:N</span></td></tr>
-  <tr><td><span class="en">DEPENDENTS_OF</span> (يعتمد على)</td><td>موظف – معتمد (علاقة ضعيفة)</td><td><span class="en">1:N</span></td></tr>
+  <tr><th>القيد</th><th>النوع</th><th>المعنى</th><th>بالرسم</th></tr>
+  <tr><td rowspan="2">الانفصال <span class="en">(Disjointness)</span></td><td>منفصل</td><td>الكائن عضو <b>بصف فرعي واحد على الأكثر</b></td><td><b>d</b></td></tr>
+  <tr><td class="n">متداخل</td><td>نفس الكائن ممكن يكون <b>بأكتر من صف فرعي</b></td><td><b>o</b></td></tr>
+  <tr><td rowspan="2">الإتمام <span class="en">(Completeness)</span></td><td>كلي</td><td><b>كل</b> كائن بالصف الرئيسي لازم يكون ببعض الصفوف الفرعية</td><td><b>خطين</b></td></tr>
+  <tr><td class="n">جزئي</td><td>مسموح الكائن <b>ما ينتمي لأي</b> صف فرعي</td><td><b>خط واحد</b></td></tr>
 </table></div>
+
+<h3>الأنواع الأربعة (ص14)</h3>
+<ul>
+  <li>منفصل كلي</li>
+  <li>منفصل جزئي</li>
+  <li>متداخل كلي</li>
+  <li>متداخل جزئي</li>
+</ul>
+<div class="mem"><ul>
+  <li><b>التعميم عادةً كلي</b>، لأنو الصف الرئيسي مشتق من الصفوف الفرعية.</li>
+  <li><b>مثال ص15 (منفصل جزئي):</b> <span class="en">EMPLOYEE</span> (فيه واصف <span class="en">JobType</span>) ← دائرة <b>d</b> بخط مفرد ← <span class="en">SECRETARY</span> (<span class="en">TypingSpeed</span>)، <span class="en">TECHNICIAN</span> (<span class="en">TGrade</span>)، <span class="en">ENGINEER</span> (<span class="en">EngType</span>).</li>
+</ul></div>
+<h3>مثال تخصيص منفصل جزئي (ص15)</h3>
+<figure class="fig"><a href="img/p15.jpg" target="_blank" rel="noopener"><img src="img/p15.jpg" loading="lazy" alt="مخطط تخصيص منفصل جزئي"></a><figcaption>ص15: تخصيص منفصل جزئي لـ EMPLOYEE</figcaption></figure>
 </section>
 
 <!-- ===================== 8 ===================== -->
 <section class="sec" id="s8">
-<h2>8. أنواع الكائنات الضعيفة</h2>
-<span class="pg">ص17</span>
+<h2>8. التسلسل الهرمي والمشابك</h2>
+<span class="pg">ص16 – ص17</span>
 <ul>
-  <li><b>الكائن الضعيف:</b> <b>ما إلو حقل مفتاحي</b> خاص فيه.</li>
-  <li><b>لازم يشارك بعلاقة R محددة</b> مع كائن أساسي محدد (الأب / الكائن المالك).</li>
-  <li>بيتحدد من <b>تجميع:</b>
-    <ul>
-      <li><b>المفتاح الجزئي</b> للكائن الضعيف</li>
-      <li>+ <b>الكائن الأساسي</b> المرتبط فيه</li>
-    </ul></li>
-  <li><b>مثال:</b> <span class="en">DEPENDENT</span> بيتعرّف بالاسم الأول وتاريخ الميلاد، ومرتبط بـ<span class="en">EMPLOYEE</span> بالعلاقة الضعيفة <span class="en">DEPENDENTS_OF</span>.</li>
+  <li>الصف الفرعي نفسه ممكن يكون إلو صفوف فرعية، فبتتشكل <b>هرمية</b> أو <b>شبكة (مشبك / <span class="en">Lattice</span>)</b>.</li>
+  <li><b>الهرمية:</b> كل صف فرعي إلو <b>صف رئيسي واحد</b> ← <b>وراثة أحادية</b>.</li>
+  <li><b>الشبكة:</b> الصف الفرعي ممكن يكون إلو <b>أكتر من صف رئيسي</b> ← <b>وراثة متعددة</b>.</li>
+  <li>بالاتنين، الصف الفرعي <b>بيرث من كل الصفوف الرئيسية يلي فوقه</b>، مو بس من الأب المباشر.</li>
+  <li>الصف الفرعي يلي إلو أكتر من صف رئيسي = <b>صف فرعي مشترك</b>.</li>
+  <li>الهرمية والشبكة ممكنين بالتخصيص وبالتعميم.</li>
+</ul>
+<div class="tw"><table class="g">
+  <tr><th></th><th>التخصيص</th><th>التعميم</th></tr>
+  <tr><td>منبلش من</td><td>كائن رئيسي واحد ومنعرّف صفوفه الفرعية</td><td>كذا كائن رئيسي ومنعمم يلي بينهن خصائص مشتركة</td></tr>
+  <tr><td>الاتجاه</td><td><b>من الأعلى للأسفل</b></td><td><b>من الأسفل للأعلى</b></td></tr>
+</table></div>
+<p><b>عملياً</b> منستخدم <b>تركيبة من العمليتين</b>.</p>
+
+<h3>مثال الجامعة (ص17)</h3>
+<figure class="fig"><a href="img/p17.jpg" target="_blank" rel="noopener"><img src="img/p17.jpg" loading="lazy" alt="مخطط مشبك التخصيص والتعميم لجامعة"></a><figcaption>ص17: مشبك التخصيص والتعميم بمثال الجامعة</figcaption></figure>
+<pre>PERSON (SSN, Name, Sex, Address, BirthDate)
+  └─ o (خطين) ─ EMPLOYEE (Salary) │ ALUMNUS (Degrees) │ STUDENT (MajorDept)
+
+EMPLOYEE ─ d (خطين) ─ STAFF (Position) │ FACULTY (Rank) │ STUDENT_ASSISTANT
+STUDENT  ─ d (خطين) ─ GRADUATE_STUDENT (DegreeProgram) │ UNDERGRADUATE_STUDENT (Class)
+STUDENT_ASSISTANT (PercentTime) ← أبوه EMPLOYEE و STUDENT
+  └─ d (خطين) ─ RESEARCH_ASSISTANT (Project) │ TEACHING_ASSISTANT (Course)</pre>
+<ul>
+  <li><b><span class="en">STUDENT_ASSISTANT</span> صف فرعي مشترك</b>: أبوه <span class="en">EMPLOYEE</span> و<span class="en">STUDENT</span> ← وراثة متعددة، فالمخطط <b>شبكة</b>.</li>
+  <li><span class="en">PERSON</span> بتخصيص <b>متداخل (o)</b>: الشخص ممكن يكون موظف وطالب وخريج بنفس الوقت.</li>
 </ul>
 </section>
 
 <!-- ===================== 9 ===================== -->
 <section class="sec" id="s9">
-<h2>9. التعددية والعلاقات العودية</h2>
-<span class="pg">ص18 – ص22</span>
-
-<h3>قيود درجة الارتباط: التعددية العظمى (ص18)</h3>
-<p>القيود على العلاقات الأساسية = <b>قيود درجة الارتباط</b>، والتعددية العظمى = <b>الحد الأقصى للمشاركة</b>:</p>
+<h2>9. الفئات (الاتحادات الرئيسية / UNION TYPES)</h2>
+<span class="pg">ص18 – ص19</span>
 <ul>
-  <li>واحد – إلى – واحد <span class="en">(1:1)</span></li>
-  <li>واحد – إلى – كثير <span class="en">(1:N)</span></li>
-  <li>كثير – إلى – واحد <span class="en">(N:1)</span></li>
-  <li>كثير – إلى – كثير <span class="en">(M:N)</span></li>
+  <li>كل علاقات رئيسي/فرعي يلي شفناها، كل علاقة إلها <b>صف رئيسي واحد بالأكتر</b>.</li>
+  <li><b>الصف الفرعي المشترك:</b> فرعي <b>بأكتر من علاقة</b> رئيسي/فرعي، وكل علاقة إلها صف رئيسي واحد (وراثة متعددة).</li>
+  <li>أحياناً بدنا <b>علاقة رئيسي/فرعي وحدة</b> إلها <b>أكتر من صف رئيسي</b>، والصفوف الرئيسية بتمثل <b>كائنات مختلفة</b>.</li>
+  <li>هالصف الفرعي اسمه <b>فئة</b> أو <b>اتحاد رئيسي <span class="en">(UNION TYPE)</span></b>.</li>
+  <li><b>مثال:</b> تسجيل مركبات. المالك ممكن يكون <b>شخص</b>، أو <b>بنك</b> (حق رهن المركبة)، أو <b>شركة</b>.
+    <ul>
+      <li>فئة <span class="en">OWNER</span> = مجموعة فرعية من <b>اتحاد</b> <span class="en">PERSON, BANK, COMPANY</span>.</li>
+      <li>عضو الفئة لازم يكون <b>بواحد على الأقل</b> من صفوفها الرئيسية.</li>
+    </ul></li>
 </ul>
-<div class="note">السلايد كاتب الرموز بالعكس: «واحد إلى كثير (N:1)» و«كثير إلى واحد (1:N)». المهم الفكرة: <span class="en">WORKS_FOR</span> هي <b>كثير موظفين إلى قسم واحد</b>.</div>
+<div class="tw"><table class="g">
+  <tr><th></th><th>الفئة <span class="en">(Category)</span></th><th>الصف الفرعي المشترك</th></tr>
+  <tr><td>رياضياً</td><td>مجموعة فرعية من <b>اتحاد</b> صفوفها الرئيسية</td><td>مجموعة فرعية من <b>تقاطع</b> صفوفه الرئيسية</td></tr>
+  <tr><td>العضو لازم يكون</td><td>بـ<b>واحد على الأقل</b> من الصفوف الرئيسية</td><td>بـ<b>كل</b> صفوفه الرئيسية</td></tr>
+</table></div>
 
-<h3>كثير – إلى – واحد (ص19)</h3>
-<p><span class="en">WORKS_FOR</span>: كل موظف بقسم واحد، والقسم فيه كذا موظف (نفس رسم ص13).</p>
-<figure class="fig"><a href="img/p13.jpg" target="_blank" rel="noopener"><img src="img/p13.jpg" loading="lazy" alt="علاقة كثير إلى واحد WORKS_FOR"></a><figcaption>ص19: علاقة كثير – إلى – واحد</figcaption></figure>
-
-<h3>كثير – إلى – كثير (ص20)</h3>
-<p><span class="en">WORKS_ON</span>: الموظف على كذا مشروع، والمشروع فيه كذا موظف (نفس رسم ص14).</p>
-<figure class="fig"><a href="img/p14.jpg" target="_blank" rel="noopener"><img src="img/p14.jpg" loading="lazy" alt="علاقة كثير إلى كثير WORKS_ON"></a><figcaption>ص20: علاقة كثير – إلى – كثير</figcaption></figure>
-
-<h3>العلاقة العودية (ص21 – ص22)</h3>
-<ul>
-  <li>المشاركين هنن <b>نفس الكائن E بس بأدوار مختلفة</b>.</li>
-  <li><b>مثال:</b> <span class="en">SUPERVISION</span>: موظف بدور <b>مشرف</b> (الدور 1)، وموظف تاني بدور <b>مرؤوس</b> (الدور 2).</li>
-  <li><b>لازم نوضح الدور</b> بمخطط ERD.</li>
-</ul>
-<figure class="fig"><a href="img/p22.jpg" target="_blank" rel="noopener"><img src="img/p22.jpg" loading="lazy" alt="مثال العلاقة العودية SUPERVISION"></a><figcaption>ص22: الرقم 1 = مشرف، الرقم 2 = مرؤوس</figcaption></figure>
+<h3>مثال الرسم (ص19)</h3>
+<figure class="fig"><a href="img/p19.jpg" target="_blank" rel="noopener"><img src="img/p19.jpg" loading="lazy" alt="مخطط الفئات لتسجيل المركبات"></a><figcaption>ص19: الفئات OWNER و REGISTERED_VEHICLE</figcaption></figure>
+<pre>BANK (BName, BAddress)   PERSON (SSN, Name, Address, DriverLicenseNo)   COMPANY (CName, CAddress)
+                         └──────────── ∪ ────────────┘
+                                   OWNER
+                                     │ M
+                       OWNS (LienOrRegular, PurchaseDate)
+                                     │ N
+                     REGISTERED_VEHICLE (LicensePlateNo)
+                                     ∪
+              CAR (VehicleId, CMake, CModel, CYear, CStyle)   TRUCK (VehicleId, TMake, TModel, TYear, Tonnage)</pre>
+<p>فيه فئتين: <span class="en">OWNER</span> من (<span class="en">PERSON, BANK, COMPANY</span>)، و<span class="en">REGISTERED_VEHICLE</span> من (<span class="en">CAR, TRUCK</span>)، وبيناتهن علاقة <span class="en">OWNS</span> من نوع <b><span class="en">M:N</span></b>.</p>
 </section>
 
 <!-- ===================== 10 ===================== -->
 <section class="sec" id="s10">
-<h2>10. واصفات العلاقات</h2>
-<span class="pg">ص23</span>
+<h2>10. التعريف الرياضي لنموذج EER</h2>
+<span class="pg">ص20</span>
 <ul>
-  <li><b>العلاقات كمان ممكن يكون إلها واصفات</b> متل الكائنات.
-    <ul>
-      <li><span class="en">Hours</span> لـ<span class="en">WORKS_ON</span>: عدد ساعات شغل الموظف على المشروع بالأسبوع.</li>
-      <li><span class="en">StartDate</span> لـ<span class="en">MANAGES</span>: تاريخ بدء المدير بإدارة القسم.</li>
-    </ul></li>
+  <li><b>الصف C:</b> مجموعة كائنات، ممكن تكون كائنات رئيسية، أو صفوف فرعية، أو صفوف رئيسية، أو فئة.</li>
+  <li><b>الصف الفرعي S:</b> كائناته دائماً <b>مجموعة فرعية</b> من كائنات الصف الرئيسي C:
+    <pre>S ⊆ C</pre></li>
+  <li><b>التخصيص Z:</b> <span class="en">Z = {S1, S2, …, Sn}</span> مجموعة صفوف فرعية <b>إلها نفس الصف الرئيسي G</b>، يعني <span class="en">Si/G</span> علاقة رئيسي/فرعي لكل <span class="en">i = 1…n</span>.</li>
+  <li><b>G</b> اسمه <b>تعميم</b> الصفوف الفرعية <span class="en">{S1, …, Sn}</span>.</li>
 </ul>
 <div class="tw"><table class="g">
-  <tr><th>نوع العلاقة</th><th>وين ممكن ينحط واصفها؟</th></tr>
-  <tr><td><span class="en">1:1</span></td><td>ممكن <b>ينتقل لأي واحد</b> من الكائنين. مثال: <span class="en">StartDate</span> ممكن يصير واصف لـ<span class="en">EMPLOYEE</span> أو <span class="en">DEPARTMENT</span>، لأنو كل واحد بيشارك بنسخة وحدة بالأكتر.</td></tr>
-  <tr><td><span class="en">1:N</span></td><td>ممكن ينتقل <b>بس للكائن يلي بجهة N</b>. مثال: <span class="en">Start_date</span> بـ<span class="en">WORKS_FOR</span> بيصير واصف لـ<span class="en">EMPLOYEE</span>، لأنو كل موظف بقسم واحد بس.</td></tr>
-  <tr><td><span class="en">M:N</span></td><td><b>لازم يضل واصف للعلاقة</b>، لأنو قيمته بتتحدد من <b>تركيبة</b> الكائنين مع بعض. مثال: <span class="en">Hours</span> بتتحدد من (الموظف + المشروع).</td></tr>
+  <tr><th>التخصيص Z بيكون</th><th>إذا دائماً</th><th>وغير هيك</th></tr>
+  <tr><td><b>كلي</b></td><td><span class="en">G = S1 ∪ S2 ∪ … ∪ Sn</span></td><td>جزئي</td></tr>
+  <tr><td><b>منفصل</b></td><td><span class="en">Si ∩ Sj = ∅</span> لكل <span class="en">i ≠ j</span></td><td>متداخل (مشترك)</td></tr>
 </table></div>
-<p>بـ<span class="en">1:1</span> و<span class="en">1:N</span>، قرار وين ينحط الواصف <b>بيرجع لمصمم المخطط</b>.</p>
-</section>
-
-<!-- ===================== 11 ===================== -->
-<section class="sec" id="s11">
-<h2>11. القيود البنيوية والترميز <span class="en">(min, max)</span></h2>
-<span class="pg">ص24 – ص27</span>
-
-<h3>القيود البنيوية (ص24)</h3>
-<p>طريقة لشرح <b>جوهر العلاقة</b>، وسهلة للعلاقات الثنائية:</p>
-<ul>
-  <li><b>درجة الارتباط</b> <span class="en">(1:1 / 1:N / N:1 / M:N)</span>: بنحط الرقم المناسب <b>على الخط</b> جنب العلاقة.</li>
-  <li><b>قيد المشاركة</b> (لكل كائن مشارك):
-    <ul>
-      <li><b>كلي <span class="en">(total)</span></b> = <b>وجود التبعية <span class="en">(existence dependency)</span></b> ← <b>خطين</b>.</li>
-      <li><b>جزئي <span class="en">(partial)</span></b> ← <b>خط واحد</b>.</li>
-    </ul></li>
-</ul>
-
-<h3>الترميز البديل <span class="en">(min, max)</span> (ص25)</h3>
-<ul>
-  <li>طريقة <b>دقيقة</b> لتحديد المشاركة والتعددية <span class="en">(participation and cardinality)</span>.</li>
-  <li>بينحط <b>على الخط بين الكائن والعلاقة، جنب الكائن</b>، وبيوضح أقل وأكتر عدد مرات بيرتبط فيها عنصر من E بـR.</li>
-</ul>
-<div class="tw"><table class="g">
-  <tr><th></th><th>بيمثل</th><th>القيم</th></tr>
-  <tr><td><b>min</b></td><td><b>المشاركة</b></td><td><b>0</b> = خيارية / جزئية، ما في تبعية<br><b>1 أو أكتر</b> = إجبارية / كلية، في تبعية</td></tr>
-  <tr><td><b>max</b></td><td><b>التعددية</b></td><td><b>1</b> = مرة وحدة بالأكتر<br><b>N أو *</b> = عدد غير محدود</td></tr>
-</table></div>
-
-<h3>أمثلة (ص25 – ص26)</h3>
-<div class="tw"><table class="g wide">
-  <tr><th>العلاقة</th><th>الكائن</th><th><span class="en">(min, max)</span></th><th>المعنى</th></tr>
-  <tr><td rowspan="2"><span class="en">MANAGES</span></td><td><span class="en">EMPLOYEE</span></td><td><b><span class="en">(0,1)</span></b></td><td>الموظف ممكن ما يدير ولا قسم، وإذا أدار فقسم واحد بالأكتر</td></tr>
-  <tr><td class="n"><span class="en">DEPARTMENT</span></td><td><b><span class="en">(1,1)</span></b></td><td>القسم لازم يندار، ومن شخص واحد</td></tr>
-  <tr><td rowspan="2"><span class="en">WORKS_FOR</span></td><td><span class="en">EMPLOYEE</span></td><td><b><span class="en">(1,1)</span></b></td><td>الموظف بقسم واحد بالضبط</td></tr>
-  <tr><td class="n"><span class="en">DEPARTMENT</span></td><td><b><span class="en">(1,N)</span></b></td><td>القسم فيه أي عدد من الموظفين</td></tr>
-</table></div>
-<figure class="fig"><a href="img/p26.jpg" target="_blank" rel="noopener"><img src="img/p26.jpg" loading="lazy" alt="الترميز min max لعلاقتي Manages و works-for"></a><figcaption>ص26: الترميز <span class="en">(min, max)</span></figcaption></figure>
-
-<h3>مخطط الشركة بالترميز <span class="en">(min, max)</span> (ص27)</h3>
-<figure class="fig"><a href="img/p27.jpg" target="_blank" rel="noopener"><img src="img/p27.jpg" loading="lazy" alt="مخطط الشركة باستخدام الترميز min max مع أسماء الأدوار"></a><figcaption>ص27: المخطط مع أسماء الأدوار والقيود البنيوية</figcaption></figure>
-<ul>
-  <li>فيه <b>أسماء الأدوار</b>: <span class="en">employee, department, manager, worker, supervisor, supervisee…</span></li>
-  <li>لاحظ <span class="en">WORKS_FOR</span> هون <b><span class="en">(4,N)</span></b> لجهة القسم، يعني القسم لازم يكون فيه <b>4 موظفين على الأقل</b>.</li>
-</ul>
-</section>
-
-<!-- ===================== 12 ===================== -->
-<section class="sec" id="s12">
-<h2>12. من المخطط إلى الجداول</h2>
-<span class="pg">ص28 – ص33</span>
-
-<h3>كائن عادي ← جدول (ص28 – ص29)</h3>
-<p>كل كائن بيصير <b>جدول</b>، والواصفات <b>أعمدة</b>، والمفتاح (المسطّر) <b>مفتاح أساسي</b>.</p>
-<figure class="fig"><a href="img/p28.jpg" target="_blank" rel="noopener"><img src="img/p28.jpg" loading="lazy" alt="تحويل كائني Department و Project لجداول"></a><figcaption>ص28: <span class="en">Department(Deptno, Dname, Location)</span> و <span class="en">Project(Pnumber, Pname, Plocation)</span></figcaption></figure>
-<figure class="fig"><a href="img/p29.jpg" target="_blank" rel="noopener"><img src="img/p29.jpg" loading="lazy" alt="تحويل كياني Student و Professor لجداول"></a><figcaption>ص29: <span class="en">Student</span> و <span class="en">Professor</span> مع علاقة <span class="en">Advisor</span></figcaption></figure>
-
-<h3>كائن ضعيف ← جدول (ص30 – ص31)</h3>
-<ul>
-  <li>بيتمثل <b>بجدول كامل</b>.</li>
-  <li><b>المفتاح = مفتاح الأب (الكائن النظامي) + المفتاح الجزئي للكائن الضعيف.</b></li>
-</ul>
-<figure class="fig"><a href="img/p30.jpg" target="_blank" rel="noopener"><img src="img/p30.jpg" loading="lazy" alt="تحويل الكائن الضعيف Dependent لجدول"></a><figcaption>ص30: <span class="en">Dependent(Eno, Name, Sex, Birthdate, Relationship)</span> والمفتاح <span class="en">Eno + Name</span></figcaption></figure>
-<figure class="fig"><a href="img/p31.jpg" target="_blank" rel="noopener"><img src="img/p31.jpg" loading="lazy" alt="تحويل الكائن الضعيف Children لجدول"></a><figcaption>ص31: <span class="en">Children</span>، والمفتاح <span class="en">Parent_SID + Name</span></figcaption></figure>
-
-<h3>واصف مركب ← أعمدة (ص32)</h3>
-<p><b>منحط عمود لكل مكوّن، ومنلغي الواصف الأصلي.</b> مثال: <span class="en">Name</span> بيصير <span class="en">Fname, Mid, Lname</span>.</p>
-<figure class="fig"><a href="img/p32.jpg" target="_blank" rel="noopener"><img src="img/p32.jpg" loading="lazy" alt="تحويل الواصف المركب Name لأعمدة"></a><figcaption>ص32: <span class="en">Employee(Eno, Fname, Mid, Lname, Sex, Birthdate, Salary)</span></figcaption></figure>
-
-<h3>واصف متعدد القيم ← جدول مستقل (ص33)</h3>
-<ul>
-  <li><b>جدول مستقل بعمودين:</b> عمود للمفتاح الرئيسي للكائن، وعمود للقيم المتعددة.</li>
-  <li><b>المفتاح الرئيسي = كل الواصفات</b> (العمودين مع بعض).</li>
-</ul>
-<figure class="fig"><a href="img/p33.jpg" target="_blank" rel="noopener"><img src="img/p33.jpg" loading="lazy" alt="تحويل الواصف متعدد القيم Children لجدول مستقل"></a><figcaption>ص33: جدول <span class="en">(Stud_SID, Children)</span>، والمفتاح الاتنين مع بعض</figcaption></figure>
-
-<div class="mem"><ul>
-  <li><b>كائن عادي</b> ← جدول، والمفتاح مفتاحه.</li>
-  <li><b>كائن ضعيف</b> ← جدول، والمفتاح = مفتاح الأب + المفتاح الجزئي.</li>
-  <li><b>مركب</b> ← عمود لكل مكون، والأصلي بينلغى.</li>
-  <li><b>متعدد القيم</b> ← جدول مستقل بعمودين، والمفتاح = العمودين.</li>
-</ul></div>
 </section>
 
 <footer>المحاضرة رقم 4 — أساسيات في أنظمة قواعد المعطيات · <a href="../">كل المحاضرات</a></footer>
 </main>
-
 
 
 <button class="top-btn" id="topBtn" aria-label="ارجع لفوق">↑</button>
