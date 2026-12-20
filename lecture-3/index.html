@@ -79,6 +79,11 @@ table.g td.n{font-weight:400;background:var(--bg)}
 .arch .ar{color:var(--muted);line-height:1}
 .arch .db{border:2px dashed var(--wine);color:var(--wine)}
 
+.fig{margin:14px 0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.fig a{display:block;background:#fff}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:6px 12px;font-size:.88rem;color:var(--muted)}
+.fig figcaption::after{content:" · اضغط على الصورة لتكبيرها";font-size:.8rem}
 .top-btn{position:fixed;left:16px;bottom:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--teal);color:var(--on-fg);font-size:1.3rem;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .top-btn.show{opacity:1;pointer-events:auto}
 a:focus-visible,button:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
@@ -167,6 +172,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 </ul>
 
 <h3>مثال الرسم (ص5)</h3>
+<figure class="fig"><a href="img/p05.jpg" target="_blank" rel="noopener"><img src="img/p05.jpg" loading="lazy" alt="مخطط Person و Student بعلاقة ISA مع جدولي البيانات"></a><figcaption>ص5: Person و Student بعلاقة ISA</figcaption></figure>
 <p><span class="en">Person</span> (<span class="en">SSN, Name, Gender</span>) صف رئيسي، و<span class="en">Student</span> (<span class="en">SID, Status, Major, GPA</span>) صف فرعي، مربوطين بمثلث <b><span class="en">ISA</span></b>.</p>
 <div class="tw"><table class="g">
   <tr><th>SSN</th><th>Name</th><th>Gender</th></tr>
@@ -208,6 +214,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 </ul>
 
 <h3>مثال الرسم (ص8): تلات تخصيصات لـ EMPLOYEE</h3>
+<figure class="fig"><a href="img/p08.jpg" target="_blank" rel="noopener"><img src="img/p08.jpg" loading="lazy" alt="مخطط EER لتخصيصات EMPLOYEE"></a><figcaption>ص8: تلات تخصيصات لـ EMPLOYEE</figcaption></figure>
 <div class="tw"><table class="g wide">
   <tr><th>التخصيص</th><th>الصفوف الفرعية</th><th>الواصفات / العلاقات الخاصة</th><th>بالرسم</th></tr>
   <tr><td>حسب نوع الوظيفة</td><td><span class="en">SECRETARY, TECHNICIAN, ENGINEER</span></td><td><span class="en">TypingSpeed, TGrade, EngType</span></td><td>دائرة <b>d</b>، خط مفرد</td></tr>
@@ -227,6 +234,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
   <li>فينا نشوف <span class="en">{CAR, TRUCK}</span> <b>كتخصيص</b> لـ<span class="en">VEHICLE</span>، أو نشوف <span class="en">VEHICLE</span> <b>كتعميم</b> لـ<span class="en">CAR</span> و<span class="en">TRUCK</span>.</li>
 </ul>
 <h3>مثال الرسم (ص10)</h3>
+<figure class="fig"><a href="img/p10.jpg" target="_blank" rel="noopener"><img src="img/p10.jpg" loading="lazy" alt="مخطط تعميم CAR و TRUCK إلى VEHICLE"></a><figcaption>ص10: تعميم CAR و TRUCK إلى VEHICLE</figcaption></figure>
 <ul>
   <li><b>قبل:</b> <span class="en">CAR</span> (<span class="en">VehicleId, LicensePlateNo, Price, MaxSpeed, NoOfPassengers</span>) و<span class="en">TRUCK</span> (<span class="en">VehicleId, LicensePlateNo, Price, NoOfAxles, Tonnage</span>).</li>
   <li><b>بعد:</b> الواصفات المشتركة (<span class="en">VehicleId, Price, LicensePlateNo</span>) طلعت لـ<span class="en">VEHICLE</span>، وضل عند <span class="en">CAR</span>: <span class="en">MaxSpeed, NoOfPassengers</span>، وعند <span class="en">TRUCK</span>: <span class="en">NoOfAxles, Tonnage</span>. والرسم: دائرة <b>d</b> و<b>خط مزدوج</b>.</li>
@@ -307,6 +315,8 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
   <li><b>التعميم عادةً كلي</b>، لأنو الصف الرئيسي مشتق من الصفوف الفرعية.</li>
   <li><b>مثال ص15 (منفصل جزئي):</b> <span class="en">EMPLOYEE</span> (فيه واصف <span class="en">JobType</span>) ← دائرة <b>d</b> بخط مفرد ← <span class="en">SECRETARY</span> (<span class="en">TypingSpeed</span>)، <span class="en">TECHNICIAN</span> (<span class="en">TGrade</span>)، <span class="en">ENGINEER</span> (<span class="en">EngType</span>).</li>
 </ul></div>
+<h3>مثال تخصيص منفصل جزئي (ص15)</h3>
+<figure class="fig"><a href="img/p15.jpg" target="_blank" rel="noopener"><img src="img/p15.jpg" loading="lazy" alt="مخطط تخصيص منفصل جزئي"></a><figcaption>ص15: تخصيص منفصل جزئي لـ EMPLOYEE</figcaption></figure>
 </section>
 
 <!-- ===================== 8 ===================== -->
@@ -329,6 +339,7 @@ footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:v
 <p><b>عملياً</b> منستخدم <b>تركيبة من العمليتين</b>.</p>
 
 <h3>مثال الجامعة (ص17)</h3>
+<figure class="fig"><a href="img/p17.jpg" target="_blank" rel="noopener"><img src="img/p17.jpg" loading="lazy" alt="مخطط مشبك التخصيص والتعميم لجامعة"></a><figcaption>ص17: مشبك التخصيص والتعميم بمثال الجامعة</figcaption></figure>
 <pre>PERSON (SSN, Name, Sex, Address, BirthDate)
   └─ o (خطين) ─ EMPLOYEE (Salary) │ ALUMNUS (Degrees) │ STUDENT (MajorDept)
 
@@ -364,6 +375,7 @@ STUDENT_ASSISTANT (PercentTime) ← أبوه EMPLOYEE و STUDENT
 </table></div>
 
 <h3>مثال الرسم (ص19)</h3>
+<figure class="fig"><a href="img/p19.jpg" target="_blank" rel="noopener"><img src="img/p19.jpg" loading="lazy" alt="مخطط الفئات لتسجيل المركبات"></a><figcaption>ص19: الفئات OWNER و REGISTERED_VEHICLE</figcaption></figure>
 <pre>BANK (BName, BAddress)   PERSON (SSN, Name, Address, DriverLicenseNo)   COMPANY (CName, CAddress)
                          └──────────── ∪ ────────────┘
                                    OWNER
